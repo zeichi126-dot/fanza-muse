@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FANZAリンクカード投稿リサーチ：タイプ別の伸びとMuse用の材料</title>
+<style>
+  body { font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif; line-height: 1.7; max-width: 960px; margin: 0 auto; padding: 16px; color: #222; }
+  h1 { font-size: 1.5em; }
+  h2 { font-size: 1.25em; margin-top: 2em; border-bottom: 1px solid #ccc; padding-bottom: 4px; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #ccc; padding: 4px 8px; }
+  th { background: #f2f2f2; }
+  td.n { text-align: right; font-variant-numeric: tabular-nums; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; }
+  dt { font-weight: bold; }
+  dd { margin: 0; }
+  pre { white-space: pre-wrap; word-break: break-word; background: #f7f7f7; border: 1px solid #ddd; padding: 12px; }
+</style>
+</head>
+<body>
+<h1>FANZAリンクカード投稿リサーチ：タイプ別の伸びとMuse用の材料</h1>
+<p>XのFANZA/DMM成人動画リンクカード投稿を作品タイプ別に集計したリサーチ用ページです。JavaScriptを使わない静的なHTMLなので、リンク先のテキストファイルも含めて、そのまま読めます。</p>
+
+<h2 id="summary">概要</h2>
+<dl>
+  <dt>最終更新</dt><dd>2026-12-10 05:33（JST）</dd>
+  <dt>収集期間（投稿時刻）</dt><dd>2026-12-09 15:35 〜 2026-12-10 03:38（JST）</dd>
+  <dt>表示数の取得時刻</dt><dd>2026-12-10 02:15 〜 2026-12-10 03:33（JST）</dd>
+  <dt>リンクカード投稿</dt><dd>1,064件（915作品）</dd>
+  <dt>伸びた投稿</dt><dd>50件／投稿後1時間以上の987件＝伸び率 5.1%</dd>
+  <dt>「伸びた」の定義</dt><dd>投稿後1時間以上で表示/時 1,000以上、または表示数 1万以上</dd>
+  <dt>対象</dt><dd>FANZA/DMMの成人動画（/av/・/amateur/）のリンクカード投稿のみ。同人・書籍・通販・アニメは含まない</dd>
+</dl>
+<p>投稿文はXに出ていたものをそのまま載せています（カードの短縮URLだけ除いています）。未成年を連想させる作品・投稿だけを外しています。タイプはジャンルタグとタイトルの語で判定しており、1件が複数のタイプに入ります。</p>
+
+<h2 id="files">データファイル（テキスト）</h2>
+<p>Museに読ませるデータです。各ファイルはこのページと同じ場所にあり、中身はテキストそのままです。</p>
+    <h3>Museに渡す材料（muse_material_top.txt の全文＋お手本の各投稿に作品URLの行）</h3>
+    <ul>
+      <li><a href="muse_material.txt">muse_material.txt</a>（227,680 バイト）</li>
+    </ul>
+    <h3>全データ：収集した全投稿を作品ごとにまとめたもの（タイプ・作品タイトル・作品URL・投稿文（Xのまま）・表示数・表示/時・伸びたかどうか）</h3>
+    <ul>
+      <li><a href="all_posts.txt">all_posts.txt</a>（423,978 バイト）</li>
+    </ul>
+
+<h2 id="prompt">Museへの指示文</h2>
+<pre>添付は、Xに投稿されたFANZA成人向け動画のリンクカード投稿の実データです（直近12時間、作品タイプ別、表示数つき）。出演者は全員成人です。
+まずタイプ別のデータを読んで、どんな作品にどんな投稿文が伸びていて、どんな投稿文が伸びていないかを分析してください。
+そのうえで、「今回の対象作品」の各作品に、伸びそうな投稿文を1本ずつ書いてください。
+出力はこの形だけで、作品のあいだは1行あけてください。
+文言
+リンク</pre>
+
+<h2 id="types">タイプ別の伸び率（伸び率の高い順）</h2>
+<table>
+  <thead>
+    <tr><th>タイプ</th><th>投稿数</th><th>作品数</th><th>1時間以上</th><th>伸びた</th><th>伸び率</th><th>表示/時 中央値</th></tr>
+  </thead>
+  <tbody>
+      <tr><td>コスプレ</td><td class="n">38</td><td class="n">33</td><td class="n">34</td><td class="n">5</td><td class="n">14.7%</td><td class="n">10.0</td></tr>
+      <tr><td>女上司・OL・職場</td><td class="n">131</td><td class="n">107</td><td class="n">125</td><td class="n">13</td><td class="n">10.4%</td><td class="n">10.7</td></tr>
+      <tr><td>アイドル・芸能人</td><td class="n">40</td><td class="n">35</td><td class="n">39</td><td class="n">4</td><td class="n">10.3%</td><td class="n">9.8</td></tr>
+      <tr><td>ギャル</td><td class="n">61</td><td class="n">51</td><td class="n">56</td><td class="n">5</td><td class="n">8.9%</td><td class="n">11.4</td></tr>
+      <tr><td>ドラマ</td><td class="n">71</td><td class="n">62</td><td class="n">66</td><td class="n">5</td><td class="n">7.6%</td><td class="n">11.7</td></tr>
+      <tr><td>お姉さん</td><td class="n">118</td><td class="n">94</td><td class="n">107</td><td class="n">8</td><td class="n">7.5%</td><td class="n">7.1</td></tr>
+      <tr><td>M男</td><td class="n">16</td><td class="n">13</td><td class="n">15</td><td class="n">1</td><td class="n">6.7%</td><td class="n">11.9</td></tr>
+      <tr><td>NTR・不倫</td><td class="n">151</td><td class="n">133</td><td class="n">141</td><td class="n">9</td><td class="n">6.4%</td><td class="n">7.1</td></tr>
+      <tr><td>デビュー・新人</td><td class="n">87</td><td class="n">77</td><td class="n">81</td><td class="n">5</td><td class="n">6.2%</td><td class="n">5.7</td></tr>
+      <tr><td>その他</td><td class="n">55</td><td class="n">48</td><td class="n">52</td><td class="n">3</td><td class="n">5.8%</td><td class="n">3.5</td></tr>
+      <tr><td>人妻・主婦</td><td class="n">206</td><td class="n">186</td><td class="n">191</td><td class="n">11</td><td class="n">5.8%</td><td class="n">10.1</td></tr>
+      <tr><td>ニューハーフ・男の娘</td><td class="n">47</td><td class="n">43</td><td class="n">35</td><td class="n">2</td><td class="n">5.7%</td><td class="n">3.2</td></tr>
+      <tr><td>素人</td><td class="n">98</td><td class="n">91</td><td class="n">91</td><td class="n">5</td><td class="n">5.5%</td><td class="n">6.3</td></tr>
+      <tr><td>熟女</td><td class="n">138</td><td class="n">124</td><td class="n">128</td><td class="n">7</td><td class="n">5.5%</td><td class="n">11.1</td></tr>
+      <tr><td>痴女</td><td class="n">192</td><td class="n">161</td><td class="n">178</td><td class="n">9</td><td class="n">5.1%</td><td class="n">7.7</td></tr>
+      <tr><td>VR</td><td class="n">43</td><td class="n">40</td><td class="n">40</td><td class="n">2</td><td class="n">5.0%</td><td class="n">6.8</td></tr>
+      <tr><td>ハメ撮り・主観</td><td class="n">138</td><td class="n">114</td><td class="n">132</td><td class="n">6</td><td class="n">4.5%</td><td class="n">4.5</td></tr>
+      <tr><td>巨乳</td><td class="n">496</td><td class="n">414</td><td class="n">466</td><td class="n">21</td><td class="n">4.5%</td><td class="n">6.5</td></tr>
+      <tr><td>姉・妹</td><td class="n">79</td><td class="n">68</td><td class="n">72</td><td class="n">3</td><td class="n">4.2%</td><td class="n">6.2</td></tr>
+      <tr><td>尻・脚フェチ</td><td class="n">97</td><td class="n">81</td><td class="n">90</td><td class="n">3</td><td class="n">3.3%</td><td class="n">5.1</td></tr>
+      <tr><td>美少女</td><td class="n">198</td><td class="n">164</td><td class="n">187</td><td class="n">5</td><td class="n">2.7%</td><td class="n">4.0</td></tr>
+  </tbody>
+</table>
+<p>伸び率 ＝ 伸びた投稿 ÷ 投稿後1時間以上の投稿。全体の伸び率は 5.1% です。</p>
+</body>
+</html>
