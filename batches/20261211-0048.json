@@ -1,0 +1,280 @@
+{
+ "batchId": "20261211-0048",
+ "specVersion": "v3",
+ "spec": {
+  "version": "v3",
+  "windowHours": 12,
+  "metricsRefresh": "投稿後3〜12時間のあいだに表示数を1回取り直す（1日の読み込みは400回以内）",
+  "spreadDefinition": "投稿後1時間以上で表示/時 1,000以上、または表示数 1万以上",
+  "spreadMinViewsPerHour": 1000,
+  "spreadMinAgeHours": 1,
+  "spreadMinViews": 10000,
+  "targetTiers": {
+   "核": "投稿後3時間以上で、表示/時2,000以上、または表示数1万以上かつ表示/時1,000以上、またはフォロワー2,000以下で表示/時1,000以上かつ表示/時がフォロワー数以上、のどれかを満たす投稿がある作品",
+   "準核": "投稿後2時間以上で、表示/時750以上、またはフォロワー2,000以下で表示/時500以上かつ表示/時がフォロワー数の半分以上、のどちらかを満たす投稿がある作品"
+  },
+  "maxTargets": 40,
+  "updateEveryHours": 6,
+  "collectEveryHours": 3,
+  "minorExclusion": "未成年を連想させる語（J系・JK・JC・ロリ・制服・セーラー服・スクール水着・女子校生・家庭教師・放課後・部員・強豪校・女子校・教室・担任・女教師・学生（大学生・女子大生を除く）・息子・甥・姪・少年・幼・童顔など）を作品情報または投稿文に含むものは、投稿・作品とも除外する",
+  "targetDedupe": "前に「今回の対象作品」に出した作品（target_history.json）でも、前回の対象以降に作られた、それまでに見たことのない別の文言の投稿があり、その新しい投稿だけでティアA・B・Cのどれかに入る場合は、再び対象にする。再対象の作品はティアD（穴埋め）には入らない。新しい作品と再対象の作品は同じティアの中で一緒に並べる。1回のバッチに同じ作品は1回だけ。お手本の投稿には制限なし",
+  "textPolicy": "投稿文はXに出ていたまま。カードの短縮URL（t.co）だけ除く",
+  "targetGrades": "対象作品は「核」「準核」を満たす作品だけ（ティアDの穴埋めと「2アカウント以上」の理由は廃止）。判定に使う投稿は、新しい作品なら12時間窓のその作品の投稿、再対象なら前回対象時刻（lastTargetedAt）以降に作られた別の文言の投稿だけ。表示/時＝viewsPerHour、経過＝表示数を取った時点の ageHours、フォロワー数が不明な投稿ではフォロワー条件を使わない。核→準核の順、同じ等級の中は条件を満たす投稿の表示/時の高い順で最大40件。満たす作品が40件に届かないときは少ないまま出す。targets[].grade に等級。tier には grade と同じ値を入れ、tierLabel はその等級の条件",
+  "publishCadence": "Xの収集は3時間ごと、data.json の公開と対象作品の記録は6時間ごと（公開する回だけ build_top.py で対象を選んで履歴に記録する）。各回の対象は、前回までに対象にしていない作品と、前回以降の新しい文言の投稿で核・準核を満たした再対象の作品",
+  "postsSelection": "posts[] は全投稿ではなく、最大70件程度の選んだ投稿。role で区別する：strong（対象作品の強い投稿。各対象作品で核・準核を満たした投稿を先に、最大40件）、compare（同じ作品の比較用の投稿。強い投稿と別の文言で、伸びていないものを優先、最大20件）、bad（伸びなかった例、最大10件）。totals・typeStats・targets[].postUrls は今までどおり12時間窓の全投稿で数える（posts[] の件数とは一致しない）。posts[].inWindow は12時間窓の中なら true（比較用・伸びなかった例は窓の外、72時間前までの投稿も使う）",
+  "sameWorkLookbackHours": 72,
+  "badExample": "role=bad（badExample=true）は次をすべて満たす投稿：対象作品と同じ作品（なければ同じタイプ）、投稿後3時間以上（ageHours≥3）、「伸びた」に入らない、投稿アカウントのフォロワー数が比べる強い投稿のフォロワー数の0.5〜2倍。同じ作品の候補を先に使う。badExampleFor に、比べた対象作品の cid・強い投稿URL・matchType（sameWork／sameType）",
+  "comparison": "targets[].comparison：その作品の強い投稿（strongPostUrl・strongViewsPerHour・strongFollowers）、同じ作品の保持している投稿数（72時間分）・伸びた数・伸びていない数、強い投稿以外の表示/時の中央値、posts[] に入れた比較用・伸びなかった例の投稿URL",
+  "accountStats": "accounts（acct → 統計、posts[] に出てくるアカウントだけ）。窓の終わりから72時間前までに作られた、保持している全投稿（未成年除外ののち）で計算：recentPostCount（投稿数）、eligiblePostCount（投稿後1時間以上）、spreadPostCount／spreadRate（そのうち「伸びた」の数と割合）、medianViewsPerHour／medianViews（投稿後1時間以上の中央値）、followers。各投稿の acctMedianViewsPerHour は同じアカウントの「その投稿以外」の投稿後1時間以上の投稿の表示/時の中央値（2件未満なら null）、acctBaselinePosts はその件数、viewsPerHourVsAcctMedian ＝ viewsPerHour ÷ acctMedianViewsPerHour（中央値が1未満か投稿後1時間未満なら null）",
+  "accountStatsLookbackHours": 72,
+  "xCard": "cards（cid → Xカード、posts[] に出てくる作品だけ）と targets[].card。title・description は X API の entities.urls（検索結果に入っている）を優先し、なければ syndication のカード、なければ作品ページの twitter:/og: メタ（UA Twitterbot/1.0）。imageUrl はタイムラインに出る切り抜き（syndication の summary_photo_image_large 800×419。X API はこの切り抜きを返さない）、imageOriginalUrl はXに保存された元画像、textSource／imageSource は出どころ。タイトル・説明に未成年を連想させる語があれば textWithheld=true で title・description を null にする。posts[].hasMedia は常に false（検索条件 -has:media で、画像・動画の添付がある投稿は集めていない）、cardType はカードの種類",
+  "viewSnapshots": "posts[].viewSnapshots ＝ 表示数を実際に取った記録 [{capturedAt, ageHours, views}]（検索で集めた時点と、取り直しのたび。補間しない。ageHours は投稿IDの作成時刻（秒）から計算）。viewsAtAge ＝ 1h/3h/6h/12h/24h の各範囲（1h:0.5〜1.75、3h:2.5〜4.5、6h:4.5〜8、12h:9〜16、24h:18〜32時間）で目標に最も近い実際の記録（無ければその時点は出さない）。取り直しは timely/plan_refresh.py が読み込み予算の中で優先度順（従来の3〜12時間の取り直し→3h→6h→12h→24h）に選ぶ。1h は検索で集めた時点の記録だけ。views・viewsPerHour・ageHours は今までどおり（従来の取り直し1回までの値）",
+  "textFeatures": "posts[].textFeatures：charCount（Unicodeコードポイント数。投稿文は t.co を除いたXのまま）、lineBreakCount、hasQuestion（?／？）、hasQuote（「…」か『…』）、hasNumber（半角・全角の数字）、emojiCount（ZWJでつないだもの・肌色・旗は1つ。矢印などは異体字セレクタ付きのときだけ）、hashtagCount、hasPR（PR／ＰＲ／広告）、titleOverlap（投稿文の文字バイグラムのうち作品タイトルにも出るものの割合 0〜1。URL・ハッシュタグ・PR表記を除き、NFKC・小文字化して文字と数字だけ残して比べる。2文字未満なら null）、titleLongestMatch（同じ正規化で連続して一致する最長の文字数）。数えるだけで文言は変えない",
+  "engagement": "posts[].engagement ＝ {likes, reposts, replies, bookmarks, quotes}（views と同じ取得時刻の値）",
+  "work": "works（cid → 作品情報、posts[] に出てくる作品だけ）と targets[].work：releaseDate（配信開始日）、runtimeMinutes、actresses、maker、label、series、rating、reviewCount、priceMin（作品ページ、UA Twitterbot/1.0）。ranking は capturedAt 時点の順位（毎回は取り直していない）",
+  "textReuse": "posts[].textReuse：保持している全投稿（2026-12-09 14:07 JST 以降、未成年除外ののち）の中で、同じ文（t.co を除き空白をそろえて一致）の件数 sameTextCount・アカウント数 sameTextAccounts・初出 sameTextFirstSeenAt／sameTextFirstPostUrl、ほぼ同じ文（さらにハッシュタグ・PR表記・絵文字・記号・空白を除き NFKC・小文字化して一致、4文字以上）の件数 nearTextCount・アカウント数 nearTextAccounts・初出 nearTextFirstSeenAt。自分自身を含む",
+  "batchHistory": "batches/index.json に v3 以降の全バッチの一覧（batchId, generatedAt, specVersion, targetCount, url, fullDataUrl）。直近7日分は batches/<batchId>.json に data.json と同じ内容を置く。それより古いものはリポジトリから消すが、fullDataUrl（その回のコミットの raw.githubusercontent.com の data.json）で読める",
+  "batchArchiveDays": 7,
+  "notProvided": "入れていないもの：画像・動画の添付（収集条件で添付のある投稿を除いているため hasMedia は常に false）。1時間時点の取り直し（見回りが3時間ごとのため、1h は検索時点の記録があるときだけ）。v3 より前の表示数の記録は保存していた取得時刻（分単位）と値から復元したもので、多くの投稿は取り直しが1回だけ。ランキングの毎回の取り直し（ranking.capturedAt 時点の値）",
+  "changelog": [
+   {
+    "version": "v1",
+    "date": "2026-12-10",
+    "changes": "data.json・coverUrl・followers・postUrl・firstTargetedAt（対象作品の重複防止）を追加。仕様を固定。"
+   },
+   {
+    "version": "v2",
+    "date": "2026-12-10",
+    "changes": "前に対象にした作品でも、前回以降に別の文言の投稿が伸びていれば再び対象にする。targets[] に repeat・previousTargetedAt・newPostUrls を追加。"
+   },
+   {
+    "version": "v3",
+    "date": "2026-12-11",
+    "changes": "既存のフィールドは残し、追加のみ（値の意味が変わったものは下に書く）。【対象作品】最大40件に変更。ティアD（穴埋め）と「2アカウント以上」を廃止し、核・準核を満たす作品だけにする（満たす作品が少なければ少ないまま）。targets[] に grade・qualifyingPostUrls・allPostCount・allSpreadPostCount・comparison・card・work を追加。tier には grade と同じ値（核／準核）が入る。【公開】data.json の公開と対象作品の記録は6時間ごと（収集は3時間ごと）。spec に collectEveryHours、updateEveryHours は6。【posts[]】全投稿ではなく最大70件程度に絞り、role（strong／compare／bad）を追加。strong＝対象作品の強い投稿（最大40）、compare＝同じ作品の比較用（最大20）、bad＝伸びなかった例（最大10、同じ作品か同じタイプ・投稿後3時間以上・伸びていない・フォロワー数が強い投稿の0.5〜2倍）。totals・typeStats は今までどおり12時間窓の全投稿。【posts[] に追加】inWindow・grade・badExample・badExampleFor・acctMedianViewsPerHour・acctBaselinePosts・viewsPerHourVsAcctMedian・viewSnapshots・viewsAtAge・notFoundAt・hasMedia・cardType・engagement・textFeatures・textReuse。【トップに追加】accounts・cards・works、totals に postsListed・postsByRole・postsOutsideWindow・targetsByGrade。status.json に batchesIndexUrl。過去バッチ batches/index.json。取り直し計画 timely/plan_refresh.py。【入れていないもの】画像・動画の添付（収集条件で除外しているので hasMedia は常に false）、1時間時点の取り直し（3時間ごとの見回りのため検索時点の記録のみ）、ランキングの毎回の取り直し。"
+   }
+  ]
+ },
+ "generatedAt": "2026-12-11T00:48:23+09:00",
+ "window": {
+  "start": "2026-12-10T12:24:00+09:00",
+  "end": "2026-12-11T00:24:00+09:00"
+ },
+ "metricsCapturedAt": {
+  "from": "2026-12-10T15:17:00+09:00",
+  "to": "2026-12-11T00:41:00+09:00"
+ },
+ "totals": {
+  "posts": 1003,
+  "works": 864,
+  "accounts": 632,
+  "eligiblePosts": 888,
+  "spreadPosts": 64,
+  "spreadRatePercent": 7.21,
+  "targets": 0,
+  "minorExcludedInWindow": 0,
+  "postsListed": 0,
+  "postsByRole": {
+   "strong": 0,
+   "compare": 0,
+   "bad": 0
+  },
+  "postsOutsideWindow": 0,
+  "targetsByGrade": {}
+ },
+ "typeStats": [
+  {
+   "name": "コスプレ",
+   "posts": 42,
+   "works": 38,
+   "eligiblePosts": 38,
+   "spreadPosts": 7,
+   "spreadRatePercent": 18.42,
+   "medianViewsPerHour": 34.1
+  },
+  {
+   "name": "尻・脚フェチ",
+   "posts": 107,
+   "works": 96,
+   "eligiblePosts": 96,
+   "spreadPosts": 12,
+   "spreadRatePercent": 12.5,
+   "medianViewsPerHour": 14.6
+  },
+  {
+   "name": "人妻・主婦",
+   "posts": 223,
+   "works": 197,
+   "eligiblePosts": 198,
+   "spreadPosts": 23,
+   "spreadRatePercent": 11.62,
+   "medianViewsPerHour": 13.2
+  },
+  {
+   "name": "熟女",
+   "posts": 140,
+   "works": 119,
+   "eligiblePosts": 126,
+   "spreadPosts": 14,
+   "spreadRatePercent": 11.11,
+   "medianViewsPerHour": 9.0
+  },
+  {
+   "name": "姉・妹",
+   "posts": 69,
+   "works": 65,
+   "eligiblePosts": 60,
+   "spreadPosts": 6,
+   "spreadRatePercent": 10.0,
+   "medianViewsPerHour": 15.7
+  },
+  {
+   "name": "デビュー・新人",
+   "posts": 77,
+   "works": 68,
+   "eligiblePosts": 70,
+   "spreadPosts": 7,
+   "spreadRatePercent": 10.0,
+   "medianViewsPerHour": 7.6
+  },
+  {
+   "name": "女上司・OL・職場",
+   "posts": 97,
+   "works": 87,
+   "eligiblePosts": 84,
+   "spreadPosts": 8,
+   "spreadRatePercent": 9.52,
+   "medianViewsPerHour": 18.1
+  },
+  {
+   "name": "ハメ撮り・主観",
+   "posts": 130,
+   "works": 109,
+   "eligiblePosts": 114,
+   "spreadPosts": 8,
+   "spreadRatePercent": 7.02,
+   "medianViewsPerHour": 7.9
+  },
+  {
+   "name": "お姉さん",
+   "posts": 83,
+   "works": 71,
+   "eligiblePosts": 72,
+   "spreadPosts": 5,
+   "spreadRatePercent": 6.94,
+   "medianViewsPerHour": 10.2
+  },
+  {
+   "name": "巨乳",
+   "posts": 506,
+   "works": 420,
+   "eligiblePosts": 451,
+   "spreadPosts": 30,
+   "spreadRatePercent": 6.65,
+   "medianViewsPerHour": 8.6
+  },
+  {
+   "name": "NTR・不倫",
+   "posts": 149,
+   "works": 132,
+   "eligiblePosts": 134,
+   "spreadPosts": 8,
+   "spreadRatePercent": 5.97,
+   "medianViewsPerHour": 8.4
+  },
+  {
+   "name": "その他",
+   "posts": 60,
+   "works": 47,
+   "eligiblePosts": 55,
+   "spreadPosts": 3,
+   "spreadRatePercent": 5.45,
+   "medianViewsPerHour": 5.8
+  },
+  {
+   "name": "痴女",
+   "posts": 155,
+   "works": 137,
+   "eligiblePosts": 137,
+   "spreadPosts": 7,
+   "spreadRatePercent": 5.11,
+   "medianViewsPerHour": 19.6
+  },
+  {
+   "name": "素人",
+   "posts": 112,
+   "works": 90,
+   "eligiblePosts": 100,
+   "spreadPosts": 5,
+   "spreadRatePercent": 5.0,
+   "medianViewsPerHour": 4.5
+  },
+  {
+   "name": "アイドル・芸能人",
+   "posts": 45,
+   "works": 39,
+   "eligiblePosts": 40,
+   "spreadPosts": 2,
+   "spreadRatePercent": 5.0,
+   "medianViewsPerHour": 14.1
+  },
+  {
+   "name": "M男",
+   "posts": 22,
+   "works": 20,
+   "eligiblePosts": 21,
+   "spreadPosts": 1,
+   "spreadRatePercent": 4.76,
+   "medianViewsPerHour": 16.0
+  },
+  {
+   "name": "ギャル",
+   "posts": 52,
+   "works": 39,
+   "eligiblePosts": 50,
+   "spreadPosts": 2,
+   "spreadRatePercent": 4.0,
+   "medianViewsPerHour": 3.2
+  },
+  {
+   "name": "ニューハーフ・男の娘",
+   "posts": 38,
+   "works": 36,
+   "eligiblePosts": 30,
+   "spreadPosts": 1,
+   "spreadRatePercent": 3.33,
+   "medianViewsPerHour": 2.2
+  },
+  {
+   "name": "美少女",
+   "posts": 201,
+   "works": 173,
+   "eligiblePosts": 186,
+   "spreadPosts": 6,
+   "spreadRatePercent": 3.23,
+   "medianViewsPerHour": 10.8
+  },
+  {
+   "name": "VR",
+   "posts": 42,
+   "works": 37,
+   "eligiblePosts": 38,
+   "spreadPosts": 1,
+   "spreadRatePercent": 2.63,
+   "medianViewsPerHour": 7.3
+  },
+  {
+   "name": "ドラマ",
+   "posts": 47,
+   "works": 44,
+   "eligiblePosts": 43,
+   "spreadPosts": 1,
+   "spreadRatePercent": 2.33,
+   "medianViewsPerHour": 17.6
+  }
+ ],
+ "targets": [],
+ "posts": [],
+ "accounts": {},
+ "cards": {},
+ "works": {}
+}

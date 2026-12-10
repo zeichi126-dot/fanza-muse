@@ -1,0 +1,14 @@
+{
+ "batches": [
+  {
+   "batchId": "20261211-0048",
+   "generatedAt": "2026-12-11T00:48:23+09:00",
+   "specVersion": "v3",
+   "targetCount": 0,
+   "url": "https://zeichi126-dot.github.io/fanza-muse/batches/20261211-0048.json",
+   "fullDataUrl": null
+  }
+ ],
+ "updatedAt": "2026-12-11T00:48:23+09:00",
+ "note": "直近7日分は url（batches/<batchId>.json）、それより古いものは fullDataUrl（その回のコミットの data.json）で読める。最新の回の fullDataUrl は次の公開で入る"
+}
