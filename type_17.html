@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>投稿一覧：ニューハーフ・男の娘｜FANZAリンクカード投稿リサーチ</title>
+<style>
+:root { --bg:#FCFCFC; --fg:#141414; --muted:#6b6b6b; --line:#E6E6E6; --line2:#D5D5D5; --card:#FFFFFF; --soft:#F4F4F4; --bar:#2F2F2F; --good:#009957; --goodbg:#E6F8EF; --bad:#6b6b6b; --badbg:#F1F1F1; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; background:var(--bg); color:var(--fg); font-family: ui-sans-serif, system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif; font-size:14px; line-height:1.65; }
+a { color:inherit; }
+.layout { display:grid; grid-template-columns: 220px minmax(0,1fr); gap:32px; max-width:1400px; margin:0 auto; padding:32px 28px 64px; }
+nav.toc { position:sticky; top:24px; align-self:start; font-size:13px; }
+nav.toc .toc-title { font-weight:600; margin-bottom:8px; color:var(--muted); font-size:12px; letter-spacing:.04em; }
+nav.toc a { display:block; padding:6px 10px; border-radius:8px; text-decoration:none; color:#333; }
+nav.toc a:hover { background:var(--soft); }
+main { min-width:0; }
+header.page h1 { font-size:26px; line-height:1.35; margin:0 0 8px; font-weight:700; letter-spacing:-.01em; }
+header.page p { margin:0 0 8px; color:#444; }
+.updated { color:var(--muted); font-size:13px; }
+section.sec { margin-top:44px; }
+section.sec > h2 { font-size:20px; margin:0 0 14px; font-weight:700; }
+h3 { font-size:15px; margin:0 0 10px; font-weight:600; }
+.note { color:#444; margin:12px 0 0; }
+.cards { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:12px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+.card .k { font-size:12px; color:var(--muted); margin-bottom:4px; }
+.card .v { font-size:20px; font-weight:700; line-height:1.3; font-variant-numeric: tabular-nums; }
+.card .s { font-size:12px; color:#444; margin-top:4px; }
+.props { margin-top:14px; display:grid; grid-template-columns:max-content 1fr; gap:6px 20px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+.props dt { color:var(--muted); }
+.props dd { margin:0; }
+.grid2 { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1.25fr); gap:16px; align-items:start; }
+.panel { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; min-width:0; }
+.bars { display:flex; flex-direction:column; gap:7px; }
+.bar-row { display:grid; grid-template-columns: 130px minmax(0,1fr) 120px; gap:10px; align-items:center; font-size:13px; }
+.bar-label { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.bar-track { background:var(--soft); border-radius:9999px; height:12px; overflow:hidden; }
+.bar-fill { background:var(--bar); height:100%; border-radius:9999px; }
+.bar-val { text-align:right; font-variant-numeric: tabular-nums; color:#333; }
+.tablewrap { overflow-x:auto; }
+table { border-collapse:separate; border-spacing:0; width:100%; font-size:13px; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+thead th { background:var(--soft); color:#333; font-weight:600; white-space:nowrap; position:sticky; top:0; }
+tbody tr:hover td { background:#FAFAFA; }
+td.n, th.n { text-align:right; font-variant-numeric: tabular-nums; white-space:nowrap; }
+.panel table { border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+td.body { white-space:pre-wrap; word-break:break-word; min-width:260px; max-width:460px; }
+td.title { min-width:220px; max-width:380px; word-break:break-word; }
+td.url { font-size:12px; min-width:150px; max-width:190px; word-break:break-all; }
+td.types { min-width:110px; }
+.codebox pre { padding-right:84px; }
+td.url a { text-decoration:underline; text-underline-offset:2px; }
+.badge { display:inline-block; padding:1px 9px; border-radius:9999px; font-size:12px; white-space:nowrap; }
+.badge.good { background:var(--goodbg); color:var(--good); font-weight:600; }
+.badge.bad { background:var(--badbg); color:var(--bad); }
+.new { display:block; font-size:11px; color:#8a5a00; white-space:nowrap; margin-top:2px; }
+.controls { display:none; }
+html.js .controls { display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end; margin-bottom:12px; }
+.controls label { display:flex; flex-direction:column; gap:4px; font-size:12px; color:var(--muted); }
+select { font:inherit; padding:6px 10px; border:1px solid var(--line2); border-radius:8px; background:#fff; }
+.seg { display:inline-flex; border:1px solid var(--line2); border-radius:9999px; overflow:hidden; background:#fff; }
+.seg button { font:inherit; border:0; background:transparent; padding:5px 14px; cursor:pointer; color:#333; }
+.seg button[aria-pressed="true"] { background:var(--fg); color:#fff; }
+.count { font-size:13px; color:#444; margin:0 0 8px; }
+.pager { display:none; }
+html.js.paged .pager { display:flex; gap:8px; align-items:center; margin-top:12px; }
+button.btn, .copy { font:inherit; border:1px solid var(--line2); background:#fff; border-radius:8px; padding:5px 12px; cursor:pointer; }
+button.btn[disabled] { opacity:.4; cursor:default; }
+.codebox { position:relative; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+.codebox pre { margin:0; padding:16px; white-space:pre-wrap; word-break:break-word; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Noto Sans JP", monospace; font-size:13px; line-height:1.6; }
+.codebox.scroll pre { max-height:640px; overflow:auto; }
+.copy { display:none; position:absolute; top:10px; right:10px; font-size:12px; }
+html.js .copy { display:inline-block; }
+.sub { margin-top:22px; }
+footer { margin-top:48px; color:var(--muted); font-size:12px; }
+@media (max-width: 1000px) { .layout { grid-template-columns:1fr; } nav.toc { position:static; display:flex; flex-wrap:wrap; gap:4px; } .cards { grid-template-columns: repeat(2, minmax(0,1fr)); } .grid2 { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="layout" style="grid-template-columns:minmax(0,1fr)">
+  <main>
+    <p><a href="index.html">← トップへ戻る</a></p>
+    <header class="page"><h1>投稿一覧：ニューハーフ・男の娘</h1>
+      <div class="updated">収集期間：2026-12-28 10:18 〜 2026-12-28 22:18（JST）　最終更新：2026-12-29 00:34（JST）</div></header>
+    <p class="count">全 26件（表示/時の高い順）</p>
+    <div class="tablewrap">
+    <table><thead><tr><th>投稿文（Xのまま）</th><th>判定</th><th class="n">表示数</th><th class="n">表示/時</th><th>アカウント</th><th class="n">フォロワー</th><th>タイプ</th><th>作品タイトル</th><th>作品URL</th><th>投稿URL</th></tr></thead><tbody>
+<tr data-types="美少女／ニューハーフ・男の娘" data-spread="1" data-iph="1596.6" data-imp="7552"><td class="body">ガチで女子超えてるビジュなのに実はこっち側なのが最高すぎる
+ 
+ #ニューハーフ #男の娘</td><td><span class="badge good">伸びた</span></td><td class="n">7,552</td><td class="n">1,597</td><td class="acct">@aintyourconcern</td><td class="n">85</td><td class="types">美少女／ニューハーフ・男の娘</td><td class="title">ダントツ可愛い男の娘DEBUT 素顔はムッツリどMなコスプレイヤー ひめ（二十歳）</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=h_1133yako00087">https://video.dmm.co.jp/av/content/?id=h_1133yako00087</a></td><td class="url"><a href="https://x.com/aintyourconcern/status/2137408271812337805">https://x.com/aintyourconcern/status/2137408271812337805</a></td></tr>
+<tr data-types="ニューハーフ・男の娘" data-spread="0" data-iph="888.0" data-imp="3117"><td class="body">ビジュアルのハードルをプレイの熱量が完全に超えてくるやつだ。
+ 
+ #ニューハーフ #男の娘</td><td><span class="badge bad">伸びていない</span></td><td class="n">3,117</td><td class="n">888</td><td class="acct">@Cutieprincessyo</td><td class="n">58</td><td class="types">ニューハーフ・男の娘</td><td class="title">男の娘、完全メス化これくしょん46 姫岡しあ</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=hery00155">https://video.dmm.co.jp/av/content/?id=hery00155</a></td><td class="url"><a href="https://x.com/Cutieprincessyo/status/2137425513392243072">https://x.com/Cutieprincessyo/status/2137425513392243072</a></td></tr>
+<tr data-types="デビュー・新人／ニューハーフ・男の娘" data-spread="0" data-iph="790.3" data-imp="3169"><td class="body">美容系インフルエンサー9頭身美女、希咲るか
+ 
+ #ニューハーフ #男の娘</td><td><span class="badge bad">伸びていない</span></td><td class="n">3,169</td><td class="n">790</td><td class="acct">@ManoloSanchezRi</td><td class="n">159</td><td class="types">デビュー・新人／ニューハーフ・男の娘</td><td class="title">キミの隣がイイ。美しく、麗しい勃起が止まらない9頭身ペニス美女AV DEBUT 希咲るか</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=dsod00142">https://video.dmm.co.jp/av/content/?id=dsod00142</a></td><td class="url"><a href="https://x.com/ManoloSanchezRi/status/2137418093744042364">https://x.com/ManoloSanchezRi/status/2137418093744042364</a></td></tr>
+<tr data-types="ニューハーフ・男の娘" data-spread="0" data-iph="359.1" data-imp="2826"><td class="body">眩いほど可愛い❤
+ 
+ #ニューハーフ #男の娘</td><td><span class="badge bad">伸びていない</span></td><td class="n">2,826</td><td class="n">359</td><td class="acct">@Cutieprincessyo</td><td class="n">58</td><td class="types">ニューハーフ・男の娘</td><td class="title">男の娘、完全メス化これくしょん56 早見さな</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=hery00169">https://video.dmm.co.jp/av/content/?id=hery00169</a></td><td class="url"><a href="https://x.com/Cutieprincessyo/status/2137360581149753796">https://x.com/Cutieprincessyo/status/2137360581149753796</a></td></tr>
+<tr data-types="美少女／ニューハーフ・男の娘" data-spread="0" data-iph="318.1" data-imp="1145"><td class="body">見た目は完璧な美少女なのに男の娘とか脳がバグるわ笑</td><td><span class="badge bad">伸びていない</span></td><td class="n">1,145</td><td class="n">318</td><td class="acct">@danjoyoshi</td><td class="n">79,000</td><td class="types">美少女／ニューハーフ・男の娘</td><td class="title">ダントツ可愛い男の娘DEBUT 素顔はムッツリどMなコスプレイヤー ひめ（二十歳）</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=h_1133yako00087">https://video.dmm.co.jp/av/content/?id=h_1133yako00087</a></td><td class="url"><a href="https://x.com/danjoyoshi/status/2137515657272959139">https://x.com/danjoyoshi/status/2137515657272959139</a></td></tr>
+<tr data-types="ニューハーフ・男の娘" data-spread="0" data-iph="298.0" data-imp="1815"><td class="body">未体験ゾーンへの扉を開ける鍵は、どうやらこの定点カメラの映像にあるみたい。
+ 
+ #ニューハーフ #男の娘</td><td><span class="badge bad">伸びていない</span></td><td class="n">1,815</td><td class="n">298</td><td class="acct">@Cutieprincessyo</td><td class="n">58</td><td class="types">ニューハーフ・男の娘</td><td class="title">ニュウハーフ デリヘル 木本美織</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=h_1820adhn00028">https://video.dmm.co.jp/av/content/?id=h_1820adhn00028</a></td><td class="url"><a href="https://x.com/Cutieprincessyo/status/2137387273880822165">https://x.com/Cutieprincessyo/status/2137387273880822165</a></td></tr>
+<tr data-types="ニューハーフ・男の娘" data-spread="0" data-iph="256.2" data-imp="807"><td class="body">泡まみれのマットプレイと聞いて想像力が暴走を始めて止まらないアラフォー。</td><td><span class="badge bad">伸びていない</span></td><td class="n">807</td><td class="n">256</td><td class="acct">@sukusui18</td><td class="n">1,857</td><td class="types">ニューハーフ・男の娘</td><td class="title">ベロキスSOAP 小峰るか</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=fem00001">https://video.dmm.co.jp/av/content/?id=fem00001</a></td><td class="url"><a href="https://x.com/sukusui18/status/2137523709468680310">https://x.com/sukusui18/status/2137523709468680310</a></td></tr>
+<tr data-types="ニューハーフ・男の娘" data-spread="0" data-iph="228.1" data-imp="1535"><td class="body">見た目は完全に守りたくなる可愛い女の子なのにまさかの装備付きだよ
+ 
+ #ニューハーフ #男の娘</td><td><span class="badge bad">伸びていない</span></td><td class="n">1,535</td><td class="n">228</td><td class="acct">@Cutieprincessyo</td><td class="n">58</td><td class="types">ニューハーフ・男の娘</td><td class="title">華奢で思わず抱きしめたくなるメチャンコ可愛い竿アリ玉アリ男の娘 ハルキ</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=hazu00004">https://video.dmm.co.jp/av/content/?id=hazu00004</a></td><td class="url"><a href="https://x.com/Cutieprincessyo/status/2137469180672946244">https://x.com/Cutieprincessyo/status/2137469180672946244</a></td></tr>
+<tr data-types="ニューハーフ・男の娘" data-spread="0" data-iph="183.8" data-imp="623"><td class="body">タイムラインで偶然これを見かけた人は今夜絶対に検索しちゃう呪いにかかる。
+ 
+ #ニューハーフ #男の娘</td><td><span class="badge bad">伸びていない</span></td><td class="n">623</td><td class="n">184</td><td class="acct">@aintyourconcern</td><td class="n">85</td><td class="types">ニューハーフ・男の娘</td><td class="title">聖水＋ベロキスSOAP 滝川まゆり</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=oppw00095">https://video.dmm.co.jp/av/content/?id=oppw00095</a></td><td class="url"><a href="https://x.com/aintyourconcern/status/2137520147074371815">https://x.com/aintyourconcern/status/2137520147074371815</a></td></tr>
+<tr data-types="ニューハーフ・男の娘" data-spread="0" data-iph="172.1" data-imp="618"><td class="body">お風呂場でのイチャイチャが自然すぎて、見入っちゃうやつだわ。</td><td><span class="badge bad">伸びていない</span></td><td class="n">618</td><td class="n">172</td><td class="acct">@haruna_i12</td><td class="n">477</td><td class="types">ニューハーフ・男の娘</td><td class="title">ニュウハーフ デリヘル 木本美織</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=h_1820adhn00028">https://video.dmm.co.jp/av/content/?id=h_1820adhn00028</a></td><td class="url"><a href="https://x.com/haruna_i12/status/2137424304421929393">https://x.com/haruna_i12/status/2137424304421929393</a></td></tr>
+<tr data-types="ニューハーフ・男の娘" data-spread="0" data-iph="143.1" data-imp="1103"><td class="body">見た目の清楚さと溢れ出るメス感のギャップで脳がバグるわ。</td><td><span class="badge bad">伸びていない</span></td><td class="n">1,103</td><td class="n">143</td><td class="acct">@gensenotokonoko</td><td class="n">13,986</td><td class="types">ニューハーフ・男の娘</td><td class="title">男の娘、完全メス化これくしょん37 愛瀬まりさ</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=hery00142">https://video.dmm.co.jp/av/content/?id=hery00142</a></td><td class="url"><a href="https://x.com/gensenotokonoko/status/2137363402863595987">https://x.com/gensenotokonoko/status/2137363402863595987</a></td></tr>
+<tr data-types="ニューハーフ・男の娘" data-spread="0" data-iph="138.5" data-imp="493"><td class="body">■44作目、もはや文化</td><td><span class="badge bad">伸びていない</span></td><td class="n">493</td><td class="n">138</td><td class="acct">@tikahalimmelani</td><td class="n">1</td><td class="types">ニューハーフ・男の娘</td><td class="title">男の娘、完全メス化これくしょん44 希乃</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=hery00152">https://video.dmm.co.jp/av/content/?id=hery00152</a></td><td class="url"><a href="https://x.com/tikahalimmelani/status/2137516294320844901">https://x.com/tikahalimmelani/status/2137516294320844901</a></td></tr>
+<tr data-types="ニューハーフ・男の娘" data-spread="0" data-iph="119.9" data-imp="723"><td class="body">―片岡ゆうさんの名前を聞いただけで、まだ頬が熱くなる</td><td><span class="badge bad">伸びていない</span></td><td class="n">723</td><td class="n">120</td><td class="acct">@adlbyrm</td><td class="n">189</td><td class="types">ニューハーフ・男の娘</td><td class="title">男の娘、完全メス化これくしょん57 片岡ゆう</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=hery00173">https://video.dmm.co.jp/av/content/?id=hery00173</a></td><td class="url"><a href="https://x.com/adlbyrm/status/2137480202473353529">https://x.com/adlbyrm/status/2137480202473353529</a></td></tr>
+<tr data-types="ニューハーフ・男の娘／ハメ撮り・主観" data-spread="0" data-iph="112.3" data-imp="402"><td class="body">▶【速報】近藤ムムさん、可憐の定義を書き換えた模様</td><td><span class="badge bad">伸びていない</span></td><td class="n">402</td><td class="n">112</td><td class="acct">@BobHems</td><td class="n">123</td><td class="types">ニューハーフ・男の娘／ハメ撮り・主観</td><td class="title">世界一可憐でえっちぃ男の娘 近藤ムム</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=hery00153">https://video.dmm.co.jp/av/content/?id=hery00153</a></td><td class="url"><a href="https://x.com/BobHems/status/2137517241264726232">https://x.com/BobHems/status/2137517241264726232</a></td></tr>
+<tr data-types="女上司・OL・職場／ニューハーフ・男の娘" data-spread="0" data-iph="87.6" data-imp="648"><td class="body">━━机の前に座るたび、柚木れんかさんの誘惑を思い出して落ち着かない</td><td><span class="badge bad">伸びていない</span></td><td class="n">648</td><td class="n">88</td><td class="acct">@alonzopare</td><td class="n">53</td><td class="types">女上司・OL・職場／ニューハーフ・男の娘</td><td class="title">いま、私の勃起見たでしょ？机の上にテントが当たるスカートを見てしまった僕は、勃起テントを押し付けられるように誘惑され続けた。 柚木れんか</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=dsod00034">https://video.dmm.co.jp/av/content/?id=dsod00034</a></td><td class="url"><a href="https://x.com/alonzopare/status/2137367967524626749">https://x.com/alonzopare/status/2137367967524626749</a></td></tr>
+<tr data-types="ニューハーフ・男の娘" data-spread="0" data-iph="64.9" data-imp="335"><td class="body">無理矢理作った笑顔のすぐ後にガチのスケベになる最高さ。
+ 
+ #ニューハーフ #男の娘</td><td><span class="badge bad">伸びていない</span></td><td class="n">335</td><td class="n">65</td><td class="acct">@lqnates</td><td class="n">10</td><td class="types">ニューハーフ・男の娘</td><td class="title">男の娘、完全メス化これくしょん44 希乃</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=hery00152">https://video.dmm.co.jp/av/content/?id=hery00152</a></td><td class="url"><a href="https://x.com/lqnates/status/2137493348516757762">https://x.com/lqnates/status/2137493348516757762</a></td></tr>
+<tr data-types="ドラマ／ニューハーフ・男の娘" data-spread="0" data-iph="44.8" data-imp="160"><td class="body">これ絶対夜中にこっそりイヤホンつけて見ちゃうやつだわ。</td><td><span class="badge bad">伸びていない</span></td><td class="n">160</td><td class="n">45</td><td class="acct">@sachirin07</td><td class="n">7</td><td class="types">ドラマ／ニューハーフ・男の娘</td><td class="title">猫神家の一族 如月もな</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=fem00030">https://video.dmm.co.jp/av/content/?id=fem00030</a></td><td class="url"><a href="https://x.com/sachirin07/status/2137516159859666968">https://x.com/sachirin07/status/2137516159859666968</a></td></tr>
+<tr data-types="ニューハーフ・男の娘" data-spread="0" data-iph="37.9" data-imp="202"><td class="body">🎬【号外】青山ネルさん、第45弾で完全に別人級</td><td><span class="badge bad">伸びていない</span></td><td class="n">202</td><td class="n">38</td><td class="acct">@sardinha123dsad</td><td class="n">204</td><td class="types">ニューハーフ・男の娘</td><td class="title">男の娘、完全メス化これくしょん45 青山ネル</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=hery00154">https://video.dmm.co.jp/av/content/?id=hery00154</a></td><td class="url"><a href="https://x.com/sardinha123dsad/status/2137490806349222138">https://x.com/sardinha123dsad/status/2137490806349222138</a></td></tr>
+<tr data-types="デビュー・新人／美少女／ニューハーフ・男の娘" data-spread="0" data-iph="29.2" data-imp="178"><td class="body">ニューハーフあかん
+【PR】</td><td><span class="badge bad">伸びていない</span></td><td class="n">178</td><td class="n">29</td><td class="acct">@enriquez_ae</td><td class="n">175</td><td class="types">デビュー・新人／美少女／ニューハーフ・男の娘</td><td class="title">天然美少女ニューハーフ。 水瀬りくな</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=dsod00173">https://video.dmm.co.jp/av/content/?id=dsod00173</a></td><td class="url"><a href="https://x.com/enriquez_ae/status/2137479355668496866">https://x.com/enriquez_ae/status/2137479355668496866</a></td></tr>
+<tr data-types="デビュー・新人／ニューハーフ・男の娘" data-spread="0" data-iph="9.0" data-imp="54"><td class="body">⏬こう見えて、の破壊力よ 【PR】</td><td><span class="badge bad">伸びていない</span></td><td class="n">54</td><td class="n">9</td><td class="acct">@yinawildanxwl</td><td class="n">2</td><td class="types">デビュー・新人／ニューハーフ・男の娘</td><td class="title">AVデビュー 私こう見えてオチンチンついてます。河宮かの</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=bokd00320">https://video.dmm.co.jp/av/content/?id=bokd00320</a></td><td class="url"><a href="https://x.com/yinawildanxwl/status/2137389214572671365">https://x.com/yinawildanxwl/status/2137389214572671365</a></td></tr>
+<tr data-types="ニューハーフ・男の娘" data-spread="0" data-iph="0.5" data-imp="4"><td class="body">240分もこの破壊力抜群のギャップを浴び続けられるとかコスパ良すぎ</td><td><span class="badge bad">伸びていない</span></td><td class="n">4</td><td class="n">0</td><td class="acct">@liezlacatalan</td><td class="n">7</td><td class="types">ニューハーフ・男の娘</td><td class="title">可愛い顔をしてアニメ声で痴女る、ちび炉利ニューハーフちゃん。濃厚6パコパコ収録</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=hazuh00005">https://video.dmm.co.jp/av/content/?id=hazuh00005</a></td><td class="url"><a href="https://x.com/liezlacatalan/status/2137362899584655815">https://x.com/liezlacatalan/status/2137362899584655815</a></td></tr>
+<tr data-types="ニューハーフ・男の娘" data-spread="0" data-iph="0.4" data-imp="1"><td class="body">♦タクシーの後部座席で隣に座る距離感、あれは反則だと思う</td><td><span class="badge bad">伸びていない</span></td><td class="n">1</td><td class="n">0</td><td class="acct">@3liEl3ttar</td><td class="n">10</td><td class="types">ニューハーフ・男の娘</td><td class="title">僕とおちんちんのついている彼女の一日、タクシーデート4 聖菜はづき</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=tcd00321">https://video.dmm.co.jp/av/content/?id=tcd00321</a></td><td class="url"><a href="https://x.com/3liEl3ttar/status/2137444560322326838">https://x.com/3liEl3ttar/status/2137444560322326838</a></td></tr>
+<tr data-types="ニューハーフ・男の娘／ハメ撮り・主観" data-spread="0" data-iph="0.2" data-imp="1"><td class="body">🔶鞠るりさんを思い出すと、なぜか急に恋愛映画が観たくなる</td><td><span class="badge bad">伸びていない</span></td><td class="n">1</td><td class="n">0</td><td class="acct">@jonathansgg399</td><td class="n">0</td><td class="types">ニューハーフ・男の娘／ハメ撮り・主観</td><td class="title">僕は男の娘に恋をする 鞠るり</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=hery00161">https://video.dmm.co.jp/av/content/?id=hery00161</a></td><td class="url"><a href="https://x.com/jonathansgg399/status/2137484837619741176">https://x.com/jonathansgg399/status/2137484837619741176</a></td></tr>
+<tr data-types="ニューハーフ・男の娘" data-spread="0" data-iph="0.1" data-imp="1"><td class="body">∴【悲報】riisaさんの変身ぶりに、見る側の認識が追いつかない</td><td><span class="badge bad">伸びていない</span></td><td class="n">1</td><td class="n">0</td><td class="acct">@mujde_cevik</td><td class="n">10</td><td class="types">ニューハーフ・男の娘</td><td class="title">男の娘、完全メス化これくしょん38 riisa</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=hery00143">https://video.dmm.co.jp/av/content/?id=hery00143</a></td><td class="url"><a href="https://x.com/mujde_cevik/status/2137365975037329912">https://x.com/mujde_cevik/status/2137365975037329912</a></td></tr>
+<tr data-types="ニューハーフ・男の娘" data-spread="0" data-iph="0.1" data-imp="1"><td class="body">フル勃起でアヘ顔かます姿に、こっちの理性もあっさり崩壊しちゃった休日でした。</td><td><span class="badge bad">伸びていない</span></td><td class="n">1</td><td class="n">0</td><td class="acct">@maliaburroughs3</td><td class="n">369</td><td class="types">ニューハーフ・男の娘</td><td class="title">地味すぎるニューハーフさん、覚醒する。敏感過ぎるビンビン乳首とチ〇ポを持つ田舎住まいのムッツリスケベ女の記録。</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=h_1133yako00088">https://video.dmm.co.jp/av/content/?id=h_1133yako00088</a></td><td class="url"><a href="https://x.com/maliaburroughs3/status/2137365416368595253">https://x.com/maliaburroughs3/status/2137365416368595253</a></td></tr>
+<tr data-types="ニューハーフ・男の娘" data-spread="0" data-iph="0.1" data-imp="1"><td class="body">💣清純派が癒し役に回る構図には、財布のひもまで緩む</td><td><span class="badge bad">伸びていない</span></td><td class="n">1</td><td class="n">0</td><td class="acct">@auliasavitrinia</td><td class="n">0</td><td class="types">ニューハーフ・男の娘</td><td class="title">イってみようヤッてみよう男の娘ヘルス 清純派美少女がヘルス嬢になってあなたを癒してあげる 岡野ひな</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=oppw00075">https://video.dmm.co.jp/av/content/?id=oppw00075</a></td><td class="url"><a href="https://x.com/auliasavitrinia/status/2137462876222976452">https://x.com/auliasavitrinia/status/2137462876222976452</a></td></tr>
+    </tbody></table>
+    </div>
+  </main>
+</div>
+</body>
+</html>

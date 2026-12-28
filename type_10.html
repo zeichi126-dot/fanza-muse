@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>投稿一覧：VR｜FANZAリンクカード投稿リサーチ</title>
+<style>
+:root { --bg:#FCFCFC; --fg:#141414; --muted:#6b6b6b; --line:#E6E6E6; --line2:#D5D5D5; --card:#FFFFFF; --soft:#F4F4F4; --bar:#2F2F2F; --good:#009957; --goodbg:#E6F8EF; --bad:#6b6b6b; --badbg:#F1F1F1; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; background:var(--bg); color:var(--fg); font-family: ui-sans-serif, system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif; font-size:14px; line-height:1.65; }
+a { color:inherit; }
+.layout { display:grid; grid-template-columns: 220px minmax(0,1fr); gap:32px; max-width:1400px; margin:0 auto; padding:32px 28px 64px; }
+nav.toc { position:sticky; top:24px; align-self:start; font-size:13px; }
+nav.toc .toc-title { font-weight:600; margin-bottom:8px; color:var(--muted); font-size:12px; letter-spacing:.04em; }
+nav.toc a { display:block; padding:6px 10px; border-radius:8px; text-decoration:none; color:#333; }
+nav.toc a:hover { background:var(--soft); }
+main { min-width:0; }
+header.page h1 { font-size:26px; line-height:1.35; margin:0 0 8px; font-weight:700; letter-spacing:-.01em; }
+header.page p { margin:0 0 8px; color:#444; }
+.updated { color:var(--muted); font-size:13px; }
+section.sec { margin-top:44px; }
+section.sec > h2 { font-size:20px; margin:0 0 14px; font-weight:700; }
+h3 { font-size:15px; margin:0 0 10px; font-weight:600; }
+.note { color:#444; margin:12px 0 0; }
+.cards { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:12px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+.card .k { font-size:12px; color:var(--muted); margin-bottom:4px; }
+.card .v { font-size:20px; font-weight:700; line-height:1.3; font-variant-numeric: tabular-nums; }
+.card .s { font-size:12px; color:#444; margin-top:4px; }
+.props { margin-top:14px; display:grid; grid-template-columns:max-content 1fr; gap:6px 20px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+.props dt { color:var(--muted); }
+.props dd { margin:0; }
+.grid2 { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1.25fr); gap:16px; align-items:start; }
+.panel { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; min-width:0; }
+.bars { display:flex; flex-direction:column; gap:7px; }
+.bar-row { display:grid; grid-template-columns: 130px minmax(0,1fr) 120px; gap:10px; align-items:center; font-size:13px; }
+.bar-label { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.bar-track { background:var(--soft); border-radius:9999px; height:12px; overflow:hidden; }
+.bar-fill { background:var(--bar); height:100%; border-radius:9999px; }
+.bar-val { text-align:right; font-variant-numeric: tabular-nums; color:#333; }
+.tablewrap { overflow-x:auto; }
+table { border-collapse:separate; border-spacing:0; width:100%; font-size:13px; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+thead th { background:var(--soft); color:#333; font-weight:600; white-space:nowrap; position:sticky; top:0; }
+tbody tr:hover td { background:#FAFAFA; }
+td.n, th.n { text-align:right; font-variant-numeric: tabular-nums; white-space:nowrap; }
+.panel table { border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+td.body { white-space:pre-wrap; word-break:break-word; min-width:260px; max-width:460px; }
+td.title { min-width:220px; max-width:380px; word-break:break-word; }
+td.url { font-size:12px; min-width:150px; max-width:190px; word-break:break-all; }
+td.types { min-width:110px; }
+.codebox pre { padding-right:84px; }
+td.url a { text-decoration:underline; text-underline-offset:2px; }
+.badge { display:inline-block; padding:1px 9px; border-radius:9999px; font-size:12px; white-space:nowrap; }
+.badge.good { background:var(--goodbg); color:var(--good); font-weight:600; }
+.badge.bad { background:var(--badbg); color:var(--bad); }
+.new { display:block; font-size:11px; color:#8a5a00; white-space:nowrap; margin-top:2px; }
+.controls { display:none; }
+html.js .controls { display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end; margin-bottom:12px; }
+.controls label { display:flex; flex-direction:column; gap:4px; font-size:12px; color:var(--muted); }
+select { font:inherit; padding:6px 10px; border:1px solid var(--line2); border-radius:8px; background:#fff; }
+.seg { display:inline-flex; border:1px solid var(--line2); border-radius:9999px; overflow:hidden; background:#fff; }
+.seg button { font:inherit; border:0; background:transparent; padding:5px 14px; cursor:pointer; color:#333; }
+.seg button[aria-pressed="true"] { background:var(--fg); color:#fff; }
+.count { font-size:13px; color:#444; margin:0 0 8px; }
+.pager { display:none; }
+html.js.paged .pager { display:flex; gap:8px; align-items:center; margin-top:12px; }
+button.btn, .copy { font:inherit; border:1px solid var(--line2); background:#fff; border-radius:8px; padding:5px 12px; cursor:pointer; }
+button.btn[disabled] { opacity:.4; cursor:default; }
+.codebox { position:relative; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+.codebox pre { margin:0; padding:16px; white-space:pre-wrap; word-break:break-word; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Noto Sans JP", monospace; font-size:13px; line-height:1.6; }
+.codebox.scroll pre { max-height:640px; overflow:auto; }
+.copy { display:none; position:absolute; top:10px; right:10px; font-size:12px; }
+html.js .copy { display:inline-block; }
+.sub { margin-top:22px; }
+footer { margin-top:48px; color:var(--muted); font-size:12px; }
+@media (max-width: 1000px) { .layout { grid-template-columns:1fr; } nav.toc { position:static; display:flex; flex-wrap:wrap; gap:4px; } .cards { grid-template-columns: repeat(2, minmax(0,1fr)); } .grid2 { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="layout" style="grid-template-columns:minmax(0,1fr)">
+  <main>
+    <p><a href="index.html">← トップへ戻る</a></p>
+    <header class="page"><h1>投稿一覧：VR</h1>
+      <div class="updated">収集期間：2026-12-28 10:18 〜 2026-12-28 22:18（JST）　最終更新：2026-12-29 00:34（JST）</div></header>
+    <p class="count">全 34件（表示/時の高い順）</p>
+    <div class="tablewrap">
+    <table><thead><tr><th>投稿文（Xのまま）</th><th>判定</th><th class="n">表示数</th><th class="n">表示/時</th><th>アカウント</th><th class="n">フォロワー</th><th>タイプ</th><th>作品タイトル</th><th>作品URL</th><th>投稿URL</th></tr></thead><tbody>
+<tr data-types="お姉さん／VR／姉・妹" data-spread="0" data-iph="351.9" data-imp="908"><td class="body">圧倒的プロポーションのドSお姉さんに転がされて、思わず反り上げるわ</td><td><span class="badge bad">伸びていない</span></td><td class="n">908</td><td class="n">352</td><td class="acct">@terhoepenc559</td><td class="n">319</td><td class="types">お姉さん／VR／姉・妹</td><td class="title">【VR】【革フェチ特化】173cm 長身足長ドSお姉さんの光沢レザーサディスティックファック 滝ゆいな</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=aquco00159">https://video.dmm.co.jp/av/content/?id=aquco00159</a></td><td class="url"><a href="https://x.com/terhoepenc559/status/2137532421474308500">https://x.com/terhoepenc559/status/2137532421474308500</a></td></tr>
+<tr data-types="VR／ハメ撮り・主観" data-spread="0" data-iph="285.8" data-imp="766"><td class="body">【PR】彼女が最高だから酔ってるのもいいよなw⬇️</td><td><span class="badge bad">伸びていない</span></td><td class="n">766</td><td class="n">286</td><td class="acct">@c1vbk8896i87483</td><td class="n">78</td><td class="types">VR／ハメ撮り・主観</td><td class="title">【VR】これぞ8K！顔面特化アングルVR ～美顔x高身長xエロい！カノジョとキスしっぱなし中出しSEX～ 八神七々実</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=vrkm01955">https://video.dmm.co.jp/av/content/?id=vrkm01955</a></td><td class="url"><a href="https://x.com/c1vbk8896i87483/status/2137439278489804986">https://x.com/c1vbk8896i87483/status/2137439278489804986</a></td></tr>
+<tr data-types="VR／美少女" data-spread="0" data-iph="276.2" data-imp="1986"><td class="body">ご主人さまっ！！！
+今日はいかがしますか？
+にことらぶらぶしてくださいますか？</td><td><span class="badge bad">伸びていない</span></td><td class="n">1,986</td><td class="n">276</td><td class="acct">@ThomasC65373091</td><td class="n">94</td><td class="types">VR／美少女</td><td class="title">【VR】にこにご主人さまの大事なお精子いっぱいくださいっ きゃわイイお顔とお口で一滴残らず受け止める、 きゅるるん瞳のおしゃぶりメイド 川越にこ</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=sivr00449">https://video.dmm.co.jp/av/content/?id=sivr00449</a></td><td class="url"><a href="https://x.com/ThomasC65373091/status/2137462695079407795">https://x.com/ThomasC65373091/status/2137462695079407795</a></td></tr>
+<tr data-types="女上司・OL・職場／VR／巨乳" data-spread="0" data-iph="146.2" data-imp="367"><td class="body">仕事で成績出て
+この見返りあったら頑張っちゃう？🤭
+【PR】
+#巨乳 #爆乳 #メイド</td><td><span class="badge bad">伸びていない</span></td><td class="n">367</td><td class="n">146</td><td class="acct">@yuzuki111yuzu</td><td class="n">8,547</td><td class="types">女上司・OL・職場／VR／巨乳</td><td class="title">【VR】エレガントなJcup女社長と地位逆転！？ボク専用の従順ドスケベ性処理メイドにできる世界 ひなの花音</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=ipvr00390">https://video.dmm.co.jp/av/content/?id=ipvr00390</a></td><td class="url"><a href="https://x.com/yuzuki111yuzu/status/2137440611905184071">https://x.com/yuzuki111yuzu/status/2137440611905184071</a></td></tr>
+<tr data-types="女上司・OL・職場／痴女／VR" data-spread="0" data-iph="84.6" data-imp="406"><td class="body">【PR】飲みすぎても優しく介抱してくれる後輩が可愛いw⬇️</td><td><span class="badge bad">伸びていない</span></td><td class="n">406</td><td class="n">85</td><td class="acct">@Alice150063</td><td class="n">157</td><td class="types">女上司・OL・職場／痴女／VR</td><td class="title">【VR】会社の飲み会で飲みすぎたボクを介抱してくれた後輩が耳元で言う淫語と、彼女の吐息にゾクゾクが止まらず、朝までヤリまくったゼロ距離ささやき誘惑SEX 鈴音まゆ</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=savr01294">https://video.dmm.co.jp/av/content/?id=savr01294</a></td><td class="url"><a href="https://x.com/Alice150063/status/2137497892034404396">https://x.com/Alice150063/status/2137497892034404396</a></td></tr>
+<tr data-types="VR" data-spread="0" data-iph="65.7" data-imp="513"><td class="body">「チューしちゃおっかな」ちょっぴり生意気な後輩たまらんわ。</td><td><span class="badge bad">伸びていない</span></td><td class="n">513</td><td class="n">66</td><td class="acct">@TotAl3gxnrw</td><td class="n">611</td><td class="types">VR</td><td class="title">【VR】心地良いタメ口の後輩とゲリラ豪雨で緊急ラブホ避難… 童貞を見透かされ死ぬほど恥ずかしがってたら「じゃあ卒業しちゃう？」色白美肌が病みつきになる中出し筆おろし体験 皆瀬あかり</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=kavr00266">https://video.dmm.co.jp/av/content/?id=kavr00266</a></td><td class="url"><a href="https://x.com/TotAl3gxnrw/status/2137361826224734514">https://x.com/TotAl3gxnrw/status/2137361826224734514</a></td></tr>
+<tr data-types="痴女／VR／巨乳／ハメ撮り・主観" data-spread="0" data-iph="60.1" data-imp="460"><td class="body">👇木村愛心さんがVRで会いに来る時代、ニュースにすべき</td><td><span class="badge bad">伸びていない</span></td><td class="n">460</td><td class="n">60</td><td class="acct">@MuhammerSemizo</td><td class="n">266</td><td class="types">痴女／VR／巨乳／ハメ撮り・主観</td><td class="title">【VR】上から優しく見下ろされながら授乳手コキ Lcupパイズリ 杭打ち騎乗位 木村愛心にとことん甘やかされ弄ばれる</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=sivr00496">https://video.dmm.co.jp/av/content/?id=sivr00496</a></td><td class="url"><a href="https://x.com/MuhammerSemizo/status/2137363991098015973">https://x.com/MuhammerSemizo/status/2137363991098015973</a></td></tr>
+<tr data-types="VR／ハメ撮り・主観" data-spread="0" data-iph="59.7" data-imp="227"><td class="body">→【号外】響蓮の甘サド笑顔、顔面の圧だけで管理される時代へ</td><td><span class="badge bad">伸びていない</span></td><td class="n">227</td><td class="n">60</td><td class="acct">@hanisafitrj0cj</td><td class="n">7</td><td class="types">VR／ハメ撮り・主観</td><td class="title">【VR】シン・顔面特化アングルVR ～響蓮に笑顔で捕食されて、寸止め！寸止め！寸止め！で甘サド射精管理！！～ 響蓮</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=vrkm01906">https://video.dmm.co.jp/av/content/?id=vrkm01906</a></td><td class="url"><a href="https://x.com/hanisafitrj0cj/status/2137422357421781331">https://x.com/hanisafitrj0cj/status/2137422357421781331</a></td></tr>
+<tr data-types="VR／巨乳" data-spread="0" data-iph="52.8" data-imp="149"><td class="body">えっと、、、ぜひお願い致します🤗</td><td><span class="badge bad">伸びていない</span></td><td class="n">149</td><td class="n">53</td><td class="acct">@ryuu6341</td><td class="n">3,005</td><td class="types">VR／巨乳</td><td class="title">【VR】久しぶりに再会した元カノはおっぱいが想像以上に育っていて自慢げにパイズリしてくる 一条みお</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=savr00519">https://video.dmm.co.jp/av/content/?id=savr00519</a></td><td class="url"><a href="https://x.com/ryuu6341/status/2137437124198621665">https://x.com/ryuu6341/status/2137437124198621665</a></td></tr>
+<tr data-types="お姉さん／VR／姉・妹／ハメ撮り・主観" data-spread="0" data-iph="40.2" data-imp="187"><td class="body">🎯姉の部屋着を連想してしまう。五日市芽依のせいで実家に帰りづらい</td><td><span class="badge bad">伸びていない</span></td><td class="n">187</td><td class="n">40</td><td class="acct">@farahfadilaheki</td><td class="n">11</td><td class="types">お姉さん／VR／姉・妹／ハメ撮り・主観</td><td class="title">【VR】8K お姉ちゃんは独身アラサー限界OL 隙しか見せない部屋着Gカップぽろんの無自覚誘惑に負けてしまい…一日だけ…心のスキマを埋める圧倒おっぱいなめなめSEX 五日市芽依</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=dsvr00049">https://video.dmm.co.jp/av/content/?id=dsvr00049</a></td><td class="url"><a href="https://x.com/farahfadilaheki/status/2137501128401281126">https://x.com/farahfadilaheki/status/2137501128401281126</a></td></tr>
+<tr data-types="痴女／VR" data-spread="0" data-iph="25.9" data-imp="90"><td class="body">出たばかりなのに、もう刺さった。
+沙月恵奈、第一印象これ。
+#ad 18禁</td><td><span class="badge bad">伸びていない</span></td><td class="n">90</td><td class="n">26</td><td class="acct">@c5he0</td><td class="n">8</td><td class="types">痴女／VR</td><td class="title">【VR】入店から、エンジン全開！！マシュマロ猥褻ボディと、独特な淫語責めで非日常空間が味わえる極上RQ（レースクイーン）ヘルス 沙月恵奈</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=savr01255">https://video.dmm.co.jp/av/content/?id=savr01255</a></td><td class="url"><a href="https://x.com/c5he0/status/2137518930759459018">https://x.com/c5he0/status/2137518930759459018</a></td></tr>
+<tr data-types="VR／美少女" data-spread="0" data-iph="24.2" data-imp="194"><td class="body">今まで経験ないから、特別に生でいいよってアリ？</td><td><span class="badge bad">伸びていない</span></td><td class="n">194</td><td class="n">24</td><td class="acct">@restricted18_Y</td><td class="n">6,829</td><td class="types">VR／美少女</td><td class="title">【VR】「キミ、童貞でしょ？」サークル二次会のカラオケ店童貞ハンターと噂の先輩にナマで筆おろしされた話 橋本りこ</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=hnvr00123">https://video.dmm.co.jp/av/content/?id=hnvr00123</a></td><td class="url"><a href="https://x.com/restricted18_Y/status/2137358369736294713">https://x.com/restricted18_Y/status/2137358369736294713</a></td></tr>
+<tr data-types="VR／巨乳／ハメ撮り・主観" data-spread="0" data-iph="22.0" data-imp="108"><td class="body">【AD】白衣でカウンセリングしてくれる美人には、本能的に心を預けてしまう</td><td><span class="badge bad">伸びていない</span></td><td class="n">108</td><td class="n">22</td><td class="acct">@alaianeferreira</td><td class="n">77</td><td class="types">VR／巨乳／ハメ撮り・主観</td><td class="title">【VR】ED（勃起不全）に悩む僕のチ〇ポを絶対に射精まで導いてくれる美人セックスカウンセラーの勃起不全改善VR 海老咲あお</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=atvr00075">https://video.dmm.co.jp/av/content/?id=atvr00075</a></td><td class="url"><a href="https://x.com/alaianeferreira/status/2137405698480943204">https://x.com/alaianeferreira/status/2137405698480943204</a></td></tr>
+<tr data-types="お姉さん／VR／姉・妹／巨乳" data-spread="0" data-iph="18.5" data-imp="43"><td class="body">♦母性という単語を聞くだけで、あの落差が蘇って困っている</td><td><span class="badge bad">伸びていない</span></td><td class="n">43</td><td class="n">18</td><td class="acct">@Ester5293497174</td><td class="n">3</td><td class="types">お姉さん／VR／姉・妹／巨乳</td><td class="title">【VR】母性溢れるお姉さんはアヘ顔・オホ声・Hカップ爆揺れ絶叫アクメ‥！！エッチの時は別人になります…。 彩月七緒</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=kavr00528">https://video.dmm.co.jp/av/content/?id=kavr00528</a></td><td class="url"><a href="https://x.com/Ester5293497174/status/2137443464128418278">https://x.com/Ester5293497174/status/2137443464128418278</a></td></tr>
+<tr data-types="痴女／VR／美少女" data-spread="0" data-iph="16.7" data-imp="70"><td class="body">＼応援担当が5人いる。声援の分担を整理しておく</td><td><span class="badge bad">伸びていない</span></td><td class="n">70</td><td class="n">17</td><td class="acct">@yansenardiansya</td><td class="n">256</td><td class="types">痴女／VR／美少女</td><td class="title">【VR】人生の大ピンチが訪れる度に何処からともなく現れる中出しチア天使のエッチな応援で多幸感に包まれながらヤリまくる無敵射精ライフ！！</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=savr00687">https://video.dmm.co.jp/av/content/?id=savr00687</a></td><td class="url"><a href="https://x.com/yansenardiansya/status/2137416579549909024">https://x.com/yansenardiansya/status/2137416579549909024</a></td></tr>
+<tr data-types="女上司・OL・職場／NTR・不倫／VR／巨乳" data-spread="0" data-iph="14.7" data-imp="96"><td class="body">あざとく誘惑してくる僕だけの愛人
+Iカップを揉んで挟んで最高すぎる
+#彩月七緒　&amp;gt;PR</td><td><span class="badge bad">伸びていない</span></td><td class="n">96</td><td class="n">15</td><td class="acct">@choirakudouga</td><td class="n">91</td><td class="types">女上司・OL・職場／NTR・不倫／VR／巨乳</td><td class="title">【VR】【8K】蕩けるキスとドエロHカップであざと誘惑してくる僕だけの愛人。 彩月七緒</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=13dsvr01760">https://video.dmm.co.jp/av/content/?id=13dsvr01760</a></td><td class="url"><a href="https://x.com/choirakudouga/status/2137472467887407452">https://x.com/choirakudouga/status/2137472467887407452</a></td></tr>
+<tr data-types="女上司・OL・職場／NTR・不倫／VR／尻・脚フェチ" data-spread="0" data-iph="8.1" data-imp="19"><td class="body">終電を逃して後輩の部屋、理性もつ？ PR</td><td><span class="badge bad">伸びていない</span></td><td class="n">19</td><td class="n">8</td><td class="acct">@IDO_L_IFE</td><td class="n">746</td><td class="types">女上司・OL・職場／NTR・不倫／VR／尻・脚フェチ</td><td class="title">【VR】終電なくなり後輩女子社員の部屋に… 露出度高い部屋着の美尻とナマ脚に興奮した僕は妻ともしたことない人生初中出し 一晩中モウレツにハメ狂った… 逢沢みゆ</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=kavr00542">https://video.dmm.co.jp/av/content/?id=kavr00542</a></td><td class="url"><a href="https://x.com/IDO_L_IFE/status/2137535900750078441">https://x.com/IDO_L_IFE/status/2137535900750078441</a></td></tr>
+<tr data-types="痴女／VR／巨乳" data-spread="0" data-iph="6.9" data-imp="18"><td class="body">地味メガネほー
+PR</td><td><span class="badge bad">伸びていない</span></td><td class="n">18</td><td class="n">7</td><td class="acct">@small_ai_work</td><td class="n">4</td><td class="types">痴女／VR／巨乳</td><td class="title">【VR】地味メガネ巨乳の後輩・うんぱいが酔ったらヤッバい！スケベ豹変ベロ酔い痴女られたら相性抜群で何度も射精されちゃったボク</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=mdvr00438">https://video.dmm.co.jp/av/content/?id=mdvr00438</a></td><td class="url"><a href="https://x.com/small_ai_work/status/2137532277722873988">https://x.com/small_ai_work/status/2137532277722873988</a></td></tr>
+<tr data-types="VR" data-spread="0" data-iph="6.8" data-imp="24"><td class="body">💬距離が近い子に弱い。酔って寄ってくるとか完全に反則</td><td><span class="badge bad">伸びていない</span></td><td class="n">24</td><td class="n">7</td><td class="acct">@tantirenatui</td><td class="n">11</td><td class="types">VR</td><td class="title">【VR】距離感が近すぎる高級ラウンジ嬢 酔うとすぐに唇を重ねてくる彼女と防音のVIPルームでベロチュウしまくりイキ狂い即ナマ性交 尾崎えりか</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=savr01043">https://video.dmm.co.jp/av/content/?id=savr01043</a></td><td class="url"><a href="https://x.com/tantirenatui/status/2137516429964689787">https://x.com/tantirenatui/status/2137516429964689787</a></td></tr>
+<tr data-types="VR／巨乳／ハメ撮り・主観" data-spread="0" data-iph="3.9" data-imp="11"><td class="body">マイクロビキニの店、定価だと惜しい。
+セールは30日（水）の朝まで続いてる。
+#PR</td><td><span class="badge bad">伸びていない</span></td><td class="n">11</td><td class="n">4</td><td class="acct">@mep1cz</td><td class="n">467</td><td class="types">VR／巨乳／ハメ撮り・主観</td><td class="title">【VR】リピ率92％！顔面SS級Fカップ以上マイクロビキニ専門メンエス！密着あわあわマッサージとぬるぬるオイルで何度イってもやめない射精ループ 千葉優花</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=h_1711devr00038">https://video.dmm.co.jp/av/content/?id=h_1711devr00038</a></td><td class="url"><a href="https://x.com/mep1cz/status/2137528451234205920">https://x.com/mep1cz/status/2137528451234205920</a></td></tr>
+<tr data-types="VR／ハメ撮り・主観" data-spread="0" data-iph="3.2" data-imp="15"><td class="body">【12/30まで50%OFF！】
+西元めいさ『【VR】西元めいさに沼る』PR</td><td><span class="badge bad">伸びていない</span></td><td class="n">15</td><td class="n">3</td><td class="acct">@sakuraakane12</td><td class="n">503</td><td class="types">VR／ハメ撮り・主観</td><td class="title">【VR】西元めいさに沼る</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=vrkm01802">https://video.dmm.co.jp/av/content/?id=vrkm01802</a></td><td class="url"><a href="https://x.com/sakuraakane12/status/2137500760657285218">https://x.com/sakuraakane12/status/2137500760657285218</a></td></tr>
+<tr data-types="痴女／VR／巨乳／ハメ撮り・主観" data-spread="0" data-iph="3.0" data-imp="10"><td class="body">⏬寸止めの鬼、降臨</td><td><span class="badge bad">伸びていない</span></td><td class="n">10</td><td class="n">3</td><td class="acct">@jazphea</td><td class="n">138</td><td class="types">痴女／VR／巨乳／ハメ撮り・主観</td><td class="title">【VR】チントレ特化VR 早漏に悩むご主人様のために…亀頭パンパン寸止め焦らし甘サドメイド 安達夕莉</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=sivr00484">https://video.dmm.co.jp/av/content/?id=sivr00484</a></td><td class="url"><a href="https://x.com/jazphea/status/2137521729887236196">https://x.com/jazphea/status/2137521729887236196</a></td></tr>
+<tr data-types="人妻・主婦／NTR・不倫／VR／巨乳" data-spread="0" data-iph="2.2" data-imp="12"><td class="body">▼エアコンの設定温度を下げるたび、なぜか手汗が止まらない</td><td><span class="badge bad">伸びていない</span></td><td class="n">12</td><td class="n">2</td><td class="acct">@kevinnarine1</td><td class="n">20</td><td class="types">人妻・主婦／NTR・不倫／VR／巨乳</td><td class="title">【VR】クーラー修理中の事故接吻でGcup清楚人妻が豹変した真夏の汗だく不倫性交VR 桐條紗綾</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=ebvr00081">https://video.dmm.co.jp/av/content/?id=ebvr00081</a></td><td class="url"><a href="https://x.com/kevinnarine1/status/2137486321325412720">https://x.com/kevinnarine1/status/2137486321325412720</a></td></tr>
+<tr data-types="VR／巨乳／美少女／ハメ撮り・主観" data-spread="0" data-iph="2.1" data-imp="12"><td class="body">こんな爆乳の後輩おったらバイトに集中でけへんわ…
+#PR #姫咲はな</td><td><span class="badge bad">伸びていない</span></td><td class="n">12</td><td class="n">2</td><td class="acct">@oppai_alien_51</td><td class="n">4</td><td class="types">VR／巨乳／美少女／ハメ撮り・主観</td><td class="title">【VR】【8K】無愛想で塩対応なバイト後輩の不器用無口な乳デレ誘惑に耐えられず…もう無理ッ！IQ を失い、俺は気づけば金玉カラッポ15射精 VR 姫咲はな</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=dsvr00066">https://video.dmm.co.jp/av/content/?id=dsvr00066</a></td><td class="url"><a href="https://x.com/oppai_alien_51/status/2137390851638935628">https://x.com/oppai_alien_51/status/2137390851638935628</a></td></tr>
+<tr data-types="痴女／NTR・不倫／VR／巨乳" data-spread="0" data-iph="1.8" data-imp="13"><td class="body">🔶頬に風が当たるだけで、藤森里穂さんを思い出して固まってしまう</td><td><span class="badge bad">伸びていない</span></td><td class="n">13</td><td class="n">2</td><td class="acct">@yuniliana0ep</td><td class="n">5</td><td class="types">痴女／NTR・不倫／VR／巨乳</td><td class="title">【VR】顔舐め狂の愛人。顔面をしゃぶり尽くす唾液マーキングで不倫相手を飼い慣らし、略奪婚に成功したとある女性の偏愛録。 藤森里穂</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=savr01136">https://video.dmm.co.jp/av/content/?id=savr01136</a></td><td class="url"><a href="https://x.com/yuniliana0ep/status/2137462903100055567">https://x.com/yuniliana0ep/status/2137462903100055567</a></td></tr>
+<tr data-types="お姉さん／VR／ハメ撮り・主観" data-spread="0" data-iph="1.6" data-imp="6"><td class="body">VRならではのイチャイチャ感たまんねえ
+PR</td><td><span class="badge bad">伸びていない</span></td><td class="n">6</td><td class="n">2</td><td class="acct">@kyotouranomi</td><td class="n">114</td><td class="types">お姉さん／VR／ハメ撮り・主観</td><td class="title">【VR】FIRST VR IMPRESSION 篠崎沙帆 解禁 しごできバリキャリ丸の内OLの休日は対照的イチャキス激甘ほんわか彼女 8K VR</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=ipvr00396">https://video.dmm.co.jp/av/content/?id=ipvr00396</a></td><td class="url"><a href="https://x.com/kyotouranomi/status/2137513911176065466">https://x.com/kyotouranomi/status/2137513911176065466</a></td></tr>
+<tr data-types="お姉さん／VR／姉・妹" data-spread="0" data-iph="1.3" data-imp="4"><td class="body">激エロお姉さんからのお誘いは乗るしかないでしょww #PR</td><td><span class="badge bad">伸びていない</span></td><td class="n">4</td><td class="n">1</td><td class="acct">@ANAgmbx</td><td class="n">265</td><td class="types">お姉さん／VR／姉・妹</td><td class="title">【VR】【8KVR】「知ってた？おとうとくんにはね…拒否権も決定権もないの」とある日の午後…ボクは姉の友人にキスで心を奪われた 響蓮</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=crvr00428">https://video.dmm.co.jp/av/content/?id=crvr00428</a></td><td class="url"><a href="https://x.com/ANAgmbx/status/2137523709644595654">https://x.com/ANAgmbx/status/2137523709644595654</a></td></tr>
+<tr data-types="痴女／VR／巨乳" data-spread="0" data-iph="1.2" data-imp="6"><td class="body">鍛え抜かれたキツ◯ンで搾り取られる至宝の時間　　#PR</td><td><span class="badge bad">伸びていない</span></td><td class="n">6</td><td class="n">1</td><td class="acct">@ANAgmbx</td><td class="n">265</td><td class="types">痴女／VR／巨乳</td><td class="title">【VR】【8K】隠れ痴女インストラクターねっとりチ○ポ指導コースおっぱい超密着汗だく生ハメ特訓！！射精サポートレッスン！「柔乳・Gカップ」似鳥指導員 似鳥日菜</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=vrprd00172">https://video.dmm.co.jp/av/content/?id=vrprd00172</a></td><td class="url"><a href="https://x.com/ANAgmbx/status/2137492755488116813">https://x.com/ANAgmbx/status/2137492755488116813</a></td></tr>
+<tr data-types="VR／巨乳／尻・脚フェチ／ハメ撮り・主観" data-spread="0" data-iph="1.1" data-imp="7"><td class="body">スポコスの圧、VRで見たらすごそう…今セール中
+乙アリス</td><td><span class="badge bad">伸びていない</span></td><td class="n">7</td><td class="n">1</td><td class="acct">@ajtwmgdpg</td><td class="n">0</td><td class="types">VR／巨乳／尻・脚フェチ／ハメ撮り・主観</td><td class="title">【VR】肉感スポ女子の肉体観察3種目 乙アリス</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=savr00978">https://video.dmm.co.jp/av/content/?id=savr00978</a></td><td class="url"><a href="https://x.com/ajtwmgdpg/status/2137382625392361593">https://x.com/ajtwmgdpg/status/2137382625392361593</a></td></tr>
+<tr data-types="VR／巨乳" data-spread="0" data-iph="0.3" data-imp="1"><td class="body">Hカップの包容力には、ノーガードで白旗を上げるしかない
+※PR</td><td><span class="badge bad">伸びていない</span></td><td class="n">1</td><td class="n">0</td><td class="acct">@IbrahimAkcabay</td><td class="n">39</td><td class="types">VR／巨乳</td><td class="title">【VR】95cm Hcupマンゴーおっぱいに挟まれ癒されたい！チ●ポをおバカにしちゃう超快感パイズリ挟射スペシャル 早見依桜</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=kavr00229">https://video.dmm.co.jp/av/content/?id=kavr00229</a></td><td class="url"><a href="https://x.com/IbrahimAkcabay/status/2137518454332887455">https://x.com/IbrahimAkcabay/status/2137518454332887455</a></td></tr>
+<tr data-types="痴女／VR／尻・脚フェチ／M男" data-spread="0" data-iph="0.3" data-imp="2"><td class="body">【PR】
+VRで優しく甘やかされた後に、踏み潰されたいんでしょ？💙</td><td><span class="badge bad">伸びていない</span></td><td class="n">2</td><td class="n">0</td><td class="acct">@senaemon1207</td><td class="n">36</td><td class="types">痴女／VR／尻・脚フェチ／M男</td><td class="title">【VR】優しくちんちんを甘やかしてくれてたのにフル勃起した瞬間踏み潰してくるアメからのムチVR</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=aquma00167">https://video.dmm.co.jp/av/content/?id=aquma00167</a></td><td class="url"><a href="https://x.com/senaemon1207/status/2137473642787385461">https://x.com/senaemon1207/status/2137473642787385461</a></td></tr>
+<tr data-types="痴女／VR／ハメ撮り・主観" data-spread="0" data-iph="0.2" data-imp="1"><td class="body">🍑どの部屋も出られない</td><td><span class="badge bad">伸びていない</span></td><td class="n">1</td><td class="n">0</td><td class="acct">@EdiKolafqft</td><td class="n">0</td><td class="types">痴女／VR／ハメ撮り・主観</td><td class="title">【VR】【KMPVR10周年記念作品-第2弾-】欲しくなったら終了。各部屋の洗脳的な誘惑に負け続ける極悪魔ハーレム</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=savr01213">https://video.dmm.co.jp/av/content/?id=savr01213</a></td><td class="url"><a href="https://x.com/EdiKolafqft/status/2137407020307550534">https://x.com/EdiKolafqft/status/2137407020307550534</a></td></tr>
+<tr data-types="女上司・OL・職場／VR／巨乳／美少女" data-spread="0" data-iph="0.2" data-imp="1"><td class="body">誰も来ない倉庫で密会ア◯メが最高にアガる⤴️ #PR</td><td><span class="badge bad">伸びていない</span></td><td class="n">1</td><td class="n">0</td><td class="acct">@ANAgmbx</td><td class="n">265</td><td class="types">女上司・OL・職場／VR／巨乳／美少女</td><td class="title">【VR】誰も来ない会社の倉庫─── 愚痴も性欲も吐き出し合う密会アクメ 市瀬あいり</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=savr01085">https://video.dmm.co.jp/av/content/?id=savr01085</a></td><td class="url"><a href="https://x.com/ANAgmbx/status/2137384291646730548">https://x.com/ANAgmbx/status/2137384291646730548</a></td></tr>
+<tr data-types="お姉さん／痴女／VR" data-spread="0" data-iph="0.0" data-imp="0"><td class="body">1日10回
+羽川るる</td><td><span class="badge bad">伸びていない</span></td><td class="n">0</td><td class="n">0</td><td class="acct">@dark_pinnacle</td><td class="n">18</td><td class="types">お姉さん／痴女／VR</td><td class="title">【VR】【8K】「1日10回抜いたらいいじゃん！」バレー部で鍛えた底なし体力持ち絶倫×無限性欲カップルは、手も口も胸もマ〇コも精子まみれになるほど毎日毎日2桁射精するまでエンドレスSEX 羽川るる</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=urvrsp00591">https://video.dmm.co.jp/av/content/?id=urvrsp00591</a></td><td class="url"><a href="https://x.com/dark_pinnacle/status/2137497313086259278">https://x.com/dark_pinnacle/status/2137497313086259278</a></td></tr>
+    </tbody></table>
+    </div>
+  </main>
+</div>
+</body>
+</html>
