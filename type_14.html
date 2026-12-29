@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>投稿一覧：M男｜FANZAリンクカード投稿リサーチ</title>
+<style>
+:root { --bg:#FCFCFC; --fg:#141414; --muted:#6b6b6b; --line:#E6E6E6; --line2:#D5D5D5; --card:#FFFFFF; --soft:#F4F4F4; --bar:#2F2F2F; --good:#009957; --goodbg:#E6F8EF; --bad:#6b6b6b; --badbg:#F1F1F1; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; background:var(--bg); color:var(--fg); font-family: ui-sans-serif, system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif; font-size:14px; line-height:1.65; }
+a { color:inherit; }
+.layout { display:grid; grid-template-columns: 220px minmax(0,1fr); gap:32px; max-width:1400px; margin:0 auto; padding:32px 28px 64px; }
+nav.toc { position:sticky; top:24px; align-self:start; font-size:13px; }
+nav.toc .toc-title { font-weight:600; margin-bottom:8px; color:var(--muted); font-size:12px; letter-spacing:.04em; }
+nav.toc a { display:block; padding:6px 10px; border-radius:8px; text-decoration:none; color:#333; }
+nav.toc a:hover { background:var(--soft); }
+main { min-width:0; }
+header.page h1 { font-size:26px; line-height:1.35; margin:0 0 8px; font-weight:700; letter-spacing:-.01em; }
+header.page p { margin:0 0 8px; color:#444; }
+.updated { color:var(--muted); font-size:13px; }
+section.sec { margin-top:44px; }
+section.sec > h2 { font-size:20px; margin:0 0 14px; font-weight:700; }
+h3 { font-size:15px; margin:0 0 10px; font-weight:600; }
+.note { color:#444; margin:12px 0 0; }
+.cards { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:12px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+.card .k { font-size:12px; color:var(--muted); margin-bottom:4px; }
+.card .v { font-size:20px; font-weight:700; line-height:1.3; font-variant-numeric: tabular-nums; }
+.card .s { font-size:12px; color:#444; margin-top:4px; }
+.props { margin-top:14px; display:grid; grid-template-columns:max-content 1fr; gap:6px 20px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+.props dt { color:var(--muted); }
+.props dd { margin:0; }
+.grid2 { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1.25fr); gap:16px; align-items:start; }
+.panel { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; min-width:0; }
+.bars { display:flex; flex-direction:column; gap:7px; }
+.bar-row { display:grid; grid-template-columns: 130px minmax(0,1fr) 120px; gap:10px; align-items:center; font-size:13px; }
+.bar-label { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.bar-track { background:var(--soft); border-radius:9999px; height:12px; overflow:hidden; }
+.bar-fill { background:var(--bar); height:100%; border-radius:9999px; }
+.bar-val { text-align:right; font-variant-numeric: tabular-nums; color:#333; }
+.tablewrap { overflow-x:auto; }
+table { border-collapse:separate; border-spacing:0; width:100%; font-size:13px; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+thead th { background:var(--soft); color:#333; font-weight:600; white-space:nowrap; position:sticky; top:0; }
+tbody tr:hover td { background:#FAFAFA; }
+td.n, th.n { text-align:right; font-variant-numeric: tabular-nums; white-space:nowrap; }
+.panel table { border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+td.body { white-space:pre-wrap; word-break:break-word; min-width:260px; max-width:460px; }
+td.title { min-width:220px; max-width:380px; word-break:break-word; }
+td.url { font-size:12px; min-width:150px; max-width:190px; word-break:break-all; }
+td.types { min-width:110px; }
+.codebox pre { padding-right:84px; }
+td.url a { text-decoration:underline; text-underline-offset:2px; }
+.badge { display:inline-block; padding:1px 9px; border-radius:9999px; font-size:12px; white-space:nowrap; }
+.badge.good { background:var(--goodbg); color:var(--good); font-weight:600; }
+.badge.bad { background:var(--badbg); color:var(--bad); }
+.new { display:block; font-size:11px; color:#8a5a00; white-space:nowrap; margin-top:2px; }
+.controls { display:none; }
+html.js .controls { display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end; margin-bottom:12px; }
+.controls label { display:flex; flex-direction:column; gap:4px; font-size:12px; color:var(--muted); }
+select { font:inherit; padding:6px 10px; border:1px solid var(--line2); border-radius:8px; background:#fff; }
+.seg { display:inline-flex; border:1px solid var(--line2); border-radius:9999px; overflow:hidden; background:#fff; }
+.seg button { font:inherit; border:0; background:transparent; padding:5px 14px; cursor:pointer; color:#333; }
+.seg button[aria-pressed="true"] { background:var(--fg); color:#fff; }
+.count { font-size:13px; color:#444; margin:0 0 8px; }
+.pager { display:none; }
+html.js.paged .pager { display:flex; gap:8px; align-items:center; margin-top:12px; }
+button.btn, .copy { font:inherit; border:1px solid var(--line2); background:#fff; border-radius:8px; padding:5px 12px; cursor:pointer; }
+button.btn[disabled] { opacity:.4; cursor:default; }
+.codebox { position:relative; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+.codebox pre { margin:0; padding:16px; white-space:pre-wrap; word-break:break-word; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Noto Sans JP", monospace; font-size:13px; line-height:1.6; }
+.codebox.scroll pre { max-height:640px; overflow:auto; }
+.copy { display:none; position:absolute; top:10px; right:10px; font-size:12px; }
+html.js .copy { display:inline-block; }
+.sub { margin-top:22px; }
+footer { margin-top:48px; color:var(--muted); font-size:12px; }
+@media (max-width: 1000px) { .layout { grid-template-columns:1fr; } nav.toc { position:static; display:flex; flex-wrap:wrap; gap:4px; } .cards { grid-template-columns: repeat(2, minmax(0,1fr)); } .grid2 { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="layout" style="grid-template-columns:minmax(0,1fr)">
+  <main>
+    <p><a href="index.html">← トップへ戻る</a></p>
+    <header class="page"><h1>投稿一覧：M男</h1>
+      <div class="updated">収集期間：2026-12-29 10:18 〜 2026-12-29 22:18（JST）　最終更新：2026-12-30 00:41（JST）</div></header>
+    <p class="count">全 28件（表示/時の高い順）</p>
+    <div class="tablewrap">
+    <table><thead><tr><th>投稿文（Xのまま）</th><th>判定</th><th class="n">表示数</th><th class="n">表示/時</th><th>アカウント</th><th class="n">フォロワー</th><th>タイプ</th><th>作品タイトル</th><th>作品URL</th><th>投稿URL</th></tr></thead><tbody>
+<tr data-types="女上司・OL・職場／痴女／M男" data-spread="1" data-iph="3013.6" data-imp="19317"><td class="body">Sな男はダサいって教えないとね</td><td><span class="badge good">伸びた</span></td><td class="n">19,317</td><td class="n">3,014</td><td class="acct">@sk_ichika</td><td class="n">2,404</td><td class="types">女上司・OL・職場／痴女／M男</td><td class="title">Sな男はダサいって教えないとね？ ドS部下をドMペットに堕とす10発中出しするまで勃起させちゃう女上司のSEXテクニック 七瀬アリス</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=hmn00525">https://video.dmm.co.jp/av/content/?id=hmn00525</a></td><td class="url"><a href="https://x.com/sk_ichika/status/2137836269615112534">https://x.com/sk_ichika/status/2137836269615112534</a></td></tr>
+<tr data-types="痴女／M男／デビュー・新人／美少女" data-spread="1" data-iph="1380.2" data-imp="6004"><td class="body">🌟関西に転勤する前の自分に、方言の破壊力を先に教えておきたかった</td><td><span class="badge good">伸びた</span></td><td class="n">6,004</td><td class="n">1,380</td><td class="acct">@inararuslian</td><td class="n">12</td><td class="types">痴女／M男／デビュー・新人／美少女</td><td class="title">めっちゃ責めたいねん！S男としかHしたことないスレンダー方言美少女がM男を責めたくてS覚醒AVデビュー！！ 南みずき</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=mifd00135">https://video.dmm.co.jp/av/content/?id=mifd00135</a></td><td class="url"><a href="https://x.com/inararuslian/status/2137775300125896914">https://x.com/inararuslian/status/2137775300125896914</a></td></tr>
+<tr data-types="ギャル／痴女／M男" data-spread="1" data-iph="1369.0" data-imp="8748"><td class="body">ハイレグとは脚とまたの合わせ技なのである　PR</td><td><span class="badge good">伸びた</span></td><td class="n">8,748</td><td class="n">1,369</td><td class="acct">@skimatrend</td><td class="n">265</td><td class="types">ギャル／痴女／M男</td><td class="title">見下ろす高身長ギャルの超くい込みハイレグ！エロがり痴女を堪能する4CORNER 渚恋生</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=1start00693">https://video.dmm.co.jp/av/content/?id=1start00693</a></td><td class="url"><a href="https://x.com/skimatrend/status/2137836498783461669">https://x.com/skimatrend/status/2137836498783461669</a></td></tr>
+<tr data-types="巨乳／M男" data-spread="1" data-iph="1238.9" data-imp="7545"><td class="body">⏬こんなん我慢できるわけないwwww⏬#PR</td><td><span class="badge good">伸びた</span></td><td class="n">7,545</td><td class="n">1,239</td><td class="acct">@speakwithKaro</td><td class="n">1,934</td><td class="types">巨乳／M男</td><td class="title">Iカップ神乳小笠原菜乃の全力エロテクで射精を我慢できたら即SEXできる！？史上最大のフルエロポテンシャル発揮SP</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=1start00517">https://video.dmm.co.jp/av/content/?id=1start00517</a></td><td class="url"><a href="https://x.com/speakwithKaro/status/2137748943542870111">https://x.com/speakwithKaro/status/2137748943542870111</a></td></tr>
+<tr data-types="熟女／尻・脚フェチ／M男" data-spread="1" data-iph="1073.8" data-imp="7119"><td class="body">高圧的なトレーナーなのに
+菊がとてもかわいいのでワロってしまうｗ</td><td><span class="badge good">伸びた</span></td><td class="n">7,119</td><td class="n">1,074</td><td class="acct">@dogsharma123</td><td class="n">84</td><td class="types">熟女／尻・脚フェチ／M男</td><td class="title">【超上から目線】淫語パーソナルトレーナーの罵倒オナニーサポート 脳ミソバグるくらい犯●れ続けてM男のボクはチ○ポ超マッスル！！ 北野未奈</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=mfyd00143">https://video.dmm.co.jp/av/content/?id=mfyd00143</a></td><td class="url"><a href="https://x.com/dogsharma123/status/2137832877006139551">https://x.com/dogsharma123/status/2137832877006139551</a></td></tr>
+<tr data-types="人妻・主婦／痴女／素人／M男" data-spread="1" data-iph="1010.1" data-imp="3101"><td class="body">特殊な壁を持ってる人妻さん</td><td><span class="badge good">伸びた</span></td><td class="n">3,101</td><td class="n">1,010</td><td class="acct">@PinaaaEl</td><td class="n">3,412</td><td class="types">人妻・主婦／痴女／素人／M男</td><td class="title">若奥様の性癖暴露 ～M男体験ドキュメント～ 私、普通のセックスしかしたことないんです…。だけどM男に恋しちゃいました… レイさん</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=dnjr00135">https://video.dmm.co.jp/av/content/?id=dnjr00135</a></td><td class="url"><a href="https://x.com/PinaaaEl/status/2137888374421852595">https://x.com/PinaaaEl/status/2137888374421852595</a></td></tr>
+<tr data-types="ギャル／痴女／M男" data-spread="0" data-iph="851.2" data-imp="6452"><td class="body">食い込みすぎ☑PR</td><td><span class="badge bad">伸びていない</span></td><td class="n">6,452</td><td class="n">851</td><td class="acct">@ytwbho</td><td class="n">16</td><td class="types">ギャル／痴女／M男</td><td class="title">見下ろす高身長ギャルの超くい込みハイレグ！エロがり痴女を堪能する4CORNER 渚恋生</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=1start00693">https://video.dmm.co.jp/av/content/?id=1start00693</a></td><td class="url"><a href="https://x.com/ytwbho/status/2137726566839009547">https://x.com/ytwbho/status/2137726566839009547</a></td></tr>
+<tr data-types="痴女／巨乳／M男" data-spread="0" data-iph="643.6" data-imp="4499"><td class="body">⬇Q: 疲れた夜の処方箋は？
+A: 月妃さらに全部任せる。それだけで回復する</td><td><span class="badge bad">伸びていない</span></td><td class="n">4,499</td><td class="n">644</td><td class="acct">@HAmyumana</td><td class="n">120</td><td class="types">痴女／巨乳／M男</td><td class="title">性欲も家事も全部甘やかしてくれる吉原人気店NO.1の健康美スリム巨乳ソープ嬢をM男クン宅に射精（だ）し放題でお貸しします。 月妃さら</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=ebod00952">https://video.dmm.co.jp/av/content/?id=ebod00952</a></td><td class="url"><a href="https://x.com/HAmyumana/status/2137827178612195695">https://x.com/HAmyumana/status/2137827178612195695</a></td></tr>
+<tr data-types="女上司・OL・職場／尻・脚フェチ／M男" data-spread="0" data-iph="141.1" data-imp="759"><td class="body">社長になればこの景色が見れるのか
+PR</td><td><span class="badge bad">伸びていない</span></td><td class="n">759</td><td class="n">141</td><td class="acct">@gentle_manwoman</td><td class="n">670</td><td class="types">女上司・OL・職場／尻・脚フェチ／M男</td><td class="title">パンスト美脚秘書に丁寧語を使われながら上から目線で痴女られて…</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=36dmow00221">https://video.dmm.co.jp/av/content/?id=36dmow00221</a></td><td class="url"><a href="https://x.com/gentle_manwoman/status/2137851682092650616">https://x.com/gentle_manwoman/status/2137851682092650616</a></td></tr>
+<tr data-types="ギャル／痴女／M男" data-spread="0" data-iph="42.1" data-imp="271"><td class="body">【PR】人それぞれ似合う服装があるよねw⬇️</td><td><span class="badge bad">伸びていない</span></td><td class="n">271</td><td class="n">42</td><td class="acct">@6gwPuEapKe91584</td><td class="n">82</td><td class="types">ギャル／痴女／M男</td><td class="title">見下ろす高身長ギャルの超くい込みハイレグ！エロがり痴女を堪能する4CORNER 渚恋生</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=1start00693">https://video.dmm.co.jp/av/content/?id=1start00693</a></td><td class="url"><a href="https://x.com/6gwPuEapKe91584/status/2137835874759180529">https://x.com/6gwPuEapKe91584/status/2137835874759180529</a></td></tr>
+<tr data-types="痴女／巨乳／M男" data-spread="0" data-iph="19.5" data-imp="155"><td class="body">関西弁でされるの良すぎ
+【PR】</td><td><span class="badge bad">伸びていない</span></td><td class="n">155</td><td class="n">20</td><td class="acct">@ghost_goddess</td><td class="n">170</td><td class="types">痴女／巨乳／M男</td><td class="title">関西でハマったM性感の推し嬢が東京の俺の家に転がり込んできた件 前立腺が泣いて悦ぶ奇妙なメスイキ同居生活 美琴千緒</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=ipzz00985">https://video.dmm.co.jp/av/content/?id=ipzz00985</a></td><td class="url"><a href="https://x.com/ghost_goddess/status/2137720922425737579">https://x.com/ghost_goddess/status/2137720922425737579</a></td></tr>
+<tr data-types="人妻・主婦／熟女／痴女／M男" data-spread="0" data-iph="15.9" data-imp="99"><td class="body">▷3年後の自分は、きっとこのヘッドホンを手放せなくなっている</td><td><span class="badge bad">伸びていない</span></td><td class="n">99</td><td class="n">16</td><td class="acct">@nandaafifazg</td><td class="n">10</td><td class="types">人妻・主婦／熟女／痴女／M男</td><td class="title">超’攻撃的’痴女×完全主観×バイノーラル 専属イイオンナが見下し主観で極限まで淫語責めする M男専用・絶頂支配オナニーコントロールJOI 加藤あやの</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=achj00097">https://video.dmm.co.jp/av/content/?id=achj00097</a></td><td class="url"><a href="https://x.com/nandaafifazg/status/2137747050246926731">https://x.com/nandaafifazg/status/2137747050246926731</a></td></tr>
+<tr data-types="女上司・OL・職場／人妻・主婦／熟女／M男" data-spread="0" data-iph="8.7" data-imp="66"><td class="body">時間停止させて、、、
+【PR】</td><td><span class="badge bad">伸びていない</span></td><td class="n">66</td><td class="n">9</td><td class="acct">@asddfghasd</td><td class="n">320</td><td class="types">女上司・OL・職場／人妻・主婦／熟女／M男</td><td class="title">時間停止できる人妻 時が止まった中で元女王様が夫の部下のアナルを開発しまくるM男調教プログラム 夢実かなえ</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=mfyd00159">https://video.dmm.co.jp/av/content/?id=mfyd00159</a></td><td class="url"><a href="https://x.com/asddfghasd/status/2137726789879476645">https://x.com/asddfghasd/status/2137726789879476645</a></td></tr>
+<tr data-types="ギャル／痴女／M男" data-spread="0" data-iph="6.4" data-imp="28"><td class="body">ドSなギャルAIKAの管理に、もう逃げられない</td><td><span class="badge bad">伸びていない</span></td><td class="n">28</td><td class="n">6</td><td class="acct">@aika_gal369</td><td class="n">231</td><td class="types">ギャル／痴女／M男</td><td class="title">ドSなギャルがM男を拘束して射精管理と追撃男潮で快楽を刷り込ませる！サディスティックなボンデージ痴女！！ AIKA</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=gvh00800">https://video.dmm.co.jp/av/content/?id=gvh00800</a></td><td class="url"><a href="https://x.com/aika_gal369/status/2137866242132525517">https://x.com/aika_gal369/status/2137866242132525517</a></td></tr>
+<tr data-types="ギャル／痴女／M男" data-spread="0" data-iph="4.2" data-imp="18"><td class="body">卑猥な言葉で囁くAIKAに、心まで奪われる</td><td><span class="badge bad">伸びていない</span></td><td class="n">18</td><td class="n">4</td><td class="acct">@aika_gal369</td><td class="n">231</td><td class="types">ギャル／痴女／M男</td><td class="title">激エチでイキ飛んで感キワまる超美形純真ギャル 卑猥語女 AIKA</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=mmym00050">https://video.dmm.co.jp/av/content/?id=mmym00050</a></td><td class="url"><a href="https://x.com/aika_gal369/status/2137775628904460648">https://x.com/aika_gal369/status/2137775628904460648</a></td></tr>
+<tr data-types="痴女／M男／美少女" data-spread="0" data-iph="2.7" data-imp="21"><td class="body">主従関係になりたい
+【PR】</td><td><span class="badge bad">伸びていない</span></td><td class="n">21</td><td class="n">3</td><td class="acct">@hu_pyonte</td><td class="n">115</td><td class="types">痴女／M男／美少女</td><td class="title">【主従逆転】仕えるだけじゃ物足りない。本当はわたくしに支配されたいんでしょう？ 浅野こころ</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=snos00301">https://video.dmm.co.jp/av/content/?id=snos00301</a></td><td class="url"><a href="https://x.com/hu_pyonte/status/2137723459354636732">https://x.com/hu_pyonte/status/2137723459354636732</a></td></tr>
+<tr data-types="巨乳／M男" data-spread="0" data-iph="1.4" data-imp="6"><td class="body">我慢できたら優勝⬇️PR</td><td><span class="badge bad">伸びていない</span></td><td class="n">6</td><td class="n">1</td><td class="acct">@izzyblue1</td><td class="n">22</td><td class="types">巨乳／M男</td><td class="title">Iカップ神乳小笠原菜乃の全力エロテクで射精を我慢できたら即SEXできる！？史上最大のフルエロポテンシャル発揮SP</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=1start00517">https://video.dmm.co.jp/av/content/?id=1start00517</a></td><td class="url"><a href="https://x.com/izzyblue1/status/2137777884064325901">https://x.com/izzyblue1/status/2137777884064325901</a></td></tr>
+<tr data-types="ギャル／痴女／M男" data-spread="0" data-iph="0.9" data-imp="7"><td class="body">PR
+渚恋生さん『見下ろす高身長ギャルの超くい込みハイレグ！エロがり痴女を堪能…』
+#痴女 #M男</td><td><span class="badge bad">伸びていない</span></td><td class="n">7</td><td class="n">1</td><td class="acct">@8_banana_7</td><td class="n">1</td><td class="types">ギャル／痴女／M男</td><td class="title">見下ろす高身長ギャルの超くい込みハイレグ！エロがり痴女を堪能する4CORNER 渚恋生</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=1start00693">https://video.dmm.co.jp/av/content/?id=1start00693</a></td><td class="url"><a href="https://x.com/8_banana_7/status/2137729213537140879">https://x.com/8_banana_7/status/2137729213537140879</a></td></tr>
+<tr data-types="痴女／M男／美少女" data-spread="0" data-iph="0.7" data-imp="4"><td class="body">長い手足でずっと責め続けるエ●チな年上彼女の24時間 PR</td><td><span class="badge bad">伸びていない</span></td><td class="n">4</td><td class="n">1</td><td class="acct">@Geniousoul</td><td class="n">21</td><td class="types">痴女／M男／美少女</td><td class="title">M男カレシの乳首を長い手足でずっと責め続けるエッチな年上彼女の24時間ち・く・び責めデート 楓ふうあ</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=snos00361">https://video.dmm.co.jp/av/content/?id=snos00361</a></td><td class="url"><a href="https://x.com/Geniousoul/status/2137758003151696121">https://x.com/Geniousoul/status/2137758003151696121</a></td></tr>
+<tr data-types="痴女／M男" data-spread="0" data-iph="0.7" data-imp="3"><td class="body">感謝祭って言いながら、内容がえぐすぎる
+#PR</td><td><span class="badge bad">伸びていない</span></td><td class="n">3</td><td class="n">1</td><td class="acct">@yaritai_hodaiCH</td><td class="n">3</td><td class="types">痴女／M男</td><td class="title">第1回おじさんでもキモ男でもみんな大好き！半中半外＆射精後チ○ポ生膣グリグリ感謝祭 泉りおん</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=gqn00002">https://video.dmm.co.jp/av/content/?id=gqn00002</a></td><td class="url"><a href="https://x.com/yaritai_hodaiCH/status/2137866720345727474">https://x.com/yaritai_hodaiCH/status/2137866720345727474</a></td></tr>
+<tr data-types="ギャル／痴女／M男" data-spread="0" data-iph="0.6" data-imp="3"><td class="body"></td><td><span class="badge bad">伸びていない</span></td><td class="n">3</td><td class="n">1</td><td class="acct">@Emily938833</td><td class="n">15</td><td class="types">ギャル／痴女／M男</td><td class="title">性癖マッチングアプリで自称Sな男とマッチ焦らし乳首責め開発で従順M男に更生！痴女りプロジェクト 響蓮</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=blk00700">https://video.dmm.co.jp/av/content/?id=blk00700</a></td><td class="url"><a href="https://x.com/Emily938833/status/2137759145080348737">https://x.com/Emily938833/status/2137759145080348737</a></td></tr>
+<tr data-types="痴女／VR／M男" data-spread="0" data-iph="0.5" data-imp="3"><td class="body">くすぐり悶絶のW痴女が襲いかかる！
+#ad</td><td><span class="badge bad">伸びていない</span></td><td class="n">3</td><td class="n">0</td><td class="acct">@tekkupro</td><td class="n">41</td><td class="types">痴女／VR／M男</td><td class="title">【VR】W痴女からくすぐり悶絶体験フェティシズムVR</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=wavr00114">https://video.dmm.co.jp/av/content/?id=wavr00114</a></td><td class="url"><a href="https://x.com/tekkupro/status/2137745989272486279">https://x.com/tekkupro/status/2137745989272486279</a></td></tr>
+<tr data-types="お姉さん／痴女／M男" data-spread="0" data-iph="0.3" data-imp="1"><td class="body">⏩宅配のチャイムが鳴ると、心臓が先に玄関へ走っていく</td><td><span class="badge bad">伸びていない</span></td><td class="n">1</td><td class="n">0</td><td class="acct">@diana_rec</td><td class="n">41</td><td class="types">お姉さん／痴女／M男</td><td class="title">M男クンのお家（ウチ）までデリバリー山岸逢花。</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=pred00331">https://video.dmm.co.jp/av/content/?id=pred00331</a></td><td class="url"><a href="https://x.com/diana_rec/status/2137796373085028585">https://x.com/diana_rec/status/2137796373085028585</a></td></tr>
+<tr data-types="痴女／M男" data-spread="0" data-iph="0.3" data-imp="2"><td class="body">🍑来年の自分へ。この週末の予定表を白紙にした判断は正しかった、と言っておく</td><td><span class="badge bad">伸びていない</span></td><td class="n">2</td><td class="n">0</td><td class="acct">@cghhjvdzzchhln</td><td class="n">104</td><td class="types">痴女／M男</td><td class="title">M男クンとmiruを郊外の一軒家に完全放置 3日間1分1秒たりとも余すことなく痴女らせてみた</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=ssis00230">https://video.dmm.co.jp/av/content/?id=ssis00230</a></td><td class="url"><a href="https://x.com/cghhjvdzzchhln/status/2137720417355989396">https://x.com/cghhjvdzzchhln/status/2137720417355989396</a></td></tr>
+<tr data-types="お姉さん／素人／姉・妹／尻・脚フェチ／M男" data-spread="0" data-iph="0.3" data-imp="2"><td class="body">【PR】
+森沢かなさんの黒パンスト誘惑に、負けたいんでしょ？💙</td><td><span class="badge bad">伸びていない</span></td><td class="n">2</td><td class="n">0</td><td class="acct">@senaemon1207</td><td class="n">36</td><td class="types">お姉さん／素人／姉・妹／尻・脚フェチ／M男</td><td class="title">誘惑黒パンストお姉さん ミカ 森沢かな</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=h_1780gykps00001">https://video.dmm.co.jp/av/content/?id=h_1780gykps00001</a></td><td class="url"><a href="https://x.com/senaemon1207/status/2137836030225158639">https://x.com/senaemon1207/status/2137836030225158639</a></td></tr>
+<tr data-types="痴女／M男" data-spread="0" data-iph="0.2" data-imp="1"><td class="body">☆Q: 王国の姫は誰が獲る？
+A: 十人いて決められない。全員に王冠を</td><td><span class="badge bad">伸びていない</span></td><td class="n">1</td><td class="n">0</td><td class="acct">@0Ffernanda</td><td class="n">19</td><td class="types">痴女／M男</td><td class="title">ダスッ！プレゼンツ WELCOME TO THE ようこそ！ズコバコキングダム 最強AV女優10人衆が痴女プリンセスの座を巡って1泊2日の凄テク激ヌキぱこ祭り！</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=dass00778">https://video.dmm.co.jp/av/content/?id=dass00778</a></td><td class="url"><a href="https://x.com/0Ffernanda/status/2137754282392965340">https://x.com/0Ffernanda/status/2137754282392965340</a></td></tr>
+<tr data-types="痴女／巨乳／M男" data-spread="0" data-iph="0.0" data-imp="0"><td class="body">ピンポン鳴ってこの子がいたら固まるwww
+#PR</td><td><span class="badge bad">伸びていない</span></td><td class="n">0</td><td class="n">0</td><td class="acct">@mio_shinsaku</td><td class="n">0</td><td class="types">痴女／巨乳／M男</td><td class="title">家、いきなり行ってイイですか？ M男クンのお宅へ突撃デリバリーSEX！！ 金玉＆ハートをブチ抜く性欲モンスターラブ 葵いぶき</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=midv00837">https://video.dmm.co.jp/av/content/?id=midv00837</a></td><td class="url"><a href="https://x.com/mio_shinsaku/status/2137898680417923535">https://x.com/mio_shinsaku/status/2137898680417923535</a></td></tr>
+<tr data-types="痴女／巨乳／M男" data-spread="0" data-iph="0.0" data-imp="0"><td class="body">関西でハマった推し嬢が東京の俺の家に転がり込んできた件 PR</td><td><span class="badge bad">伸びていない</span></td><td class="n">0</td><td class="n">0</td><td class="acct">@clementinas2666</td><td class="n">20</td><td class="types">痴女／巨乳／M男</td><td class="title">関西でハマったM性感の推し嬢が東京の俺の家に転がり込んできた件 前立腺が泣いて悦ぶ奇妙なメスイキ同居生活 美琴千緒</td><td class="url"><a href="https://video.dmm.co.jp/av/content/?id=ipzz00985">https://video.dmm.co.jp/av/content/?id=ipzz00985</a></td><td class="url"><a href="https://x.com/clementinas2666/status/2137817646129119621">https://x.com/clementinas2666/status/2137817646129119621</a></td></tr>
+    </tbody></table>
+    </div>
+  </main>
+</div>
+</body>
+</html>
