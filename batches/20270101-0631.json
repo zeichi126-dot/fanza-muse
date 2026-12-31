@@ -1,8 +1,8 @@
 {
- "batchId": "20261225-0622",
- "specVersion": "v3",
+ "batchId": "20270101-0631",
+ "specVersion": "v4",
  "spec": {
-  "version": "v3",
+  "version": "v4",
   "windowHours": 12,
   "metricsRefresh": "投稿後3〜12時間のあいだに表示数を1回取り直す（1日の読み込みは400回以内）",
   "spreadDefinition": "投稿後1時間以上で表示/時 1,000以上、または表示数 1万以上",
@@ -16,8 +16,8 @@
   "maxTargets": 40,
   "updateEveryHours": 6,
   "collectEveryHours": 3,
-  "minorExclusion": "未成年を連想させる語（J系・JK・JC・ロリ・制服・セーラー服・スクール水着・女子校生・家庭教師・放課後・部員・強豪校・女子校・教室・担任・女教師・学生（大学生・女子大生を除く）・息子・甥・姪・少年・幼・童顔など）を作品情報または投稿文に含むものは、投稿・作品とも除外する",
-  "cardSynopsisExclusion": "Xカード・作品ページのあらすじ（カードのタイトル・説明、works情報、作品ページの twitter:/og: メタ）に同じ未成年を連想させる語がある作品も、作品ごと全部除外する（timely/card_minor.py）。",
+  "minorExclusion": "出演者が21歳未満（18〜20歳を含む）と示される投稿・作品、または未成年を連想させる投稿・作品は作品全体を除外し、アフィリエイトリンクも作成しない。関連するいずれかの投稿が該当する場合も同じ。 未成年を連想させる語（J系・JK・JC・ロリ・制服・セーラー服・スクール水着・女子校生・家庭教師・放課後・部員・強豪校・女子校・教室・担任・女教師・学生（大学生・女子大生を除く）・息子・甥・姪・少年・幼・童顔など）を作品情報または投稿文に含むものは、投稿・作品とも除外する",
+  "cardSynopsisExclusion": "Xカード・作品ページのあらすじ全文・ジャンル・出演者情報などの作品メタデータに、21歳未満を示す年齢表現または未成年を連想させる語がある作品も、作品ごと全部除外する（timely/card_minor.py）。",
   "targetDedupe": "前に「今回の対象作品」に出した作品（target_history.json）でも、前回の対象以降に作られた、それまでに見たことのない別の文言の投稿があり、その新しい投稿だけでティアA・B・Cのどれかに入る場合は、再び対象にする。再対象の作品はティアD（穴埋め）には入らない。新しい作品と再対象の作品は同じティアの中で一緒に並べる。1回のバッチに同じ作品は1回だけ。お手本の投稿には制限なし",
   "textPolicy": "投稿文はXに出ていたまま。カードの短縮URL（t.co）だけ除く",
   "targetGrades": "対象作品は「核」「準核」を満たす作品だけ（ティアDの穴埋めと「2アカウント以上」の理由は廃止）。判定に使う投稿は、新しい作品なら12時間窓のその作品の投稿、再対象なら前回対象時刻（lastTargetedAt）以降に作られた別の文言の投稿だけ。表示/時＝viewsPerHour、経過＝表示数を取った時点の ageHours、フォロワー数が不明な投稿ではフォロワー条件を使わない。核→準核の順、同じ等級の中は条件を満たす投稿の表示/時の高い順で最大40件。満たす作品が40件に届かないときは少ないまま出す。targets[].grade に等級。tier には grade と同じ値を入れ、tierLabel はその等級の条件",
@@ -57,25 +57,30 @@
     "version": "v3",
     "date": "2026-12-11",
     "changes": "追加の注記：Xカード・作品ページのあらすじ（カードのタイトル・説明、works情報、作品ページの twitter:/og: メタ）に未成年を連想させる語がある作品は、タイトルにその語がある場合と同じく、作品ごと全部除外する。対象作品、posts[]、accounts の計算に使う投稿、cards、works、Muse材料、ページの表のどこにも出さない。語の一覧（minor_v3）は変えていない。"
+   },
+   {
+    "version": "v4",
+    "date": "2026-12-29",
+    "changes": "出演者が21歳未満（18歳・19歳・20歳を含む）と示される作品を除外対象に追加。投稿文、タイトル、ジャンル、Xカード、あらすじ全文、その他の作品メタデータを確認し、関連投稿のいずれかが該当する作品は全体を除外する。過去に収集した作品にも適用し、対象作品の選定・公開・アフィリエイトリンク作成の前に除外する。未成年を連想させる表現の判定も拡張した。過去の公開バッチは保持し、新しいバッチだけをこの基準で公開する。"
    }
   ]
  },
- "generatedAt": "2026-12-25T06:22:36+09:00",
+ "generatedAt": "2027-01-01T06:31:31+09:00",
  "window": {
-  "start": "2026-12-24T16:18:00+09:00",
-  "end": "2026-12-25T04:18:00+09:00"
+  "start": "2026-12-31T15:37:00+09:00",
+  "end": "2027-01-01T03:33:00+09:00"
  },
  "metricsCapturedAt": {
-  "from": "2026-12-24T22:42:00+09:00",
-  "to": "2026-12-25T06:20:00+09:00"
+  "from": "2027-01-01T00:25:00+09:00",
+  "to": "2027-01-01T06:25:00+09:00"
  },
  "totals": {
-  "posts": 460,
-  "works": 422,
-  "accounts": 328,
-  "eligiblePosts": 460,
-  "spreadPosts": 25,
-  "spreadRatePercent": 5.43,
+  "posts": 209,
+  "works": 195,
+  "accounts": 172,
+  "eligiblePosts": 209,
+  "spreadPosts": 10,
+  "spreadRatePercent": 4.78,
   "targets": 0,
   "minorExcludedInWindow": 0,
   "postsListed": 0,
@@ -89,193 +94,193 @@
  },
  "typeStats": [
   {
-   "name": "ニューハーフ・男の娘",
-   "posts": 10,
-   "works": 10,
-   "eligiblePosts": 10,
-   "spreadPosts": 4,
-   "spreadRatePercent": 40.0,
-   "medianViewsPerHour": 743.0
-  },
-  {
    "name": "ドラマ",
-   "posts": 28,
-   "works": 27,
-   "eligiblePosts": 28,
-   "spreadPosts": 3,
-   "spreadRatePercent": 10.71,
-   "medianViewsPerHour": 9.6
-  },
-  {
-   "name": "デビュー・新人",
-   "posts": 34,
-   "works": 30,
-   "eligiblePosts": 34,
-   "spreadPosts": 3,
-   "spreadRatePercent": 8.82,
-   "medianViewsPerHour": 15.4
-  },
-  {
-   "name": "姉・妹",
-   "posts": 35,
-   "works": 32,
-   "eligiblePosts": 35,
-   "spreadPosts": 3,
-   "spreadRatePercent": 8.57,
-   "medianViewsPerHour": 5.2
-  },
-  {
-   "name": "NTR・不倫",
-   "posts": 64,
-   "works": 57,
-   "eligiblePosts": 64,
-   "spreadPosts": 5,
-   "spreadRatePercent": 7.81,
-   "medianViewsPerHour": 4.7
-  },
-  {
-   "name": "美少女",
-   "posts": 90,
-   "works": 83,
-   "eligiblePosts": 90,
-   "spreadPosts": 7,
-   "spreadRatePercent": 7.78,
-   "medianViewsPerHour": 7.3
-  },
-  {
-   "name": "痴女",
-   "posts": 68,
-   "works": 65,
-   "eligiblePosts": 68,
-   "spreadPosts": 5,
-   "spreadRatePercent": 7.35,
-   "medianViewsPerHour": 27.1
+   "posts": 3,
+   "works": 3,
+   "eligiblePosts": 3,
+   "spreadPosts": 1,
+   "spreadRatePercent": 33.33,
+   "medianViewsPerHour": 67.4
   },
   {
    "name": "コスプレ",
-   "posts": 28,
-   "works": 23,
-   "eligiblePosts": 28,
-   "spreadPosts": 2,
-   "spreadRatePercent": 7.14,
-   "medianViewsPerHour": 10.4
-  },
-  {
-   "name": "お姉さん",
-   "posts": 46,
-   "works": 44,
-   "eligiblePosts": 46,
-   "spreadPosts": 3,
-   "spreadRatePercent": 6.52,
-   "medianViewsPerHour": 4.0
-  },
-  {
-   "name": "その他",
-   "posts": 17,
-   "works": 17,
-   "eligiblePosts": 17,
+   "posts": 3,
+   "works": 3,
+   "eligiblePosts": 3,
    "spreadPosts": 1,
-   "spreadRatePercent": 5.88,
-   "medianViewsPerHour": 12.0
-  },
-  {
-   "name": "熟女",
-   "posts": 58,
-   "works": 53,
-   "eligiblePosts": 58,
-   "spreadPosts": 3,
-   "spreadRatePercent": 5.17,
-   "medianViewsPerHour": 6.3
-  },
-  {
-   "name": "人妻・主婦",
-   "posts": 81,
-   "works": 76,
-   "eligiblePosts": 81,
-   "spreadPosts": 4,
-   "spreadRatePercent": 4.94,
-   "medianViewsPerHour": 5.6
-  },
-  {
-   "name": "ハメ撮り・主観",
-   "posts": 63,
-   "works": 55,
-   "eligiblePosts": 63,
-   "spreadPosts": 3,
-   "spreadRatePercent": 4.76,
-   "medianViewsPerHour": 7.1
-  },
-  {
-   "name": "巨乳",
-   "posts": 224,
-   "works": 205,
-   "eligiblePosts": 224,
-   "spreadPosts": 10,
-   "spreadRatePercent": 4.46,
-   "medianViewsPerHour": 7.8
-  },
-  {
-   "name": "女上司・OL・職場",
-   "posts": 49,
-   "works": 45,
-   "eligiblePosts": 49,
-   "spreadPosts": 2,
-   "spreadRatePercent": 4.08,
-   "medianViewsPerHour": 6.1
-  },
-  {
-   "name": "素人",
-   "posts": 77,
-   "works": 74,
-   "eligiblePosts": 77,
-   "spreadPosts": 3,
-   "spreadRatePercent": 3.9,
-   "medianViewsPerHour": 16.5
-  },
-  {
-   "name": "尻・脚フェチ",
-   "posts": 53,
-   "works": 50,
-   "eligiblePosts": 53,
-   "spreadPosts": 2,
-   "spreadRatePercent": 3.77,
-   "medianViewsPerHour": 47.3
-  },
-  {
-   "name": "ギャル",
-   "posts": 22,
-   "works": 20,
-   "eligiblePosts": 22,
-   "spreadPosts": 0,
-   "spreadRatePercent": 0.0,
-   "medianViewsPerHour": 17.5
-  },
-  {
-   "name": "VR",
-   "posts": 15,
-   "works": 15,
-   "eligiblePosts": 15,
-   "spreadPosts": 0,
-   "spreadRatePercent": 0.0,
+   "spreadRatePercent": 33.33,
    "medianViewsPerHour": 10.9
   },
   {
+   "name": "女上司・OL・職場",
+   "posts": 17,
+   "works": 16,
+   "eligiblePosts": 17,
+   "spreadPosts": 3,
+   "spreadRatePercent": 17.65,
+   "medianViewsPerHour": 2.7
+  },
+  {
    "name": "M男",
-   "posts": 4,
-   "works": 4,
-   "eligiblePosts": 4,
-   "spreadPosts": 0,
-   "spreadRatePercent": 0.0,
+   "posts": 12,
+   "works": 12,
+   "eligiblePosts": 12,
+   "spreadPosts": 2,
+   "spreadRatePercent": 16.67,
    "medianViewsPerHour": 5.6
   },
   {
-   "name": "アイドル・芸能人",
-   "posts": 25,
-   "works": 19,
-   "eligiblePosts": 25,
+   "name": "ニューハーフ・男の娘",
+   "posts": 6,
+   "works": 6,
+   "eligiblePosts": 6,
+   "spreadPosts": 1,
+   "spreadRatePercent": 16.67,
+   "medianViewsPerHour": 58.0
+  },
+  {
+   "name": "熟女",
+   "posts": 33,
+   "works": 32,
+   "eligiblePosts": 33,
+   "spreadPosts": 3,
+   "spreadRatePercent": 9.09,
+   "medianViewsPerHour": 5.6
+  },
+  {
+   "name": "NTR・不倫",
+   "posts": 23,
+   "works": 23,
+   "eligiblePosts": 23,
+   "spreadPosts": 2,
+   "spreadRatePercent": 8.7,
+   "medianViewsPerHour": 28.6
+  },
+  {
+   "name": "お姉さん",
+   "posts": 15,
+   "works": 14,
+   "eligiblePosts": 15,
+   "spreadPosts": 1,
+   "spreadRatePercent": 6.67,
+   "medianViewsPerHour": 5.6
+  },
+  {
+   "name": "人妻・主婦",
+   "posts": 47,
+   "works": 46,
+   "eligiblePosts": 47,
+   "spreadPosts": 3,
+   "spreadRatePercent": 6.38,
+   "medianViewsPerHour": 27.2
+  },
+  {
+   "name": "痴女",
+   "posts": 44,
+   "works": 43,
+   "eligiblePosts": 44,
+   "spreadPosts": 2,
+   "spreadRatePercent": 4.55,
+   "medianViewsPerHour": 4.5
+  },
+  {
+   "name": "尻・脚フェチ",
+   "posts": 27,
+   "works": 26,
+   "eligiblePosts": 27,
+   "spreadPosts": 1,
+   "spreadRatePercent": 3.7,
+   "medianViewsPerHour": 0.8
+  },
+  {
+   "name": "素人",
+   "posts": 28,
+   "works": 28,
+   "eligiblePosts": 28,
+   "spreadPosts": 1,
+   "spreadRatePercent": 3.57,
+   "medianViewsPerHour": 16.1
+  },
+  {
+   "name": "美少女",
+   "posts": 30,
+   "works": 28,
+   "eligiblePosts": 30,
+   "spreadPosts": 1,
+   "spreadRatePercent": 3.33,
+   "medianViewsPerHour": 2.0
+  },
+  {
+   "name": "ハメ撮り・主観",
+   "posts": 33,
+   "works": 29,
+   "eligiblePosts": 33,
+   "spreadPosts": 1,
+   "spreadRatePercent": 3.03,
+   "medianViewsPerHour": 7.7
+  },
+  {
+   "name": "巨乳",
+   "posts": 111,
+   "works": 102,
+   "eligiblePosts": 111,
+   "spreadPosts": 2,
+   "spreadRatePercent": 1.8,
+   "medianViewsPerHour": 3.9
+  },
+  {
+   "name": "ギャル",
+   "posts": 10,
+   "works": 10,
+   "eligiblePosts": 10,
    "spreadPosts": 0,
    "spreadRatePercent": 0.0,
-   "medianViewsPerHour": 4.1
+   "medianViewsPerHour": 6.5
+  },
+  {
+   "name": "VR",
+   "posts": 9,
+   "works": 6,
+   "eligiblePosts": 9,
+   "spreadPosts": 0,
+   "spreadRatePercent": 0.0,
+   "medianViewsPerHour": 3.0
+  },
+  {
+   "name": "姉・妹",
+   "posts": 2,
+   "works": 2,
+   "eligiblePosts": 2,
+   "spreadPosts": 0,
+   "spreadRatePercent": 0.0,
+   "medianViewsPerHour": 16.7
+  },
+  {
+   "name": "デビュー・新人",
+   "posts": 24,
+   "works": 22,
+   "eligiblePosts": 24,
+   "spreadPosts": 0,
+   "spreadRatePercent": 0.0,
+   "medianViewsPerHour": 1.8
+  },
+  {
+   "name": "アイドル・芸能人",
+   "posts": 5,
+   "works": 5,
+   "eligiblePosts": 5,
+   "spreadPosts": 0,
+   "spreadRatePercent": 0.0,
+   "medianViewsPerHour": 10.4
+  },
+  {
+   "name": "その他",
+   "posts": 9,
+   "works": 8,
+   "eligiblePosts": 9,
+   "spreadPosts": 0,
+   "spreadRatePercent": 0.0,
+   "medianViewsPerHour": 3.2
   }
  ],
  "targets": [],
