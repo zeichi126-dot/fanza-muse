@@ -1,0 +1,3590 @@
+{
+ "batchId": "20270101-1230",
+ "specVersion": "v4",
+ "spec": {
+  "version": "v4",
+  "windowHours": 12,
+  "metricsRefresh": "投稿後3〜12時間のあいだに表示数を1回取り直す（1日の読み込みは400回以内）",
+  "spreadDefinition": "投稿後1時間以上で表示/時 1,000以上、または表示数 1万以上",
+  "spreadMinViewsPerHour": 1000,
+  "spreadMinAgeHours": 1,
+  "spreadMinViews": 10000,
+  "targetTiers": {
+   "核": "投稿後3時間以上で、表示/時2,000以上、または表示数1万以上かつ表示/時1,000以上、のどちらかを満たす投稿がある作品",
+   "準核": "投稿後2時間以上で、表示/時750以上を満たす投稿がある作品"
+  },
+  "maxTargets": 40,
+  "updateEveryHours": 6,
+  "collectEveryHours": 3,
+  "minorExclusion": "出演者が21歳未満（18〜20歳を含む）と示される投稿・作品、または未成年を連想させる投稿・作品は作品全体を除外し、アフィリエイトリンクも作成しない。関連するいずれかの投稿が該当する場合も同じ。 未成年を連想させる語（J系・JK・JC・ロリ・制服・セーラー服・スクール水着・女子校生・家庭教師・放課後・部員・強豪校・女子校・教室・担任・女教師・学生（大学生・女子大生を除く）・息子・甥・姪・少年・幼・童顔など）を作品情報または投稿文に含むものは、投稿・作品とも除外する",
+  "cardSynopsisExclusion": "Xカード・作品ページのあらすじ全文・ジャンル・出演者情報などの作品メタデータに、21歳未満を示す年齢表現または未成年を連想させる語がある作品も、作品ごと全部除外する（timely/card_minor.py）。",
+  "targetDedupe": "前に「今回の対象作品」に出した作品（target_history.json）でも、前回の対象以降に作られた、それまでに見たことのない別の文言の投稿があり、その新しい投稿だけでティアA・B・Cのどれかに入る場合は、再び対象にする。再対象の作品はティアD（穴埋め）には入らない。新しい作品と再対象の作品は同じティアの中で一緒に並べる。1回のバッチに同じ作品は1回だけ。お手本の投稿には制限なし",
+  "textPolicy": "投稿文はXに出ていたまま。カードの短縮URL（t.co）だけ除く",
+  "targetGrades": "対象作品は「核」「準核」を満たす作品だけ（ティアDの穴埋めと「2アカウント以上」の理由は廃止）。判定に使う投稿は、新しい作品なら12時間窓のその作品の投稿、再対象なら前回対象時刻（lastTargetedAt）以降に作られた別の文言の投稿だけ。表示/時＝viewsPerHour、経過＝表示数を取った時点の ageHours、フォロワー数が不明な投稿ではフォロワー条件を使わない。核→準核の順、同じ等級の中は条件を満たす投稿の表示/時の高い順で最大40件。満たす作品が40件に届かないときは少ないまま出す。targets[].grade に等級。tier には grade と同じ値を入れ、tierLabel はその等級の条件",
+  "publishCadence": "Xの収集は3時間ごと、data.json の公開と対象作品の記録は6時間ごと（公開する回だけ build_top.py で対象を選んで履歴に記録する）。各回の対象は、前回までに対象にしていない作品と、前回以降の新しい文言の投稿で核・準核を満たした再対象の作品",
+  "postsSelection": "posts[] は全投稿ではなく、最大70件程度の選んだ投稿。role で区別する：strong（対象作品の強い投稿。各対象作品で核・準核を満たした投稿を先に、最大40件）、compare（同じ作品の比較用の投稿。強い投稿と別の文言で、伸びていないものを優先、最大20件）、bad（伸びなかった例、最大10件）。totals・typeStats・targets[].postUrls は今までどおり12時間窓の全投稿で数える（posts[] の件数とは一致しない）。posts[].inWindow は12時間窓の中なら true（比較用・伸びなかった例は窓の外、72時間前までの投稿も使う）",
+  "sameWorkLookbackHours": 72,
+  "badExample": "role=bad（badExample=true）は次をすべて満たす投稿：対象作品と同じ作品（なければ同じタイプ）、投稿後3時間以上（ageHours≥3）、「伸びた」に入らない、投稿アカウントのフォロワー数が比べる強い投稿のフォロワー数の0.5〜2倍。同じ作品の候補を先に使う。badExampleFor に、比べた対象作品の cid・強い投稿URL・matchType（sameWork／sameType）",
+  "comparison": "targets[].comparison：その作品の強い投稿（strongPostUrl・strongViewsPerHour・strongFollowers）、同じ作品の保持している投稿数（72時間分）・伸びた数・伸びていない数、強い投稿以外の表示/時の中央値、posts[] に入れた比較用・伸びなかった例の投稿URL",
+  "accountStats": "accounts（acct → 統計、posts[] に出てくるアカウントだけ）。窓の終わりから72時間前までに作られた、保持している全投稿（未成年除外ののち）で計算：recentPostCount（投稿数）、eligiblePostCount（投稿後1時間以上）、spreadPostCount／spreadRate（そのうち「伸びた」の数と割合）、medianViewsPerHour／medianViews（投稿後1時間以上の中央値）、followers。各投稿の acctMedianViewsPerHour は同じアカウントの「その投稿以外」の投稿後1時間以上の投稿の表示/時の中央値（2件未満なら null）、acctBaselinePosts はその件数、viewsPerHourVsAcctMedian ＝ viewsPerHour ÷ acctMedianViewsPerHour（中央値が1未満か投稿後1時間未満なら null）",
+  "accountStatsLookbackHours": 72,
+  "xCard": "cards（cid → Xカード、posts[] に出てくる作品だけ）と targets[].card。title・description は X API の entities.urls（検索結果に入っている）を優先し、なければ syndication のカード、なければ作品ページの twitter:/og: メタ（UA Twitterbot/1.0）。imageUrl はタイムラインに出る切り抜き（syndication の summary_photo_image_large 800×419。X API はこの切り抜きを返さない）、imageOriginalUrl はXに保存された元画像、textSource／imageSource は出どころ。タイトル・説明に未成年を連想させる語があれば textWithheld=true で title・description を null にする。posts[].hasMedia は常に false（検索条件 -has:media で、画像・動画の添付がある投稿は集めていない）、cardType はカードの種類",
+  "viewSnapshots": "posts[].viewSnapshots ＝ 表示数を実際に取った記録 [{capturedAt, ageHours, views}]（検索で集めた時点と、取り直しのたび。補間しない。ageHours は投稿IDの作成時刻（秒）から計算）。viewsAtAge ＝ 1h/3h/6h/12h/24h の各範囲（1h:0.5〜1.75、3h:2.5〜4.5、6h:4.5〜8、12h:9〜16、24h:18〜32時間）で目標に最も近い実際の記録（無ければその時点は出さない）。取り直しは timely/plan_refresh.py が読み込み予算の中で優先度順（従来の3〜12時間の取り直し→3h→6h→12h→24h）に選ぶ。1h は検索で集めた時点の記録だけ。views・viewsPerHour・ageHours は今までどおり（従来の取り直し1回までの値）",
+  "textFeatures": "posts[].textFeatures：charCount（Unicodeコードポイント数。投稿文は t.co を除いたXのまま）、lineBreakCount、hasQuestion（?／？）、hasQuote（「…」か『…』）、hasNumber（半角・全角の数字）、emojiCount（ZWJでつないだもの・肌色・旗は1つ。矢印などは異体字セレクタ付きのときだけ）、hashtagCount、hasPR（PR／ＰＲ／広告）、titleOverlap（投稿文の文字バイグラムのうち作品タイトルにも出るものの割合 0〜1。URL・ハッシュタグ・PR表記を除き、NFKC・小文字化して文字と数字だけ残して比べる。2文字未満なら null）、titleLongestMatch（同じ正規化で連続して一致する最長の文字数）。数えるだけで文言は変えない",
+  "engagement": "posts[].engagement ＝ {likes, reposts, replies, bookmarks, quotes}（views と同じ取得時刻の値）",
+  "work": "works（cid → 作品情報、posts[] に出てくる作品だけ）と targets[].work：releaseDate（配信開始日）、runtimeMinutes、actresses、maker、label、series、rating、reviewCount、priceMin（作品ページ、UA Twitterbot/1.0）。ranking は capturedAt 時点の順位（毎回は取り直していない）",
+  "textReuse": "posts[].textReuse：保持している全投稿（2026-12-09 14:07 JST 以降、未成年除外ののち）の中で、同じ文（t.co を除き空白をそろえて一致）の件数 sameTextCount・アカウント数 sameTextAccounts・初出 sameTextFirstSeenAt／sameTextFirstPostUrl、ほぼ同じ文（さらにハッシュタグ・PR表記・絵文字・記号・空白を除き NFKC・小文字化して一致、4文字以上）の件数 nearTextCount・アカウント数 nearTextAccounts・初出 nearTextFirstSeenAt。自分自身を含む",
+  "batchHistory": "batches/index.json に v3 以降の全バッチの一覧（batchId, generatedAt, specVersion, targetCount, url, fullDataUrl）。直近7日分は batches/<batchId>.json に data.json と同じ内容を置く。それより古いものはリポジトリから消すが、fullDataUrl（その回のコミットの raw.githubusercontent.com の data.json）で読める",
+  "batchArchiveDays": 7,
+  "notProvided": "入れていないもの：画像・動画の添付（収集条件で添付のある投稿を除いているため hasMedia は常に false）。1時間時点の取り直し（見回りが3時間ごとのため、1h は検索時点の記録があるときだけ）。v3 より前の表示数の記録は保存していた取得時刻（分単位）と値から復元したもので、多くの投稿は取り直しが1回だけ。ランキングの毎回の取り直し（ranking.capturedAt 時点の値）",
+  "changelog": [
+   {
+    "version": "v1",
+    "date": "2026-12-10",
+    "changes": "data.json・coverUrl・followers・postUrl・firstTargetedAt（対象作品の重複防止）を追加。仕様を固定。"
+   },
+   {
+    "version": "v2",
+    "date": "2026-12-10",
+    "changes": "前に対象にした作品でも、前回以降に別の文言の投稿が伸びていれば再び対象にする。targets[] に repeat・previousTargetedAt・newPostUrls を追加。"
+   },
+   {
+    "version": "v3",
+    "date": "2026-12-11",
+    "changes": "既存のフィールドは残し、追加のみ（値の意味が変わったものは下に書く）。【対象作品】最大40件に変更。ティアD（穴埋め）と「2アカウント以上」を廃止し、核・準核を満たす作品だけにする（満たす作品が少なければ少ないまま）。targets[] に grade・qualifyingPostUrls・allPostCount・allSpreadPostCount・comparison・card・work を追加。tier には grade と同じ値（核／準核）が入る。【公開】data.json の公開と対象作品の記録は6時間ごと（収集は3時間ごと）。spec に collectEveryHours、updateEveryHours は6。【posts[]】全投稿ではなく最大70件程度に絞り、role（strong／compare／bad）を追加。strong＝対象作品の強い投稿（最大40）、compare＝同じ作品の比較用（最大20）、bad＝伸びなかった例（最大10、同じ作品か同じタイプ・投稿後3時間以上・伸びていない・フォロワー数が強い投稿の0.5〜2倍）。totals・typeStats は今までどおり12時間窓の全投稿。【posts[] に追加】inWindow・grade・badExample・badExampleFor・acctMedianViewsPerHour・acctBaselinePosts・viewsPerHourVsAcctMedian・viewSnapshots・viewsAtAge・notFoundAt・hasMedia・cardType・engagement・textFeatures・textReuse。【トップに追加】accounts・cards・works、totals に postsListed・postsByRole・postsOutsideWindow・targetsByGrade。status.json に batchesIndexUrl。過去バッチ batches/index.json。取り直し計画 timely/plan_refresh.py。【入れていないもの】画像・動画の添付（収集条件で除外しているので hasMedia は常に false）、1時間時点の取り直し（3時間ごとの見回りのため検索時点の記録のみ）、ランキングの毎回の取り直し。"
+   },
+   {
+    "version": "v3",
+    "date": "2026-12-11",
+    "changes": "追加の注記：Xカード・作品ページのあらすじ（カードのタイトル・説明、works情報、作品ページの twitter:/og: メタ）に未成年を連想させる語がある作品は、タイトルにその語がある場合と同じく、作品ごと全部除外する。対象作品、posts[]、accounts の計算に使う投稿、cards、works、Muse材料、ページの表のどこにも出さない。語の一覧（minor_v3）は変えていない。"
+   },
+   {
+    "version": "v4",
+    "date": "2026-12-29",
+    "changes": "出演者が21歳未満（18歳・19歳・20歳を含む）と示される作品を除外対象に追加。投稿文、タイトル、ジャンル、Xカード、あらすじ全文、その他の作品メタデータを確認し、関連投稿のいずれかが該当する作品は全体を除外する。過去に収集した作品にも適用し、対象作品の選定・公開・アフィリエイトリンク作成の前に除外する。未成年を連想させる表現の判定も拡張した。過去の公開バッチは保持し、新しいバッチだけをこの基準で公開する。"
+   }
+  ]
+ },
+ "generatedAt": "2027-01-01T12:30:28+09:00",
+ "window": {
+  "start": "2026-12-31T22:17:00+09:00",
+  "end": "2027-01-01T10:17:00+09:00"
+ },
+ "metricsCapturedAt": {
+  "from": "2027-01-01T06:20:00+09:00",
+  "to": "2027-01-01T12:24:00+09:00"
+ },
+ "totals": {
+  "posts": 129,
+  "works": 115,
+  "accounts": 111,
+  "eligiblePosts": 129,
+  "spreadPosts": 4,
+  "spreadRatePercent": 3.1,
+  "targets": 8,
+  "minorExcludedInWindow": 0,
+  "postsListed": 21,
+  "postsByRole": {
+   "strong": 8,
+   "compare": 3,
+   "bad": 10
+  },
+  "postsOutsideWindow": 12,
+  "targetsByGrade": {
+   "準核": 8
+  }
+ },
+ "typeStats": [
+  {
+   "name": "姉・妹",
+   "posts": 4,
+   "works": 4,
+   "eligiblePosts": 4,
+   "spreadPosts": 1,
+   "spreadRatePercent": 25.0,
+   "medianViewsPerHour": 379.1
+  },
+  {
+   "name": "M男",
+   "posts": 6,
+   "works": 6,
+   "eligiblePosts": 6,
+   "spreadPosts": 1,
+   "spreadRatePercent": 16.67,
+   "medianViewsPerHour": 4.5
+  },
+  {
+   "name": "美少女",
+   "posts": 15,
+   "works": 13,
+   "eligiblePosts": 15,
+   "spreadPosts": 2,
+   "spreadRatePercent": 13.33,
+   "medianViewsPerHour": 0.8
+  },
+  {
+   "name": "お姉さん",
+   "posts": 11,
+   "works": 11,
+   "eligiblePosts": 11,
+   "spreadPosts": 1,
+   "spreadRatePercent": 9.09,
+   "medianViewsPerHour": 1.0
+  },
+  {
+   "name": "痴女",
+   "posts": 27,
+   "works": 26,
+   "eligiblePosts": 27,
+   "spreadPosts": 2,
+   "spreadRatePercent": 7.41,
+   "medianViewsPerHour": 12.6
+  },
+  {
+   "name": "熟女",
+   "posts": 18,
+   "works": 14,
+   "eligiblePosts": 18,
+   "spreadPosts": 1,
+   "spreadRatePercent": 5.56,
+   "medianViewsPerHour": 59.5
+  },
+  {
+   "name": "尻・脚フェチ",
+   "posts": 20,
+   "works": 18,
+   "eligiblePosts": 20,
+   "spreadPosts": 1,
+   "spreadRatePercent": 5.0,
+   "medianViewsPerHour": 7.1
+  },
+  {
+   "name": "人妻・主婦",
+   "posts": 32,
+   "works": 26,
+   "eligiblePosts": 32,
+   "spreadPosts": 1,
+   "spreadRatePercent": 3.12,
+   "medianViewsPerHour": 40.2
+  },
+  {
+   "name": "巨乳",
+   "posts": 72,
+   "works": 61,
+   "eligiblePosts": 72,
+   "spreadPosts": 2,
+   "spreadRatePercent": 2.78,
+   "medianViewsPerHour": 8.8
+  },
+  {
+   "name": "女上司・OL・職場",
+   "posts": 7,
+   "works": 7,
+   "eligiblePosts": 7,
+   "spreadPosts": 0,
+   "spreadRatePercent": 0.0,
+   "medianViewsPerHour": 21.7
+  },
+  {
+   "name": "ギャル",
+   "posts": 13,
+   "works": 10,
+   "eligiblePosts": 13,
+   "spreadPosts": 0,
+   "spreadRatePercent": 0.0,
+   "medianViewsPerHour": 1.7
+  },
+  {
+   "name": "ドラマ",
+   "posts": 2,
+   "works": 2,
+   "eligiblePosts": 2,
+   "spreadPosts": 0,
+   "spreadRatePercent": 0.0,
+   "medianViewsPerHour": 185.1
+  },
+  {
+   "name": "NTR・不倫",
+   "posts": 7,
+   "works": 7,
+   "eligiblePosts": 7,
+   "spreadPosts": 0,
+   "spreadRatePercent": 0.0,
+   "medianViewsPerHour": 1.6
+  },
+  {
+   "name": "素人",
+   "posts": 13,
+   "works": 13,
+   "eligiblePosts": 13,
+   "spreadPosts": 0,
+   "spreadRatePercent": 0.0,
+   "medianViewsPerHour": 25.1
+  },
+  {
+   "name": "VR",
+   "posts": 6,
+   "works": 5,
+   "eligiblePosts": 6,
+   "spreadPosts": 0,
+   "spreadRatePercent": 0.0,
+   "medianViewsPerHour": 0.6
+  },
+  {
+   "name": "デビュー・新人",
+   "posts": 13,
+   "works": 11,
+   "eligiblePosts": 13,
+   "spreadPosts": 0,
+   "spreadRatePercent": 0.0,
+   "medianViewsPerHour": 22.5
+  },
+  {
+   "name": "ニューハーフ・男の娘",
+   "posts": 7,
+   "works": 6,
+   "eligiblePosts": 7,
+   "spreadPosts": 0,
+   "spreadRatePercent": 0.0,
+   "medianViewsPerHour": 119.9
+  },
+  {
+   "name": "アイドル・芸能人",
+   "posts": 2,
+   "works": 2,
+   "eligiblePosts": 2,
+   "spreadPosts": 0,
+   "spreadRatePercent": 0.0,
+   "medianViewsPerHour": 133.3
+  },
+  {
+   "name": "コスプレ",
+   "posts": 5,
+   "works": 3,
+   "eligiblePosts": 5,
+   "spreadPosts": 0,
+   "spreadRatePercent": 0.0,
+   "medianViewsPerHour": 10.9
+  },
+  {
+   "name": "ハメ撮り・主観",
+   "posts": 22,
+   "works": 20,
+   "eligiblePosts": 22,
+   "spreadPosts": 0,
+   "spreadRatePercent": 0.0,
+   "medianViewsPerHour": 1.2
+  },
+  {
+   "name": "その他",
+   "posts": 4,
+   "works": 4,
+   "eligiblePosts": 4,
+   "spreadPosts": 0,
+   "spreadRatePercent": 0.0,
+   "medianViewsPerHour": 37.9
+  }
+ ],
+ "targets": [
+  {
+   "cid": "mida00913",
+   "title": "素人童貞の僕に初めて最高の彼女ができたのでラブラブでハメ狂うお泊まり温泉純愛旅行 井上もも",
+   "workUrl": "https://video.dmm.co.jp/av/content/?id=mida00913",
+   "coverUrl": "https://awsimgsrc.dmm.co.jp/pics_dig/digital/video/mida00913/mida00913pl.jpg",
+   "types": [
+    "美少女"
+   ],
+   "genres": [
+    "和服・浴衣",
+    "キス・接吻",
+    "単体作品",
+    "温泉",
+    "美少女",
+    "騎乗位",
+    "独占配信",
+    "4K",
+    "ハイビジョン"
+   ],
+   "tier": "準核",
+   "tierLabel": "投稿後2時間以上で、表示/時750以上を満たす投稿がある作品",
+   "firstTargetedAt": "2027-01-01T12:29:54+09:00",
+   "postCount": 1,
+   "accountCount": 1,
+   "spreadPostCount": 1,
+   "postUrls": [
+    "https://x.com/9iVoHRtnVV62753/status/2138793998122971512"
+   ],
+   "repeat": false,
+   "previousTargetedAt": null,
+   "newPostUrls": [
+    "https://x.com/9iVoHRtnVV62753/status/2138793998122971512"
+   ],
+   "grade": "準核",
+   "qualifyingPostUrls": [
+    "https://x.com/9iVoHRtnVV62753/status/2138793998122971512"
+   ],
+   "allPostCount": 2,
+   "allSpreadPostCount": 1,
+   "comparison": {
+    "strongPostUrl": "https://x.com/9iVoHRtnVV62753/status/2138793998122971512",
+    "strongViewsPerHour": 1660.1,
+    "strongFollowers": 291,
+    "heldPostCount": 2,
+    "spreadPostCount": 1,
+    "notSpreadPostCount": 1,
+    "otherPostsMedianViewsPerHour": 59.4,
+    "comparePostUrls": [
+     "https://x.com/ioa6ow/status/2138471658088456445"
+    ],
+    "badPostUrls": [
+     "https://x.com/su887suzu/status/2138543197110644847",
+     "https://x.com/su887suzu/status/2138542991090540784"
+    ]
+   },
+   "card": {
+    "type": "summary_large_image",
+    "domain": "video.dmm.co.jp",
+    "title": "素人童貞の僕に初めて最高の彼女ができたのでラブラブでハメ狂うお泊まり温泉純愛旅行 井上もも",
+    "description": "素人童貞の僕に初めてできた最高の彼女。疑似恋愛でのSEXはした事あるけど、大好きな彼女とのラブラブSEXは格別！そんな彼女との、誰にも邪魔されない一泊二日の温泉旅行。浴衣を着...",
+    "imageUrl": null,
+    "imageOriginalUrl": "https://pbs.twimg.com/news_img/2136813090993770496/FrVof4d_?format=jpg&name=orig",
+    "textSource": "x-api",
+    "imageSource": "x-api",
+    "checkedAt": "2027-01-01T12:26:49+09:00",
+    "textWithheld": false
+   },
+   "work": {
+    "releaseDate": "2026/12/30",
+    "runtimeMinutes": 120,
+    "actresses": [
+     "井上もも"
+    ],
+    "maker": "ムーディーズ",
+    "label": "MOODYZ DIVA",
+    "series": null,
+    "rating": null,
+    "reviewCount": null,
+    "priceMin": 2480
+   }
+  },
+  {
+   "cid": "1hnamh00026",
+   "title": "Hカップ欲張り子宮に計8発 シルズとノーカット真正中出し 深月めい",
+   "workUrl": "https://video.dmm.co.jp/av/content/?id=1hnamh00026",
+   "coverUrl": "https://awsimgsrc.dmm.co.jp/pics_dig/digital/video/1hnamh00026/1hnamh00026pl.jpg",
+   "types": [
+    "痴女",
+    "巨乳",
+    "美少女"
+   ],
+   "genres": [
+    "中出し",
+    "3P・4P",
+    "巨乳",
+    "美少女",
+    "パイパン",
+    "痴女",
+    "乱交",
+    "ドキュメンタリー",
+    "ハイビジョン",
+    "単体作品",
+    "4K"
+   ],
+   "tier": "準核",
+   "tierLabel": "投稿後2時間以上で、表示/時750以上を満たす投稿がある作品",
+   "firstTargetedAt": "2026-12-16T12:32:14+09:00",
+   "postCount": 2,
+   "accountCount": 2,
+   "spreadPostCount": 1,
+   "postUrls": [
+    "https://x.com/EsirKerem/status/2138757909580489018",
+    "https://x.com/kosahosi/status/2138764643770450351"
+   ],
+   "repeat": true,
+   "previousTargetedAt": "2026-12-16T12:32:14+09:00",
+   "newPostUrls": [
+    "https://x.com/EsirKerem/status/2138757909580489018",
+    "https://x.com/kosahosi/status/2138764643770450351"
+   ],
+   "grade": "準核",
+   "qualifyingPostUrls": [
+    "https://x.com/EsirKerem/status/2138757909580489018"
+   ],
+   "allPostCount": 2,
+   "allSpreadPostCount": 1,
+   "comparison": {
+    "strongPostUrl": "https://x.com/EsirKerem/status/2138757909580489018",
+    "strongViewsPerHour": 1386.4,
+    "strongFollowers": 2969,
+    "heldPostCount": 2,
+    "spreadPostCount": 1,
+    "notSpreadPostCount": 1,
+    "otherPostsMedianViewsPerHour": 17.4,
+    "comparePostUrls": [
+     "https://x.com/kosahosi/status/2138764643770450351"
+    ],
+    "badPostUrls": [
+     "https://x.com/06_miyustagramx/status/2138198910418231401",
+     "https://x.com/ForeshoreFilm/status/2137734751733866543"
+    ]
+   },
+   "card": {
+    "type": "summary_large_image",
+    "domain": "video.dmm.co.jp",
+    "title": "Hカップ欲張り子宮に計8発 シルズとノーカット真正中出し 深月めい",
+    "description": "【初登場＆初大量膣内射精】【完全ノーカット】【本物真正中出し】【NOコンドーム】明るくて包容力抜群のHカップめいちゃんに連続生ハメタイマン生H×5回戦＋α5名のシルズにおかわ...",
+    "imageUrl": null,
+    "imageOriginalUrl": "https://pbs.twimg.com/news_img/2138228411957186560/kqPRHmQq?format=jpg&name=orig",
+    "textSource": "x-api",
+    "imageSource": "x-api",
+    "checkedAt": "2027-01-01T12:26:49+09:00",
+    "textWithheld": false
+   },
+   "work": {
+    "releaseDate": "2026/05/04",
+    "runtimeMinutes": 74,
+    "actresses": [
+     "深月めい"
+    ],
+    "maker": "なまなま",
+    "label": "なまなま",
+    "series": "ノーカット真正中出し",
+    "rating": 5,
+    "reviewCount": 7,
+    "priceMin": 980
+   }
+  },
+  {
+   "cid": "71gas00543",
+   "title": "規格外しか愛せない ミケポの衝撃！！ 肉弾の最高峰 福岡しほ",
+   "workUrl": "https://video.dmm.co.jp/av/content/?id=71gas00543",
+   "coverUrl": "https://awsimgsrc.dmm.co.jp/pics_dig/digital/video/71gas00543/71gas00543pl.jpg",
+   "types": [
+    "巨乳"
+   ],
+   "genres": [
+    "巨乳",
+    "超乳",
+    "ぽっちゃり",
+    "パイズリ",
+    "ハイビジョン",
+    "単体作品"
+   ],
+   "tier": "準核",
+   "tierLabel": "投稿後2時間以上で、表示/時750以上を満たす投稿がある作品",
+   "firstTargetedAt": "2027-01-01T12:29:54+09:00",
+   "postCount": 1,
+   "accountCount": 1,
+   "spreadPostCount": 1,
+   "postUrls": [
+    "https://x.com/ogxsbkvauc2/status/2138806419923313136"
+   ],
+   "repeat": false,
+   "previousTargetedAt": null,
+   "newPostUrls": [
+    "https://x.com/ogxsbkvauc2/status/2138806419923313136"
+   ],
+   "grade": "準核",
+   "qualifyingPostUrls": [
+    "https://x.com/ogxsbkvauc2/status/2138806419923313136"
+   ],
+   "allPostCount": 1,
+   "allSpreadPostCount": 1,
+   "comparison": {
+    "strongPostUrl": "https://x.com/ogxsbkvauc2/status/2138806419923313136",
+    "strongViewsPerHour": 1341.5,
+    "strongFollowers": 291,
+    "heldPostCount": 1,
+    "spreadPostCount": 1,
+    "notSpreadPostCount": 0,
+    "otherPostsMedianViewsPerHour": null,
+    "comparePostUrls": [],
+    "badPostUrls": [
+     "https://x.com/su887suzu/status/2138543484575646070"
+    ]
+   },
+   "card": {
+    "type": "summary_large_image",
+    "domain": "video.dmm.co.jp",
+    "title": "規格外しか愛せない ミケポの衝撃！！ 肉弾の最高峰 福岡しほ",
+    "description": "Tカップ爆乳と肉の塊。福岡しほ初めての身体測定！スリーサイズはもちろん体重も！ミケポの概念を超えるボディ。「圧」のマニアも大満足の100kg超えの圧迫プレスと顔面圧迫。規格外...",
+    "imageUrl": null,
+    "imageOriginalUrl": "https://pbs.twimg.com/news_img/2137826316502360064/suMoMxNi?format=jpg&name=orig",
+    "textSource": "x-api",
+    "imageSource": "x-api",
+    "checkedAt": "2027-01-01T12:26:49+09:00",
+    "textWithheld": false
+   },
+   "work": {
+    "releaseDate": "2026/06/30",
+    "runtimeMinutes": 127,
+    "actresses": [
+     "福岡しほ"
+    ],
+    "maker": "シネマユニット・ガス",
+    "label": "GAS",
+    "series": null,
+    "rating": 4.8,
+    "reviewCount": 5,
+    "priceMin": 720
+   }
+  },
+  {
+   "cid": "achj00078",
+   "title": "圧倒的上から目線でM男くんのチ○ポを挑発 美脚お姉さんの非日常パンストフェティッシュ遊戯ー。 竹内有紀",
+   "workUrl": "https://video.dmm.co.jp/av/content/?id=achj00078",
+   "coverUrl": "https://awsimgsrc.dmm.co.jp/pics_dig/digital/video/achj00078/achj00078pl.jpg",
+   "types": [
+    "人妻・主婦",
+    "熟女",
+    "お姉さん",
+    "痴女",
+    "姉・妹",
+    "尻・脚フェチ",
+    "M男"
+   ],
+   "genres": [
+    "単体作品",
+    "熟女",
+    "痴女",
+    "パンスト・タイツ",
+    "脚フェチ",
+    "人妻・主婦",
+    "独占配信",
+    "ハイビジョン"
+   ],
+   "tier": "準核",
+   "tierLabel": "投稿後2時間以上で、表示/時750以上を満たす投稿がある作品",
+   "firstTargetedAt": "2027-01-01T12:29:54+09:00",
+   "postCount": 1,
+   "accountCount": 1,
+   "spreadPostCount": 1,
+   "postUrls": [
+    "https://x.com/Umaparan79/status/2138729000113734079"
+   ],
+   "repeat": false,
+   "previousTargetedAt": null,
+   "newPostUrls": [
+    "https://x.com/Umaparan79/status/2138729000113734079"
+   ],
+   "grade": "準核",
+   "qualifyingPostUrls": [
+    "https://x.com/Umaparan79/status/2138729000113734079"
+   ],
+   "allPostCount": 1,
+   "allSpreadPostCount": 1,
+   "comparison": {
+    "strongPostUrl": "https://x.com/Umaparan79/status/2138729000113734079",
+    "strongViewsPerHour": 1207.6,
+    "strongFollowers": 3063,
+    "heldPostCount": 1,
+    "spreadPostCount": 1,
+    "notSpreadPostCount": 0,
+    "otherPostsMedianViewsPerHour": null,
+    "comparePostUrls": [],
+    "badPostUrls": [
+     "https://x.com/kwagakatsp32993/status/2138435877496131900"
+    ]
+   },
+   "card": {
+    "type": "summary_large_image",
+    "domain": "video.dmm.co.jp",
+    "title": "圧倒的上から目線でM男くんのチ○ポを挑発 美脚お姉さんの非日常パンストフェティッシュ遊戯ー。 竹内有紀",
+    "description": "美脚×ド淫乱痴女『竹内有紀』が贈るパンスト遊戯！！圧倒的上から目線で支配される5シチュエーションで心ゆくまで黒パンストを堪能できる！！誰もが見惚れる曲線美×生脚よりも卑猥で妖...",
+    "imageUrl": null,
+    "imageOriginalUrl": "https://pbs.twimg.com/news_img/2138729046666313729/1ujqRVd9?format=jpg&name=orig",
+    "textSource": "x-api",
+    "imageSource": "x-api",
+    "checkedAt": "2027-01-01T12:26:49+09:00",
+    "textWithheld": false
+   },
+   "work": {
+    "releaseDate": "2026/01/23",
+    "runtimeMinutes": 164,
+    "actresses": [
+     "竹内有紀"
+    ],
+    "maker": "マドンナ",
+    "label": "ACHIJO（アチージョ）",
+    "series": "圧倒的上から目線でM男くんのチ○ポを挑発 美脚お姉さんの非日常パンストフェティッシュ遊戯ー。",
+    "rating": 3.88,
+    "reviewCount": 8,
+    "priceMin": 500
+   }
+  },
+  {
+   "cid": "h_1133jstk00012",
+   "title": "初女装美男子が女になってアナルSEX初挑戦 RUKA（るか）",
+   "workUrl": "https://video.dmm.co.jp/av/content/?id=h_1133jstk00012",
+   "coverUrl": "https://awsimgsrc.dmm.co.jp/pics_dig/digital/video/h_1133jstk00012/h_1133jstk00012pl.jpg",
+   "types": [
+    "ニューハーフ・男の娘"
+   ],
+   "genres": [
+    "単体作品",
+    "女装・男の娘",
+    "アナル",
+    "フェラ",
+    "おもちゃ",
+    "ハイビジョン",
+    "アナルセックス（男の娘）"
+   ],
+   "tier": "準核",
+   "tierLabel": "投稿後2時間以上で、表示/時750以上を満たす投稿がある作品",
+   "firstTargetedAt": "2026-12-10T05:56:40+09:00",
+   "postCount": 1,
+   "accountCount": 1,
+   "spreadPostCount": 0,
+   "postUrls": [
+    "https://x.com/RosebelynYbanez/status/2138729099028009140"
+   ],
+   "repeat": true,
+   "previousTargetedAt": "2026-12-10T05:56:40+09:00",
+   "newPostUrls": [
+    "https://x.com/RosebelynYbanez/status/2138729099028009140"
+   ],
+   "grade": "準核",
+   "qualifyingPostUrls": [
+    "https://x.com/RosebelynYbanez/status/2138729099028009140"
+   ],
+   "allPostCount": 1,
+   "allSpreadPostCount": 0,
+   "comparison": {
+    "strongPostUrl": "https://x.com/RosebelynYbanez/status/2138729099028009140",
+    "strongViewsPerHour": 948.3,
+    "strongFollowers": 15,
+    "heldPostCount": 1,
+    "spreadPostCount": 0,
+    "notSpreadPostCount": 1,
+    "otherPostsMedianViewsPerHour": null,
+    "comparePostUrls": [],
+    "badPostUrls": [
+     "https://x.com/3liEl3ttar/status/2137788607566172425"
+    ]
+   },
+   "card": {
+    "type": "summary_large_image",
+    "domain": "video.dmm.co.jp",
+    "title": "初女装美男子が女になってアナルSEX初挑戦 RUKA（るか）",
+    "description": "女装TOKIO独占デビューRUKAちゃんです。ご覧の通りの超美少女に生まれ変わりました！！初めてとは思えない女装姿に、パーフェクトボディ。スラッと伸びた脚に、どでかいオ〇ンチ...",
+    "imageUrl": null,
+    "imageOriginalUrl": "https://pbs.twimg.com/news_img/2138278479758229504/_TfEWxyk?format=jpg&name=orig",
+    "textSource": "x-api",
+    "imageSource": "x-api",
+    "checkedAt": "2027-01-01T12:26:49+09:00",
+    "textWithheld": false
+   },
+   "work": {
+    "releaseDate": "2022/11/01",
+    "runtimeMinutes": 120,
+    "actresses": [
+     "RUKA"
+    ],
+    "maker": "MERCURY（マーキュリー）",
+    "label": "女装TOKIO",
+    "series": null,
+    "rating": 5,
+    "reviewCount": 3,
+    "priceMin": 300
+   }
+  },
+  {
+   "cid": "hint0411",
+   "title": "沙知子",
+   "workUrl": "https://video.dmm.co.jp/amateur/content/?id=hint0411",
+   "coverUrl": "https://awsimgsrc.dmm.co.jp/pics_dig/digital/amateur/hint0411/hint0411jp.jpg",
+   "types": [
+    "人妻・主婦",
+    "素人",
+    "巨乳"
+   ],
+   "genres": [
+    "巨乳",
+    "超乳",
+    "人妻・主婦",
+    "ぽっちゃり",
+    "ドキュメンタリー",
+    "フェラ",
+    "顔面騎乗",
+    "ハイビジョン"
+   ],
+   "tier": "準核",
+   "tierLabel": "投稿後2時間以上で、表示/時750以上を満たす投稿がある作品",
+   "firstTargetedAt": "2027-01-01T12:29:54+09:00",
+   "postCount": 1,
+   "accountCount": 1,
+   "spreadPostCount": 0,
+   "postUrls": [
+    "https://x.com/plump__holic/status/2138734439047836016"
+   ],
+   "repeat": false,
+   "previousTargetedAt": null,
+   "newPostUrls": [
+    "https://x.com/plump__holic/status/2138734439047836016"
+   ],
+   "grade": "準核",
+   "qualifyingPostUrls": [
+    "https://x.com/plump__holic/status/2138734439047836016"
+   ],
+   "allPostCount": 1,
+   "allSpreadPostCount": 0,
+   "comparison": {
+    "strongPostUrl": "https://x.com/plump__holic/status/2138734439047836016",
+    "strongViewsPerHour": 889.3,
+    "strongFollowers": 2193,
+    "heldPostCount": 1,
+    "spreadPostCount": 0,
+    "notSpreadPostCount": 1,
+    "otherPostsMedianViewsPerHour": null,
+    "comparePostUrls": [],
+    "badPostUrls": [
+     "https://x.com/momo_bin_cherry/status/2138174245863674276"
+    ]
+   },
+   "card": {
+    "type": "summary_large_image",
+    "domain": "video.dmm.co.jp",
+    "title": "沙知子 HINT-0411",
+    "description": "今回は、有名男優しみけんさんが大好物な豊満タイプな沙知子さん。凄いバストですね～Iカップのバスト120とレベル越えてます。とてもエロくて我慢出来ずにマンション入った瞬間に揉み...",
+    "imageUrl": null,
+    "imageOriginalUrl": "https://pbs.twimg.com/news_img/2138734442772373504/09H_E2IH?format=jpg&name=orig",
+    "textSource": "x-api",
+    "imageSource": "x-api",
+    "checkedAt": "2027-01-01T12:26:49+09:00",
+    "textWithheld": false
+   },
+   "work": {
+    "releaseDate": "2020/08/16",
+    "runtimeMinutes": 55,
+    "actresses": [],
+    "maker": null,
+    "label": "熟蜜のヒミツ",
+    "series": null,
+    "rating": 5,
+    "reviewCount": 1,
+    "priceMin": 300
+   }
+  },
+  {
+   "cid": "1drpt00096",
+   "title": "ギャルザップ デカ尻トレーナーが自慢のキツマンで1滴残らず搾り取る鬼しごきトレーニングジム2 瀬那ルミナ 末広純",
+   "workUrl": "https://video.dmm.co.jp/av/content/?id=1drpt00096",
+   "coverUrl": "https://awsimgsrc.dmm.co.jp/pics_dig/digital/video/1drpt00096/1drpt00096pl.jpg",
+   "types": [
+    "ギャル",
+    "痴女",
+    "尻・脚フェチ"
+   ],
+   "genres": [
+    "ハーレム",
+    "巨尻",
+    "痴女",
+    "ギャル",
+    "潮吹き",
+    "ハイビジョン"
+   ],
+   "tier": "準核",
+   "tierLabel": "投稿後2時間以上で、表示/時750以上を満たす投稿がある作品",
+   "firstTargetedAt": "2027-01-01T12:29:54+09:00",
+   "postCount": 1,
+   "accountCount": 1,
+   "spreadPostCount": 0,
+   "postUrls": [
+    "https://x.com/galchannel96/status/2138743865989648554"
+   ],
+   "repeat": false,
+   "previousTargetedAt": null,
+   "newPostUrls": [
+    "https://x.com/galchannel96/status/2138743865989648554"
+   ],
+   "grade": "準核",
+   "qualifyingPostUrls": [
+    "https://x.com/galchannel96/status/2138743865989648554"
+   ],
+   "allPostCount": 2,
+   "allSpreadPostCount": 0,
+   "comparison": {
+    "strongPostUrl": "https://x.com/galchannel96/status/2138743865989648554",
+    "strongViewsPerHour": 885.2,
+    "strongFollowers": 1744,
+    "heldPostCount": 2,
+    "spreadPostCount": 0,
+    "notSpreadPostCount": 2,
+    "otherPostsMedianViewsPerHour": 0.2,
+    "comparePostUrls": [
+     "https://x.com/yulisaputrceyw/status/2138029646348464512"
+    ],
+    "badPostUrls": [
+     "https://x.com/saikyo_nogot/status/2138023965331497340"
+    ]
+   },
+   "card": {
+    "type": "summary_large_image",
+    "domain": "video.dmm.co.jp",
+    "title": "ギャルザップ デカ尻トレーナーが自慢のキツマンで1滴残らず搾り取る鬼しごきトレーニングジム2 瀬那ルミナ 末広純",
+    "description": "あなたのスケベにベストコミット！ギャルザップとは…むちむちデカ尻ギャルに専属で1滴残らず搾りとられるトレーニングジム！今回は黒と白のバイカラーデカ尻ギャル！手コキベンチプレス...",
+    "imageUrl": null,
+    "imageOriginalUrl": "https://pbs.twimg.com/news_img/2137004132242423808/PcQzCn_L?format=jpg&name=orig",
+    "textSource": "x-api",
+    "imageSource": "x-api",
+    "checkedAt": "2027-01-01T12:26:49+09:00",
+    "textWithheld": false
+   },
+   "work": {
+    "releaseDate": "2025/10/03",
+    "runtimeMinutes": 159,
+    "actresses": [
+     "瀬那ルミナ",
+     "末広純"
+    ],
+    "maker": "電脳ラスプーチン",
+    "label": "----",
+    "series": "ギャルザップ",
+    "rating": 5,
+    "reviewCount": 2,
+    "priceMin": 300
+   }
+  },
+  {
+   "cid": "h_086jrze00260",
+   "title": "初撮り六十路妻ドキュメント 紅月愛",
+   "workUrl": "https://video.dmm.co.jp/av/content/?id=h_086jrze00260",
+   "coverUrl": "https://awsimgsrc.dmm.co.jp/pics_dig/digital/video/h_086jrze00260/h_086jrze00260pl.jpg",
+   "types": [
+    "人妻・主婦",
+    "熟女",
+    "デビュー・新人"
+   ],
+   "genres": [
+    "熟女",
+    "人妻・主婦",
+    "中出し",
+    "デビュー作品",
+    "ドキュメンタリー",
+    "ハイビジョン",
+    "単体作品",
+    "4K"
+   ],
+   "tier": "準核",
+   "tierLabel": "投稿後2時間以上で、表示/時750以上を満たす投稿がある作品",
+   "firstTargetedAt": "2027-01-01T12:29:54+09:00",
+   "postCount": 1,
+   "accountCount": 1,
+   "spreadPostCount": 0,
+   "postUrls": [
+    "https://x.com/koiotya12/status/2138753311402532920"
+   ],
+   "repeat": false,
+   "previousTargetedAt": null,
+   "newPostUrls": [
+    "https://x.com/koiotya12/status/2138753311402532920"
+   ],
+   "grade": "準核",
+   "qualifyingPostUrls": [
+    "https://x.com/koiotya12/status/2138753311402532920"
+   ],
+   "allPostCount": 1,
+   "allSpreadPostCount": 0,
+   "comparison": {
+    "strongPostUrl": "https://x.com/koiotya12/status/2138753311402532920",
+    "strongViewsPerHour": 790.9,
+    "strongFollowers": 20,
+    "heldPostCount": 1,
+    "spreadPostCount": 0,
+    "notSpreadPostCount": 1,
+    "otherPostsMedianViewsPerHour": null,
+    "comparePostUrls": [],
+    "badPostUrls": [
+     "https://x.com/fatamaaktejkle/status/2137942567098716551"
+    ]
+   },
+   "card": {
+    "type": "summary_large_image",
+    "domain": "video.dmm.co.jp",
+    "title": "初撮り六十路妻ドキュメント 紅月愛",
+    "description": "「物心ついた時にはもうスケベでした」紅月愛さん60歳。結婚35年目の専業主婦。一番古い記憶がある頃からすでになんとなくオナニーしていたという生まれついてのスケベ天使っぷりは還...",
+    "imageUrl": null,
+    "imageOriginalUrl": "https://pbs.twimg.com/news_img/2138753361495126018/puaTpOyn?format=jpg&name=orig",
+    "textSource": "x-api",
+    "imageSource": "x-api",
+    "checkedAt": "2027-01-01T12:26:49+09:00",
+    "textWithheld": false
+   },
+   "work": {
+    "releaseDate": "2025/09/04",
+    "runtimeMinutes": 123,
+    "actresses": [
+     "紅月愛"
+    ],
+    "maker": "センタービレッジ",
+    "label": "聚楽",
+    "series": "初撮り六十路妻ドキュメント",
+    "rating": 4.44,
+    "reviewCount": 9,
+    "priceMin": 500
+   }
+  }
+ ],
+ "posts": [
+  {
+   "cid": "mida00913",
+   "title": "素人童貞の僕に初めて最高の彼女ができたのでラブラブでハメ狂うお泊まり温泉純愛旅行 井上もも",
+   "workUrl": "https://video.dmm.co.jp/av/content/?id=mida00913",
+   "coverUrl": "https://awsimgsrc.dmm.co.jp/pics_dig/digital/video/mida00913/mida00913pl.jpg",
+   "types": [
+    "美少女"
+   ],
+   "genres": [
+    "和服・浴衣",
+    "キス・接吻",
+    "単体作品",
+    "温泉",
+    "美少女",
+    "騎乗位",
+    "独占配信",
+    "4K",
+    "ハイビジョン"
+   ],
+   "postUrl": "https://x.com/9iVoHRtnVV62753/status/2138793998122971512",
+   "acct": "9iVoHRtnVV62753",
+   "followers": 291,
+   "text": "【PR】初めてできた最高の彼女とツルっと温泉旅行w⬇️",
+   "createdAt": "2027-01-01T09:26:00+09:00",
+   "views": 4781,
+   "viewsPerHour": 1660.1,
+   "ageHours": 2.88,
+   "spread": true,
+   "tooNew": false,
+   "role": "strong",
+   "grade": "準核",
+   "inWindow": true,
+   "badExample": false,
+   "badExampleFor": null,
+   "acctMedianViewsPerHour": null,
+   "acctBaselinePosts": 1,
+   "viewsPerHourVsAcctMedian": null,
+   "engagement": {
+    "likes": 17,
+    "reposts": 2,
+    "replies": 1,
+    "bookmarks": 49,
+    "quotes": 0
+   },
+   "hasMedia": false,
+   "cardType": "summary_large_image",
+   "textFeatures": {
+    "charCount": 27,
+    "lineBreakCount": 0,
+    "hasQuestion": false,
+    "hasQuote": false,
+    "hasNumber": false,
+    "emojiCount": 1,
+    "hashtagCount": 0,
+    "hasPR": true,
+    "titleOverlap": 0.5,
+    "titleLongestMatch": 5
+   },
+   "textReuse": {
+    "sameTextCount": 1,
+    "sameTextAccounts": 1,
+    "sameTextFirstSeenAt": "2027-01-01T09:26:00+09:00",
+    "sameTextFirstPostUrl": "https://x.com/9iVoHRtnVV62753/status/2138793998122971512",
+    "nearTextCount": 1,
+    "nearTextAccounts": 1,
+    "nearTextFirstSeenAt": "2027-01-01T09:26:00+09:00"
+   },
+   "viewSnapshots": [
+    {
+     "capturedAt": "2027-01-01T12:19:16+09:00",
+     "ageHours": 2.88,
+     "views": 4781
+    }
+   ],
+   "viewsAtAge": {
+    "3h": {
+     "views": 4781,
+     "ageHours": 2.88,
+     "capturedAt": "2027-01-01T12:19:16+09:00"
+    }
+   },
+   "notFoundAt": null
+  },
+  {
+   "cid": "1hnamh00026",
+   "title": "Hカップ欲張り子宮に計8発 シルズとノーカット真正中出し 深月めい",
+   "workUrl": "https://video.dmm.co.jp/av/content/?id=1hnamh00026",
+   "coverUrl": "https://awsimgsrc.dmm.co.jp/pics_dig/digital/video/1hnamh00026/1hnamh00026pl.jpg",
+   "types": [
+    "痴女",
+    "巨乳",
+    "美少女"
+   ],
+   "genres": [
+    "中出し",
+    "3P・4P",
+    "巨乳",
+    "美少女",
+    "パイパン",
+    "痴女",
+    "乱交",
+    "ドキュメンタリー",
+    "ハイビジョン",
+    "単体作品",
+    "4K"
+   ],
+   "postUrl": "https://x.com/EsirKerem/status/2138757909580489018",
+   "acct": "EsirKerem",
+   "followers": 2969,
+   "text": "H杯のお姉さんに合計８発の弾丸",
+   "createdAt": "2027-01-01T07:03:00+09:00",
+   "views": 7320,
+   "viewsPerHour": 1386.4,
+   "ageHours": 5.28,
+   "spread": true,
+   "tooNew": false,
+   "role": "strong",
+   "grade": "準核",
+   "inWindow": true,
+   "badExample": false,
+   "badExampleFor": null,
+   "acctMedianViewsPerHour": null,
+   "acctBaselinePosts": 0,
+   "viewsPerHourVsAcctMedian": null,
+   "engagement": {
+    "likes": 50,
+    "reposts": 3,
+    "replies": 0,
+    "bookmarks": 45,
+    "quotes": 0
+   },
+   "hasMedia": false,
+   "cardType": "summary_large_image",
+   "textFeatures": {
+    "charCount": 15,
+    "lineBreakCount": 0,
+    "hasQuestion": false,
+    "hasQuote": false,
+    "hasNumber": true,
+    "emojiCount": 0,
+    "hashtagCount": 0,
+    "hasPR": false,
+    "titleOverlap": 0.143,
+    "titleLongestMatch": 3
+   },
+   "textReuse": {
+    "sameTextCount": 1,
+    "sameTextAccounts": 1,
+    "sameTextFirstSeenAt": "2027-01-01T07:03:00+09:00",
+    "sameTextFirstPostUrl": "https://x.com/EsirKerem/status/2138757909580489018",
+    "nearTextCount": 1,
+    "nearTextAccounts": 1,
+    "nearTextFirstSeenAt": "2027-01-01T07:03:00+09:00"
+   },
+   "viewSnapshots": [
+    {
+     "capturedAt": "2027-01-01T12:20:15+09:00",
+     "ageHours": 5.28,
+     "views": 7320
+    }
+   ],
+   "viewsAtAge": {
+    "6h": {
+     "views": 7320,
+     "ageHours": 5.28,
+     "capturedAt": "2027-01-01T12:20:15+09:00"
+    }
+   },
+   "notFoundAt": null
+  },
+  {
+   "cid": "71gas00543",
+   "title": "規格外しか愛せない ミケポの衝撃！！ 肉弾の最高峰 福岡しほ",
+   "workUrl": "https://video.dmm.co.jp/av/content/?id=71gas00543",
+   "coverUrl": "https://awsimgsrc.dmm.co.jp/pics_dig/digital/video/71gas00543/71gas00543pl.jpg",
+   "types": [
+    "巨乳"
+   ],
+   "genres": [
+    "巨乳",
+    "超乳",
+    "ぽっちゃり",
+    "パイズリ",
+    "ハイビジョン",
+    "単体作品"
+   ],
+   "postUrl": "https://x.com/ogxsbkvauc2/status/2138806419923313136",
+   "acct": "ogxsbkvauc2",
+   "followers": 291,
+   "text": "Tカップ爆乳＆100kg超えの肉弾最高峰、規格外のたわわボディに反り上げるわ",
+   "createdAt": "2027-01-01T10:16:00+09:00",
+   "views": 2750,
+   "viewsPerHour": 1341.5,
+   "ageHours": 2.05,
+   "spread": true,
+   "tooNew": false,
+   "role": "strong",
+   "grade": "準核",
+   "inWindow": true,
+   "badExample": false,
+   "badExampleFor": null,
+   "acctMedianViewsPerHour": null,
+   "acctBaselinePosts": 1,
+   "viewsPerHourVsAcctMedian": null,
+   "engagement": {
+    "likes": 11,
+    "reposts": 1,
+    "replies": 2,
+    "bookmarks": 16,
+    "quotes": 0
+   },
+   "hasMedia": false,
+   "cardType": "summary_large_image",
+   "textFeatures": {
+    "charCount": 38,
+    "lineBreakCount": 0,
+    "hasQuestion": false,
+    "hasQuote": false,
+    "hasNumber": true,
+    "emojiCount": 0,
+    "hashtagCount": 0,
+    "hasPR": false,
+    "titleOverlap": 0.143,
+    "titleLongestMatch": 3
+   },
+   "textReuse": {
+    "sameTextCount": 1,
+    "sameTextAccounts": 1,
+    "sameTextFirstSeenAt": "2027-01-01T10:16:00+09:00",
+    "sameTextFirstPostUrl": "https://x.com/ogxsbkvauc2/status/2138806419923313136",
+    "nearTextCount": 1,
+    "nearTextAccounts": 1,
+    "nearTextFirstSeenAt": "2027-01-01T10:16:00+09:00"
+   },
+   "viewSnapshots": [
+    {
+     "capturedAt": "2027-01-01T12:19:08+09:00",
+     "ageHours": 2.05,
+     "views": 2750
+    }
+   ],
+   "viewsAtAge": {},
+   "notFoundAt": null
+  },
+  {
+   "cid": "achj00078",
+   "title": "圧倒的上から目線でM男くんのチ○ポを挑発 美脚お姉さんの非日常パンストフェティッシュ遊戯ー。 竹内有紀",
+   "workUrl": "https://video.dmm.co.jp/av/content/?id=achj00078",
+   "coverUrl": "https://awsimgsrc.dmm.co.jp/pics_dig/digital/video/achj00078/achj00078pl.jpg",
+   "types": [
+    "人妻・主婦",
+    "熟女",
+    "お姉さん",
+    "痴女",
+    "姉・妹",
+    "尻・脚フェチ",
+    "M男"
+   ],
+   "genres": [
+    "単体作品",
+    "熟女",
+    "痴女",
+    "パンスト・タイツ",
+    "脚フェチ",
+    "人妻・主婦",
+    "独占配信",
+    "ハイビジョン"
+   ],
+   "postUrl": "https://x.com/Umaparan79/status/2138729000113734079",
+   "acct": "Umaparan79",
+   "followers": 3063,
+   "text": "ほら、キミの大好きな脚\n見せてあげる❤️",
+   "createdAt": "2027-01-01T05:08:00+09:00",
+   "views": 8695,
+   "viewsPerHour": 1207.6,
+   "ageHours": 7.2,
+   "spread": true,
+   "tooNew": false,
+   "role": "strong",
+   "grade": "準核",
+   "inWindow": true,
+   "badExample": false,
+   "badExampleFor": null,
+   "acctMedianViewsPerHour": null,
+   "acctBaselinePosts": 0,
+   "viewsPerHourVsAcctMedian": null,
+   "engagement": {
+    "likes": 43,
+    "reposts": 1,
+    "replies": 1,
+    "bookmarks": 49,
+    "quotes": 0
+   },
+   "hasMedia": false,
+   "cardType": "summary_large_image",
+   "textFeatures": {
+    "charCount": 20,
+    "lineBreakCount": 1,
+    "hasQuestion": false,
+    "hasQuote": false,
+    "hasNumber": false,
+    "emojiCount": 1,
+    "hashtagCount": 0,
+    "hasPR": false,
+    "titleOverlap": 0.0,
+    "titleLongestMatch": 1
+   },
+   "textReuse": {
+    "sameTextCount": 1,
+    "sameTextAccounts": 1,
+    "sameTextFirstSeenAt": "2027-01-01T05:08:00+09:00",
+    "sameTextFirstPostUrl": "https://x.com/Umaparan79/status/2138729000113734079",
+    "nearTextCount": 1,
+    "nearTextAccounts": 1,
+    "nearTextFirstSeenAt": "2027-01-01T05:08:00+09:00"
+   },
+   "viewSnapshots": [
+    {
+     "capturedAt": "2027-01-01T12:20:21+09:00",
+     "ageHours": 7.2,
+     "views": 8695
+    }
+   ],
+   "viewsAtAge": {
+    "6h": {
+     "views": 8695,
+     "ageHours": 7.2,
+     "capturedAt": "2027-01-01T12:20:21+09:00"
+    }
+   },
+   "notFoundAt": null
+  },
+  {
+   "cid": "h_1133jstk00012",
+   "title": "初女装美男子が女になってアナルSEX初挑戦 RUKA（るか）",
+   "workUrl": "https://video.dmm.co.jp/av/content/?id=h_1133jstk00012",
+   "coverUrl": "https://awsimgsrc.dmm.co.jp/pics_dig/digital/video/h_1133jstk00012/h_1133jstk00012pl.jpg",
+   "types": [
+    "ニューハーフ・男の娘"
+   ],
+   "genres": [
+    "単体作品",
+    "女装・男の娘",
+    "アナル",
+    "フェラ",
+    "おもちゃ",
+    "ハイビジョン",
+    "アナルセックス（男の娘）"
+   ],
+   "postUrl": "https://x.com/RosebelynYbanez/status/2138729099028009140",
+   "acct": "RosebelynYbanez",
+   "followers": 15,
+   "text": "極上の美ボディを堪能しつつ細かいこだわりも味わえる\n \n #ニューハーフ #男の娘",
+   "createdAt": "2027-01-01T05:08:00+09:00",
+   "views": 6818,
+   "viewsPerHour": 948.3,
+   "ageHours": 7.19,
+   "spread": false,
+   "tooNew": false,
+   "role": "strong",
+   "grade": "準核",
+   "inWindow": true,
+   "badExample": false,
+   "badExampleFor": null,
+   "acctMedianViewsPerHour": 404.4,
+   "acctBaselinePosts": 2,
+   "viewsPerHourVsAcctMedian": 2.34,
+   "engagement": {
+    "likes": 29,
+    "reposts": 3,
+    "replies": 1,
+    "bookmarks": 22,
+    "quotes": 0
+   },
+   "hasMedia": false,
+   "cardType": "summary_large_image",
+   "textFeatures": {
+    "charCount": 41,
+    "lineBreakCount": 2,
+    "hasQuestion": false,
+    "hasQuote": false,
+    "hasNumber": false,
+    "emojiCount": 0,
+    "hashtagCount": 2,
+    "hasPR": false,
+    "titleOverlap": 0.0,
+    "titleLongestMatch": 1
+   },
+   "textReuse": {
+    "sameTextCount": 1,
+    "sameTextAccounts": 1,
+    "sameTextFirstSeenAt": "2027-01-01T05:08:00+09:00",
+    "sameTextFirstPostUrl": "https://x.com/RosebelynYbanez/status/2138729099028009140",
+    "nearTextCount": 2,
+    "nearTextAccounts": 2,
+    "nearTextFirstSeenAt": "2026-12-09T16:21:00+09:00"
+   },
+   "viewSnapshots": [
+    {
+     "capturedAt": "2027-01-01T12:20:21+09:00",
+     "ageHours": 7.19,
+     "views": 6818
+    }
+   ],
+   "viewsAtAge": {
+    "6h": {
+     "views": 6818,
+     "ageHours": 7.19,
+     "capturedAt": "2027-01-01T12:20:21+09:00"
+    }
+   },
+   "notFoundAt": null
+  },
+  {
+   "cid": "hint0411",
+   "title": "沙知子",
+   "workUrl": "https://video.dmm.co.jp/amateur/content/?id=hint0411",
+   "coverUrl": "https://awsimgsrc.dmm.co.jp/pics_dig/digital/amateur/hint0411/hint0411jp.jpg",
+   "types": [
+    "人妻・主婦",
+    "素人",
+    "巨乳"
+   ],
+   "genres": [
+    "巨乳",
+    "超乳",
+    "人妻・主婦",
+    "ぽっちゃり",
+    "ドキュメンタリー",
+    "フェラ",
+    "顔面騎乗",
+    "ハイビジョン"
+   ],
+   "postUrl": "https://x.com/plump__holic/status/2138734439047836016",
+   "acct": "plump__holic",
+   "followers": 2193,
+   "text": "マックス🐽豊満\nPR",
+   "createdAt": "2027-01-01T05:30:00+09:00",
+   "views": 6083,
+   "viewsPerHour": 889.3,
+   "ageHours": 6.84,
+   "spread": false,
+   "tooNew": false,
+   "role": "strong",
+   "grade": "準核",
+   "inWindow": true,
+   "badExample": false,
+   "badExampleFor": null,
+   "acctMedianViewsPerHour": 1390.6,
+   "acctBaselinePosts": 5,
+   "viewsPerHourVsAcctMedian": 0.64,
+   "engagement": {
+    "likes": 33,
+    "reposts": 1,
+    "replies": 0,
+    "bookmarks": 24,
+    "quotes": 0
+   },
+   "hasMedia": false,
+   "cardType": "summary_large_image",
+   "textFeatures": {
+    "charCount": 10,
+    "lineBreakCount": 1,
+    "hasQuestion": false,
+    "hasQuote": false,
+    "hasNumber": false,
+    "emojiCount": 1,
+    "hashtagCount": 0,
+    "hasPR": true,
+    "titleOverlap": 0.0,
+    "titleLongestMatch": 0
+   },
+   "textReuse": {
+    "sameTextCount": 1,
+    "sameTextAccounts": 1,
+    "sameTextFirstSeenAt": "2027-01-01T05:30:00+09:00",
+    "sameTextFirstPostUrl": "https://x.com/plump__holic/status/2138734439047836016",
+    "nearTextCount": 1,
+    "nearTextAccounts": 1,
+    "nearTextFirstSeenAt": "2027-01-01T05:30:00+09:00"
+   },
+   "viewSnapshots": [
+    {
+     "capturedAt": "2027-01-01T12:20:21+09:00",
+     "ageHours": 6.84,
+     "views": 6083
+    }
+   ],
+   "viewsAtAge": {
+    "6h": {
+     "views": 6083,
+     "ageHours": 6.84,
+     "capturedAt": "2027-01-01T12:20:21+09:00"
+    }
+   },
+   "notFoundAt": null
+  },
+  {
+   "cid": "1drpt00096",
+   "title": "ギャルザップ デカ尻トレーナーが自慢のキツマンで1滴残らず搾り取る鬼しごきトレーニングジム2 瀬那ルミナ 末広純",
+   "workUrl": "https://video.dmm.co.jp/av/content/?id=1drpt00096",
+   "coverUrl": "https://awsimgsrc.dmm.co.jp/pics_dig/digital/video/1drpt00096/1drpt00096pl.jpg",
+   "types": [
+    "ギャル",
+    "痴女",
+    "尻・脚フェチ"
+   ],
+   "genres": [
+    "ハーレム",
+    "巨尻",
+    "痴女",
+    "ギャル",
+    "潮吹き",
+    "ハイビジョン"
+   ],
+   "postUrl": "https://x.com/galchannel96/status/2138743865989648554",
+   "acct": "galchannel96",
+   "followers": 1744,
+   "text": "デカ尻ギャルトレーナーによる鬼しごきトレーニングジムは厳しいけど男人気が凄い✨",
+   "createdAt": "2027-01-01T06:07:00+09:00",
+   "views": 5497,
+   "viewsPerHour": 885.2,
+   "ageHours": 6.21,
+   "spread": false,
+   "tooNew": false,
+   "role": "strong",
+   "grade": "準核",
+   "inWindow": true,
+   "badExample": false,
+   "badExampleFor": null,
+   "acctMedianViewsPerHour": null,
+   "acctBaselinePosts": 0,
+   "viewsPerHourVsAcctMedian": null,
+   "engagement": {
+    "likes": 71,
+    "reposts": 7,
+    "replies": 0,
+    "bookmarks": 47,
+    "quotes": 0
+   },
+   "hasMedia": false,
+   "cardType": "summary_large_image",
+   "textFeatures": {
+    "charCount": 39,
+    "lineBreakCount": 0,
+    "hasQuestion": false,
+    "hasQuote": false,
+    "hasNumber": false,
+    "emojiCount": 1,
+    "hashtagCount": 0,
+    "hasPR": false,
+    "titleOverlap": 0.514,
+    "titleLongestMatch": 13
+   },
+   "textReuse": {
+    "sameTextCount": 1,
+    "sameTextAccounts": 1,
+    "sameTextFirstSeenAt": "2027-01-01T06:07:00+09:00",
+    "sameTextFirstPostUrl": "https://x.com/galchannel96/status/2138743865989648554",
+    "nearTextCount": 1,
+    "nearTextAccounts": 1,
+    "nearTextFirstSeenAt": "2027-01-01T06:07:00+09:00"
+   },
+   "viewSnapshots": [
+    {
+     "capturedAt": "2027-01-01T12:20:19+09:00",
+     "ageHours": 6.21,
+     "views": 5497
+    }
+   ],
+   "viewsAtAge": {
+    "6h": {
+     "views": 5497,
+     "ageHours": 6.21,
+     "capturedAt": "2027-01-01T12:20:19+09:00"
+    }
+   },
+   "notFoundAt": null
+  },
+  {
+   "cid": "h_086jrze00260",
+   "title": "初撮り六十路妻ドキュメント 紅月愛",
+   "workUrl": "https://video.dmm.co.jp/av/content/?id=h_086jrze00260",
+   "coverUrl": "https://awsimgsrc.dmm.co.jp/pics_dig/digital/video/h_086jrze00260/h_086jrze00260pl.jpg",
+   "types": [
+    "人妻・主婦",
+    "熟女",
+    "デビュー・新人"
+   ],
+   "genres": [
+    "熟女",
+    "人妻・主婦",
+    "中出し",
+    "デビュー作品",
+    "ドキュメンタリー",
+    "ハイビジョン",
+    "単体作品",
+    "4K"
+   ],
+   "postUrl": "https://x.com/koiotya12/status/2138753311402532920",
+   "acct": "koiotya12",
+   "followers": 20,
+   "text": "元日の朝は、落ち着いた色の服の人と過ごしたい #PR",
+   "createdAt": "2027-01-01T06:45:00+09:00",
+   "views": 4421,
+   "viewsPerHour": 790.9,
+   "ageHours": 5.59,
+   "spread": false,
+   "tooNew": false,
+   "role": "strong",
+   "grade": "準核",
+   "inWindow": true,
+   "badExample": false,
+   "badExampleFor": null,
+   "acctMedianViewsPerHour": null,
+   "acctBaselinePosts": 0,
+   "viewsPerHourVsAcctMedian": null,
+   "engagement": {
+    "likes": 16,
+    "reposts": 1,
+    "replies": 0,
+    "bookmarks": 21,
+    "quotes": 0
+   },
+   "hasMedia": false,
+   "cardType": "summary_large_image",
+   "textFeatures": {
+    "charCount": 26,
+    "lineBreakCount": 0,
+    "hasQuestion": false,
+    "hasQuote": false,
+    "hasNumber": false,
+    "emojiCount": 0,
+    "hashtagCount": 1,
+    "hasPR": true,
+    "titleOverlap": 0.0,
+    "titleLongestMatch": 0
+   },
+   "textReuse": {
+    "sameTextCount": 1,
+    "sameTextAccounts": 1,
+    "sameTextFirstSeenAt": "2027-01-01T06:45:00+09:00",
+    "sameTextFirstPostUrl": "https://x.com/koiotya12/status/2138753311402532920",
+    "nearTextCount": 1,
+    "nearTextAccounts": 1,
+    "nearTextFirstSeenAt": "2027-01-01T06:45:00+09:00"
+   },
+   "viewSnapshots": [
+    {
+     "capturedAt": "2027-01-01T12:20:17+09:00",
+     "ageHours": 5.59,
+     "views": 4421
+    }
+   ],
+   "viewsAtAge": {
+    "6h": {
+     "views": 4421,
+     "ageHours": 5.59,
+     "capturedAt": "2027-01-01T12:20:17+09:00"
+    }
+   },
+   "notFoundAt": null
+  },
+  {
+   "cid": "mida00913",
+   "title": "素人童貞の僕に初めて最高の彼女ができたのでラブラブでハメ狂うお泊まり温泉純愛旅行 井上もも",
+   "workUrl": "https://video.dmm.co.jp/av/content/?id=mida00913",
+   "coverUrl": "https://awsimgsrc.dmm.co.jp/pics_dig/digital/video/mida00913/mida00913pl.jpg",
+   "types": [
+    "美少女"
+   ],
+   "genres": [
+    "和服・浴衣",
+    "キス・接吻",
+    "単体作品",
+    "温泉",
+    "美少女",
+    "騎乗位",
+    "独占配信",
+    "4K",
+    "ハイビジョン"
+   ],
+   "postUrl": "https://x.com/ioa6ow/status/2138471658088456445",
+   "acct": "ioa6ow",
+   "followers": 109,
+   "text": "初めての彼女と温泉旅行☑PR",
+   "createdAt": "2026-12-31T12:05:00+09:00",
+   "views": 371,
+   "viewsPerHour": 59.4,
+   "ageHours": 6.25,
+   "spread": false,
+   "tooNew": false,
+   "role": "compare",
+   "grade": null,
+   "inWindow": false,
+   "badExample": false,
+   "badExampleFor": null,
+   "acctMedianViewsPerHour": null,
+   "acctBaselinePosts": 1,
+   "viewsPerHourVsAcctMedian": null,
+   "engagement": {
+    "likes": 4,
+    "reposts": 0,
+    "replies": 0,
+    "bookmarks": 0,
+    "quotes": 0
+   },
+   "hasMedia": false,
+   "cardType": "summary_large_image",
+   "textFeatures": {
+    "charCount": 14,
+    "lineBreakCount": 0,
+    "hasQuestion": false,
+    "hasQuote": false,
+    "hasNumber": false,
+    "emojiCount": 1,
+    "hashtagCount": 0,
+    "hasPR": true,
+    "titleOverlap": 0.6,
+    "titleLongestMatch": 3
+   },
+   "textReuse": {
+    "sameTextCount": 1,
+    "sameTextAccounts": 1,
+    "sameTextFirstSeenAt": "2026-12-31T12:05:00+09:00",
+    "sameTextFirstPostUrl": "https://x.com/ioa6ow/status/2138471658088456445",
+    "nearTextCount": 1,
+    "nearTextAccounts": 1,
+    "nearTextFirstSeenAt": "2026-12-31T12:05:00+09:00"
+   },
+   "viewSnapshots": [
+    {
+     "capturedAt": "2026-12-31T18:20:43+09:00",
+     "ageHours": 6.25,
+     "views": 371
+    },
+    {
+     "capturedAt": "2027-01-01T00:45:20+09:00",
+     "ageHours": 12.66,
+     "views": 1411
+    },
+    {
+     "capturedAt": "2027-01-01T06:25:36+09:00",
+     "ageHours": 18.33,
+     "views": 2156
+    }
+   ],
+   "viewsAtAge": {
+    "6h": {
+     "views": 371,
+     "ageHours": 6.25,
+     "capturedAt": "2026-12-31T18:20:43+09:00"
+    },
+    "12h": {
+     "views": 1411,
+     "ageHours": 12.66,
+     "capturedAt": "2027-01-01T00:45:20+09:00"
+    },
+    "24h": {
+     "views": 2156,
+     "ageHours": 18.33,
+     "capturedAt": "2027-01-01T06:25:36+09:00"
+    }
+   },
+   "notFoundAt": null
+  },
+  {
+   "cid": "1hnamh00026",
+   "title": "Hカップ欲張り子宮に計8発 シルズとノーカット真正中出し 深月めい",
+   "workUrl": "https://video.dmm.co.jp/av/content/?id=1hnamh00026",
+   "coverUrl": "https://awsimgsrc.dmm.co.jp/pics_dig/digital/video/1hnamh00026/1hnamh00026pl.jpg",
+   "types": [
+    "痴女",
+    "巨乳",
+    "美少女"
+   ],
+   "genres": [
+    "中出し",
+    "3P・4P",
+    "巨乳",
+    "美少女",
+    "パイパン",
+    "痴女",
+    "乱交",
+    "ドキュメンタリー",
+    "ハイビジョン",
+    "単体作品",
+    "4K"
+   ],
+   "postUrl": "https://x.com/kosahosi/status/2138764643770450351",
+   "acct": "kosahosi",
+   "followers": 963,
+   "text": "でっかwwww\n#PR",
+   "createdAt": "2027-01-01T07:30:00+09:00",
+   "views": 84,
+   "viewsPerHour": 17.4,
+   "ageHours": 4.84,
+   "spread": false,
+   "tooNew": false,
+   "role": "compare",
+   "grade": null,
+   "inWindow": true,
+   "badExample": false,
+   "badExampleFor": null,
+   "acctMedianViewsPerHour": null,
+   "acctBaselinePosts": 1,
+   "viewsPerHourVsAcctMedian": null,
+   "engagement": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "bookmarks": 0,
+    "quotes": 0
+   },
+   "hasMedia": false,
+   "cardType": "summary_large_image",
+   "textFeatures": {
+    "charCount": 11,
+    "lineBreakCount": 1,
+    "hasQuestion": false,
+    "hasQuote": false,
+    "hasNumber": false,
+    "emojiCount": 0,
+    "hashtagCount": 1,
+    "hasPR": true,
+    "titleOverlap": 0.0,
+    "titleLongestMatch": 0
+   },
+   "textReuse": {
+    "sameTextCount": 1,
+    "sameTextAccounts": 1,
+    "sameTextFirstSeenAt": "2027-01-01T07:30:00+09:00",
+    "sameTextFirstPostUrl": "https://x.com/kosahosi/status/2138764643770450351",
+    "nearTextCount": 1,
+    "nearTextAccounts": 1,
+    "nearTextFirstSeenAt": "2027-01-01T07:30:00+09:00"
+   },
+   "viewSnapshots": [
+    {
+     "capturedAt": "2027-01-01T12:20:13+09:00",
+     "ageHours": 4.84,
+     "views": 84
+    }
+   ],
+   "viewsAtAge": {
+    "6h": {
+     "views": 84,
+     "ageHours": 4.84,
+     "capturedAt": "2027-01-01T12:20:13+09:00"
+    }
+   },
+   "notFoundAt": null
+  },
+  {
+   "cid": "1drpt00096",
+   "title": "ギャルザップ デカ尻トレーナーが自慢のキツマンで1滴残らず搾り取る鬼しごきトレーニングジム2 瀬那ルミナ 末広純",
+   "workUrl": "https://video.dmm.co.jp/av/content/?id=1drpt00096",
+   "coverUrl": "https://awsimgsrc.dmm.co.jp/pics_dig/digital/video/1drpt00096/1drpt00096pl.jpg",
+   "types": [
+    "ギャル",
+    "痴女",
+    "尻・脚フェチ"
+   ],
+   "genres": [
+    "ハーレム",
+    "巨尻",
+    "痴女",
+    "ギャル",
+    "潮吹き",
+    "ハイビジョン"
+   ],
+   "postUrl": "https://x.com/yulisaputrceyw/status/2138029646348464512",
+   "acct": "yulisaputrceyw",
+   "followers": 13,
+   "text": "👀鬼しごき？これトレーニング？？息が、息ができない。ジムこわい",
+   "createdAt": "2026-12-30T06:49:00+09:00",
+   "views": 1,
+   "viewsPerHour": 0.2,
+   "ageHours": 5.52,
+   "spread": false,
+   "tooNew": false,
+   "role": "compare",
+   "grade": null,
+   "inWindow": false,
+   "badExample": false,
+   "badExampleFor": null,
+   "acctMedianViewsPerHour": null,
+   "acctBaselinePosts": 0,
+   "viewsPerHourVsAcctMedian": null,
+   "engagement": {
+    "likes": 1,
+    "reposts": 1,
+    "replies": 0,
+    "bookmarks": 1,
+    "quotes": 0
+   },
+   "hasMedia": false,
+   "cardType": "summary_large_image",
+   "textFeatures": {
+    "charCount": 31,
+    "lineBreakCount": 0,
+    "hasQuestion": true,
+    "hasQuote": false,
+    "hasNumber": false,
+    "emojiCount": 1,
+    "hashtagCount": 0,
+    "hasPR": false,
+    "titleOverlap": 0.391,
+    "titleLongestMatch": 6
+   },
+   "textReuse": {
+    "sameTextCount": 1,
+    "sameTextAccounts": 1,
+    "sameTextFirstSeenAt": "2026-12-30T06:49:00+09:00",
+    "sameTextFirstPostUrl": "https://x.com/yulisaputrceyw/status/2138029646348464512",
+    "nearTextCount": 1,
+    "nearTextAccounts": 1,
+    "nearTextFirstSeenAt": "2026-12-30T06:49:00+09:00"
+   },
+   "viewSnapshots": [
+    {
+     "capturedAt": "2026-12-30T12:20:53+09:00",
+     "ageHours": 5.52,
+     "views": 1
+    },
+    {
+     "capturedAt": "2026-12-30T18:24:14+09:00",
+     "ageHours": 11.58,
+     "views": 1
+    },
+    {
+     "capturedAt": "2026-12-31T06:26:41+09:00",
+     "ageHours": 23.62,
+     "views": 2
+    }
+   ],
+   "viewsAtAge": {
+    "6h": {
+     "views": 1,
+     "ageHours": 5.52,
+     "capturedAt": "2026-12-30T12:20:53+09:00"
+    },
+    "12h": {
+     "views": 1,
+     "ageHours": 11.58,
+     "capturedAt": "2026-12-30T18:24:14+09:00"
+    },
+    "24h": {
+     "views": 2,
+     "ageHours": 23.62,
+     "capturedAt": "2026-12-31T06:26:41+09:00"
+    }
+   },
+   "notFoundAt": null
+  },
+  {
+   "cid": "hmn00842",
+   "title": "マッスルガールズバーの腹筋バリキレお姉さん達に営業中こっそり逆ナンされて性欲むんむんケツ加圧逆鬼ピストンで何度も射精させられる卑猥なアフター中出し",
+   "workUrl": "https://video.dmm.co.jp/av/content/?id=hmn00842",
+   "coverUrl": "https://awsimgsrc.dmm.co.jp/pics_dig/digital/video/hmn00842/hmn00842pl.jpg",
+   "types": [
+    "お姉さん",
+    "痴女",
+    "姉・妹",
+    "尻・脚フェチ"
+   ],
+   "genres": [
+    "痴女",
+    "筋肉",
+    "お姉さん",
+    "ハーレム",
+    "尻フェチ",
+    "独占配信",
+    "ハイビジョン"
+   ],
+   "postUrl": "https://x.com/kwagakatsp32993/status/2138435877496131900",
+   "acct": "kwagakatsp32993",
+   "followers": 2009,
+   "text": "「いらっしゃいマッスル」の後にこれは反則でしょ",
+   "createdAt": "2026-12-31T09:43:00+09:00",
+   "views": 6300,
+   "viewsPerHour": 725.0,
+   "ageHours": 8.69,
+   "spread": false,
+   "tooNew": false,
+   "role": "bad",
+   "grade": null,
+   "inWindow": false,
+   "badExample": true,
+   "badExampleFor": {
+    "cid": "achj00078",
+    "strongPostUrl": "https://x.com/Umaparan79/status/2138729000113734079",
+    "matchType": "sameType"
+   },
+   "acctMedianViewsPerHour": null,
+   "acctBaselinePosts": 0,
+   "viewsPerHourVsAcctMedian": null,
+   "engagement": {
+    "likes": 44,
+    "reposts": 0,
+    "replies": 2,
+    "bookmarks": 33,
+    "quotes": 0
+   },
+   "hasMedia": false,
+   "cardType": "summary_large_image",
+   "textFeatures": {
+    "charCount": 23,
+    "lineBreakCount": 0,
+    "hasQuestion": false,
+    "hasQuote": true,
+    "hasNumber": false,
+    "emojiCount": 0,
+    "hashtagCount": 0,
+    "hasPR": false,
+    "titleOverlap": 0.15,
+    "titleLongestMatch": 4
+   },
+   "textReuse": {
+    "sameTextCount": 1,
+    "sameTextAccounts": 1,
+    "sameTextFirstSeenAt": "2026-12-31T09:43:00+09:00",
+    "sameTextFirstPostUrl": "https://x.com/kwagakatsp32993/status/2138435877496131900",
+    "nearTextCount": 1,
+    "nearTextAccounts": 1,
+    "nearTextFirstSeenAt": "2026-12-31T09:43:00+09:00"
+   },
+   "viewSnapshots": [
+    {
+     "capturedAt": "2026-12-31T12:21:54+09:00",
+     "ageHours": 2.64,
+     "views": 2951
+    },
+    {
+     "capturedAt": "2026-12-31T18:25:17+09:00",
+     "ageHours": 8.69,
+     "views": 6300
+    },
+    {
+     "capturedAt": "2027-01-01T00:45:15+09:00",
+     "ageHours": 15.03,
+     "views": 21176
+    },
+    {
+     "capturedAt": "2027-01-01T06:25:35+09:00",
+     "ageHours": 20.7,
+     "views": 29436
+    }
+   ],
+   "viewsAtAge": {
+    "3h": {
+     "views": 2951,
+     "ageHours": 2.64,
+     "capturedAt": "2026-12-31T12:21:54+09:00"
+    },
+    "12h": {
+     "views": 21176,
+     "ageHours": 15.03,
+     "capturedAt": "2027-01-01T00:45:15+09:00"
+    },
+    "24h": {
+     "views": 29436,
+     "ageHours": 20.7,
+     "capturedAt": "2027-01-01T06:25:35+09:00"
+    }
+   },
+   "notFoundAt": null
+  },
+  {
+   "cid": "ebwh00063",
+   "title": "港区系美女たちの1人の男を掛けた色仕掛けバトル モデルのような長身美脚愛人W中出し痴女ハーレム 佐野ゆま 森日向子",
+   "workUrl": "https://video.dmm.co.jp/av/content/?id=ebwh00063",
+   "coverUrl": "https://awsimgsrc.dmm.co.jp/pics_dig/digital/video/ebwh00063/ebwh00063pl.jpg",
+   "types": [
+    "痴女",
+    "尻・脚フェチ"
+   ],
+   "genres": [
+    "痴女",
+    "足コキ",
+    "ハーレム",
+    "長身",
+    "脚フェチ",
+    "独占配信",
+    "ハイビジョン"
+   ],
+   "postUrl": "https://x.com/saikyo_nogot/status/2138023965331497340",
+   "acct": "saikyo_nogot",
+   "followers": 1800,
+   "text": "この2人が組むの珍しいのでポチリ",
+   "createdAt": "2026-12-30T06:26:00+09:00",
+   "views": 921,
+   "viewsPerHour": 156.1,
+   "ageHours": 5.9,
+   "spread": false,
+   "tooNew": false,
+   "role": "bad",
+   "grade": null,
+   "inWindow": false,
+   "badExample": true,
+   "badExampleFor": {
+    "cid": "1drpt00096",
+    "strongPostUrl": "https://x.com/galchannel96/status/2138743865989648554",
+    "matchType": "sameType"
+   },
+   "acctMedianViewsPerHour": null,
+   "acctBaselinePosts": 0,
+   "viewsPerHourVsAcctMedian": null,
+   "engagement": {
+    "likes": 8,
+    "reposts": 2,
+    "replies": 0,
+    "bookmarks": 5,
+    "quotes": 0
+   },
+   "hasMedia": false,
+   "cardType": "summary_large_image",
+   "textFeatures": {
+    "charCount": 16,
+    "lineBreakCount": 0,
+    "hasQuestion": false,
+    "hasQuote": false,
+    "hasNumber": true,
+    "emojiCount": 0,
+    "hashtagCount": 0,
+    "hasPR": false,
+    "titleOverlap": 0.0,
+    "titleLongestMatch": 1
+   },
+   "textReuse": {
+    "sameTextCount": 1,
+    "sameTextAccounts": 1,
+    "sameTextFirstSeenAt": "2026-12-30T06:26:00+09:00",
+    "sameTextFirstPostUrl": "https://x.com/saikyo_nogot/status/2138023965331497340",
+    "nearTextCount": 1,
+    "nearTextAccounts": 1,
+    "nearTextFirstSeenAt": "2026-12-30T06:26:00+09:00"
+   },
+   "viewSnapshots": [
+    {
+     "capturedAt": "2026-12-30T12:20:57+09:00",
+     "ageHours": 5.9,
+     "views": 921
+    },
+    {
+     "capturedAt": "2026-12-30T18:24:11+09:00",
+     "ageHours": 11.96,
+     "views": 1419
+    },
+    {
+     "capturedAt": "2026-12-31T00:29:47+09:00",
+     "ageHours": 18.05,
+     "views": 4213
+    }
+   ],
+   "viewsAtAge": {
+    "6h": {
+     "views": 921,
+     "ageHours": 5.9,
+     "capturedAt": "2026-12-30T12:20:57+09:00"
+    },
+    "12h": {
+     "views": 1419,
+     "ageHours": 11.96,
+     "capturedAt": "2026-12-30T18:24:11+09:00"
+    },
+    "24h": {
+     "views": 4213,
+     "ageHours": 18.05,
+     "capturedAt": "2026-12-31T00:29:47+09:00"
+    }
+   },
+   "notFoundAt": null
+  },
+  {
+   "cid": "mywife716",
+   "title": "成宮琴音",
+   "workUrl": "https://video.dmm.co.jp/amateur/content/?id=mywife716",
+   "coverUrl": "https://awsimgsrc.dmm.co.jp/pics_dig/digital/amateur/mywife716/mywife716jp.jpg",
+   "types": [
+    "人妻・主婦",
+    "NTR・不倫",
+    "素人",
+    "巨乳"
+   ],
+   "genres": [
+    "人妻・主婦",
+    "巨乳",
+    "スレンダー",
+    "清楚",
+    "不倫",
+    "ハイビジョン"
+   ],
+   "postUrl": "https://x.com/momo_bin_cherry/status/2138174245863674276",
+   "acct": "momo_bin_cherry",
+   "followers": 1163,
+   "text": "2本 人妻\nPR",
+   "createdAt": "2026-12-30T16:24:00+09:00",
+   "views": 678,
+   "viewsPerHour": 84.5,
+   "ageHours": 8.02,
+   "spread": false,
+   "tooNew": false,
+   "role": "bad",
+   "grade": null,
+   "inWindow": false,
+   "badExample": true,
+   "badExampleFor": {
+    "cid": "hint0411",
+    "strongPostUrl": "https://x.com/plump__holic/status/2138734439047836016",
+    "matchType": "sameType"
+   },
+   "acctMedianViewsPerHour": null,
+   "acctBaselinePosts": 0,
+   "viewsPerHourVsAcctMedian": null,
+   "engagement": {
+    "likes": 3,
+    "reposts": 1,
+    "replies": 0,
+    "bookmarks": 2,
+    "quotes": 0
+   },
+   "hasMedia": false,
+   "cardType": "summary_large_image",
+   "textFeatures": {
+    "charCount": 8,
+    "lineBreakCount": 1,
+    "hasQuestion": false,
+    "hasQuote": false,
+    "hasNumber": true,
+    "emojiCount": 0,
+    "hashtagCount": 0,
+    "hasPR": true,
+    "titleOverlap": 0.0,
+    "titleLongestMatch": 0
+   },
+   "textReuse": {
+    "sameTextCount": 1,
+    "sameTextAccounts": 1,
+    "sameTextFirstSeenAt": "2026-12-30T16:24:00+09:00",
+    "sameTextFirstPostUrl": "https://x.com/momo_bin_cherry/status/2138174245863674276",
+    "nearTextCount": 1,
+    "nearTextAccounts": 1,
+    "nearTextFirstSeenAt": "2026-12-30T16:24:00+09:00"
+   },
+   "viewSnapshots": [
+    {
+     "capturedAt": "2026-12-31T00:25:09+09:00",
+     "ageHours": 8.02,
+     "views": 678
+    },
+    {
+     "capturedAt": "2026-12-31T06:26:33+09:00",
+     "ageHours": 14.04,
+     "views": 1007
+    },
+    {
+     "capturedAt": "2026-12-31T12:29:38+09:00",
+     "ageHours": 20.09,
+     "views": 1412
+    }
+   ],
+   "viewsAtAge": {
+    "12h": {
+     "views": 1007,
+     "ageHours": 14.04,
+     "capturedAt": "2026-12-31T06:26:33+09:00"
+    },
+    "24h": {
+     "views": 1412,
+     "ageHours": 20.09,
+     "capturedAt": "2026-12-31T12:29:38+09:00"
+    }
+   },
+   "notFoundAt": null
+  },
+  {
+   "cid": "mkmp00768",
+   "title": "【完全主観】圧倒的な美貌で容赦のない言葉責めを受け続けながらイジめ抜かれるドS叱責メイド 尾崎えりか",
+   "workUrl": "https://video.dmm.co.jp/av/content/?id=mkmp00768",
+   "coverUrl": "https://awsimgsrc.dmm.co.jp/pics_dig/digital/video/mkmp00768/mkmp00768pl.jpg",
+   "types": [
+    "痴女",
+    "M男",
+    "美少女"
+   ],
+   "genres": [
+    "パイパン",
+    "痴女",
+    "単体作品",
+    "美少女",
+    "メイド",
+    "M男",
+    "独占配信",
+    "4K",
+    "ハイビジョン"
+   ],
+   "postUrl": "https://x.com/06_miyustagramx/status/2138198910418231401",
+   "acct": "06_miyustagramx",
+   "followers": 2792,
+   "text": "尾崎えりかちゃんビジュ強すぎる",
+   "createdAt": "2026-12-30T18:02:00+09:00",
+   "views": 53,
+   "viewsPerHour": 8.3,
+   "ageHours": 6.37,
+   "spread": false,
+   "tooNew": false,
+   "role": "bad",
+   "grade": null,
+   "inWindow": false,
+   "badExample": true,
+   "badExampleFor": {
+    "cid": "1hnamh00026",
+    "strongPostUrl": "https://x.com/EsirKerem/status/2138757909580489018",
+    "matchType": "sameType"
+   },
+   "acctMedianViewsPerHour": 163.3,
+   "acctBaselinePosts": 2,
+   "viewsPerHourVsAcctMedian": 0.05,
+   "engagement": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "bookmarks": 1,
+    "quotes": 0
+   },
+   "hasMedia": false,
+   "cardType": "summary_large_image",
+   "textFeatures": {
+    "charCount": 15,
+    "lineBreakCount": 0,
+    "hasQuestion": false,
+    "hasQuote": false,
+    "hasNumber": false,
+    "emojiCount": 0,
+    "hashtagCount": 0,
+    "hasPR": false,
+    "titleOverlap": 0.286,
+    "titleLongestMatch": 5
+   },
+   "textReuse": {
+    "sameTextCount": 1,
+    "sameTextAccounts": 1,
+    "sameTextFirstSeenAt": "2026-12-30T18:02:00+09:00",
+    "sameTextFirstPostUrl": "https://x.com/06_miyustagramx/status/2138198910418231401",
+    "nearTextCount": 1,
+    "nearTextAccounts": 1,
+    "nearTextFirstSeenAt": "2026-12-30T18:02:00+09:00"
+   },
+   "viewSnapshots": [
+    {
+     "capturedAt": "2026-12-31T00:24:03+09:00",
+     "ageHours": 6.37,
+     "views": 53
+    },
+    {
+     "capturedAt": "2026-12-31T06:26:33+09:00",
+     "ageHours": 12.41,
+     "views": 71
+    },
+    {
+     "capturedAt": "2026-12-31T12:29:42+09:00",
+     "ageHours": 18.46,
+     "views": 192
+    }
+   ],
+   "viewsAtAge": {
+    "6h": {
+     "views": 53,
+     "ageHours": 6.37,
+     "capturedAt": "2026-12-31T00:24:03+09:00"
+    },
+    "12h": {
+     "views": 71,
+     "ageHours": 12.41,
+     "capturedAt": "2026-12-31T06:26:33+09:00"
+    },
+    "24h": {
+     "views": 192,
+     "ageHours": 18.46,
+     "capturedAt": "2026-12-31T12:29:42+09:00"
+    }
+   },
+   "notFoundAt": null
+  },
+  {
+   "cid": "ako610",
+   "title": "RINOさん",
+   "workUrl": "https://video.dmm.co.jp/amateur/content/?id=ako610",
+   "coverUrl": "https://awsimgsrc.dmm.co.jp/pics_dig/digital/amateur/ako610/ako610jp.jpg",
+   "types": [
+    "痴女",
+    "素人",
+    "巨乳",
+    "コスプレ"
+   ],
+   "genres": [
+    "美乳",
+    "色白",
+    "痴女",
+    "クンニ",
+    "キス・接吻",
+    "パイズリ",
+    "フェラ",
+    "バック",
+    "コスプレ",
+    "カップル",
+    "ハイビジョン"
+   ],
+   "postUrl": "https://x.com/ForeshoreFilm/status/2137734751733866543",
+   "acct": "ForeshoreFilm",
+   "followers": 2164,
+   "text": "色白好きにはたまらん女やろ\nこの透ける肌の質感がたまらん",
+   "createdAt": "2026-12-29T11:17:00+09:00",
+   "views": 3,
+   "viewsPerHour": 0.4,
+   "ageHours": 7.03,
+   "spread": false,
+   "tooNew": false,
+   "role": "bad",
+   "grade": null,
+   "inWindow": false,
+   "badExample": true,
+   "badExampleFor": {
+    "cid": "1hnamh00026",
+    "strongPostUrl": "https://x.com/EsirKerem/status/2138757909580489018",
+    "matchType": "sameType"
+   },
+   "acctMedianViewsPerHour": null,
+   "acctBaselinePosts": 0,
+   "viewsPerHourVsAcctMedian": null,
+   "engagement": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "bookmarks": 0,
+    "quotes": 0
+   },
+   "hasMedia": false,
+   "cardType": "summary_large_image",
+   "textFeatures": {
+    "charCount": 28,
+    "lineBreakCount": 1,
+    "hasQuestion": false,
+    "hasQuote": false,
+    "hasNumber": false,
+    "emojiCount": 0,
+    "hashtagCount": 0,
+    "hasPR": false,
+    "titleOverlap": 0.0,
+    "titleLongestMatch": 1
+   },
+   "textReuse": {
+    "sameTextCount": 1,
+    "sameTextAccounts": 1,
+    "sameTextFirstSeenAt": "2026-12-29T11:17:00+09:00",
+    "sameTextFirstPostUrl": "https://x.com/ForeshoreFilm/status/2137734751733866543",
+    "nearTextCount": 1,
+    "nearTextAccounts": 1,
+    "nearTextFirstSeenAt": "2026-12-29T11:17:00+09:00"
+   },
+   "viewSnapshots": [
+    {
+     "capturedAt": "2026-12-29T18:19:39+09:00",
+     "ageHours": 7.03,
+     "views": 3
+    },
+    {
+     "capturedAt": "2026-12-30T00:32:06+09:00",
+     "ageHours": 13.24,
+     "views": 3
+    },
+    {
+     "capturedAt": "2026-12-30T06:24:38+09:00",
+     "ageHours": 19.12,
+     "views": 3
+    }
+   ],
+   "viewsAtAge": {
+    "6h": {
+     "views": 3,
+     "ageHours": 7.03,
+     "capturedAt": "2026-12-29T18:19:39+09:00"
+    },
+    "12h": {
+     "views": 3,
+     "ageHours": 13.24,
+     "capturedAt": "2026-12-30T00:32:06+09:00"
+    },
+    "24h": {
+     "views": 3,
+     "ageHours": 19.12,
+     "capturedAt": "2026-12-30T06:24:38+09:00"
+    }
+   },
+   "notFoundAt": null
+  },
+  {
+   "cid": "midv00180",
+   "title": "新人 現役女子大生 専属 九野ひなの AV Debut！",
+   "workUrl": "https://video.dmm.co.jp/av/content/?id=midv00180",
+   "coverUrl": "https://awsimgsrc.dmm.co.jp/pics_dig/digital/video/midv00180/midv00180pl.jpg",
+   "types": [
+    "巨乳",
+    "デビュー・新人",
+    "美少女"
+   ],
+   "genres": [
+    "デジモ",
+    "巨乳",
+    "単体作品",
+    "顔射",
+    "女子大生",
+    "デビュー作品",
+    "美少女",
+    "独占配信",
+    "ハイビジョン"
+   ],
+   "postUrl": "https://x.com/su887suzu/status/2138543197110644847",
+   "acct": "su887suzu",
+   "followers": 580,
+   "text": "新人 現役女子大生 専属 九野ひなの AV Debut！",
+   "createdAt": "2026-12-31T16:50:00+09:00",
+   "views": 1,
+   "viewsPerHour": 0.1,
+   "ageHours": 7.82,
+   "spread": false,
+   "tooNew": false,
+   "role": "bad",
+   "grade": null,
+   "inWindow": false,
+   "badExample": true,
+   "badExampleFor": {
+    "cid": "mida00913",
+    "strongPostUrl": "https://x.com/9iVoHRtnVV62753/status/2138793998122971512",
+    "matchType": "sameType"
+   },
+   "acctMedianViewsPerHour": 0.1,
+   "acctBaselinePosts": 2,
+   "viewsPerHourVsAcctMedian": null,
+   "engagement": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "bookmarks": 0,
+    "quotes": 0
+   },
+   "hasMedia": false,
+   "cardType": "summary_large_image",
+   "textFeatures": {
+    "charCount": 28,
+    "lineBreakCount": 0,
+    "hasQuestion": false,
+    "hasQuote": false,
+    "hasNumber": false,
+    "emojiCount": 0,
+    "hashtagCount": 0,
+    "hasPR": false,
+    "titleOverlap": 1.0,
+    "titleLongestMatch": 22
+   },
+   "textReuse": {
+    "sameTextCount": 1,
+    "sameTextAccounts": 1,
+    "sameTextFirstSeenAt": "2026-12-31T16:50:00+09:00",
+    "sameTextFirstPostUrl": "https://x.com/su887suzu/status/2138543197110644847",
+    "nearTextCount": 1,
+    "nearTextAccounts": 1,
+    "nearTextFirstSeenAt": "2026-12-31T16:50:00+09:00"
+   },
+   "viewSnapshots": [
+    {
+     "capturedAt": "2027-01-01T00:39:19+09:00",
+     "ageHours": 7.82,
+     "views": 1
+    },
+    {
+     "capturedAt": "2027-01-01T06:25:35+09:00",
+     "ageHours": 13.59,
+     "views": 1
+    },
+    {
+     "capturedAt": "2027-01-01T12:24:19+09:00",
+     "ageHours": 19.57,
+     "views": 1
+    }
+   ],
+   "viewsAtAge": {
+    "6h": {
+     "views": 1,
+     "ageHours": 7.82,
+     "capturedAt": "2027-01-01T00:39:19+09:00"
+    },
+    "12h": {
+     "views": 1,
+     "ageHours": 13.59,
+     "capturedAt": "2027-01-01T06:25:35+09:00"
+    },
+    "24h": {
+     "views": 1,
+     "ageHours": 19.57,
+     "capturedAt": "2027-01-01T12:24:19+09:00"
+    }
+   },
+   "notFoundAt": null
+  },
+  {
+   "cid": "ipx00536",
+   "title": "禁欲の果て、汗と絶頂汁まみれで交わりまくった3日間 桃乃木かな",
+   "workUrl": "https://video.dmm.co.jp/av/content/?id=ipx00536",
+   "coverUrl": "https://awsimgsrc.dmm.co.jp/pics_dig/digital/video/ipx00536/ipx00536pl.jpg",
+   "types": [
+    "美少女"
+   ],
+   "genres": [
+    "美少女",
+    "フェラ",
+    "汗だく",
+    "デジモ",
+    "単体作品",
+    "キス・接吻",
+    "淫語",
+    "独占配信",
+    "ハイビジョン",
+    "4K"
+   ],
+   "postUrl": "https://x.com/su887suzu/status/2138542991090540784",
+   "acct": "su887suzu",
+   "followers": 580,
+   "text": "禁欲の果て、汗と絶頂汁まみれで交わりまくった3日間 桃乃木かな",
+   "createdAt": "2026-12-31T16:49:00+09:00",
+   "views": 1,
+   "viewsPerHour": 0.1,
+   "ageHours": 7.83,
+   "spread": false,
+   "tooNew": false,
+   "role": "bad",
+   "grade": null,
+   "inWindow": false,
+   "badExample": true,
+   "badExampleFor": {
+    "cid": "mida00913",
+    "strongPostUrl": "https://x.com/9iVoHRtnVV62753/status/2138793998122971512",
+    "matchType": "sameType"
+   },
+   "acctMedianViewsPerHour": 0.1,
+   "acctBaselinePosts": 2,
+   "viewsPerHourVsAcctMedian": null,
+   "engagement": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "bookmarks": 0,
+    "quotes": 0
+   },
+   "hasMedia": false,
+   "cardType": "summary_large_image",
+   "textFeatures": {
+    "charCount": 31,
+    "lineBreakCount": 0,
+    "hasQuestion": false,
+    "hasQuote": false,
+    "hasNumber": true,
+    "emojiCount": 0,
+    "hashtagCount": 0,
+    "hasPR": false,
+    "titleOverlap": 1.0,
+    "titleLongestMatch": 29
+   },
+   "textReuse": {
+    "sameTextCount": 1,
+    "sameTextAccounts": 1,
+    "sameTextFirstSeenAt": "2026-12-31T16:49:00+09:00",
+    "sameTextFirstPostUrl": "https://x.com/su887suzu/status/2138542991090540784",
+    "nearTextCount": 1,
+    "nearTextAccounts": 1,
+    "nearTextFirstSeenAt": "2026-12-31T16:49:00+09:00"
+   },
+   "viewSnapshots": [
+    {
+     "capturedAt": "2027-01-01T00:39:19+09:00",
+     "ageHours": 7.83,
+     "views": 1
+    },
+    {
+     "capturedAt": "2027-01-01T06:25:35+09:00",
+     "ageHours": 13.61,
+     "views": 1
+    },
+    {
+     "capturedAt": "2027-01-01T12:24:19+09:00",
+     "ageHours": 19.58,
+     "views": 1
+    }
+   ],
+   "viewsAtAge": {
+    "6h": {
+     "views": 1,
+     "ageHours": 7.83,
+     "capturedAt": "2027-01-01T00:39:19+09:00"
+    },
+    "12h": {
+     "views": 1,
+     "ageHours": 13.61,
+     "capturedAt": "2027-01-01T06:25:35+09:00"
+    },
+    "24h": {
+     "views": 1,
+     "ageHours": 19.58,
+     "capturedAt": "2027-01-01T12:24:19+09:00"
+    }
+   },
+   "notFoundAt": null
+  },
+  {
+   "cid": "ipx00933",
+   "title": "朝を迎えるまでヤリまくる欲望SEX 桜空もも",
+   "workUrl": "https://video.dmm.co.jp/av/content/?id=ipx00933",
+   "coverUrl": "https://awsimgsrc.dmm.co.jp/pics_dig/digital/video/ipx00933/ipx00933pl.jpg",
+   "types": [
+    "NTR・不倫",
+    "巨乳"
+   ],
+   "genres": [
+    "不倫",
+    "寝取り・寝取られ・NTR",
+    "中出し",
+    "単体作品",
+    "デジモ",
+    "巨乳",
+    "独占配信",
+    "ハイビジョン"
+   ],
+   "postUrl": "https://x.com/su887suzu/status/2138543484575646070",
+   "acct": "su887suzu",
+   "followers": 580,
+   "text": "朝を迎えるまでヤリまくる欲望SEX 桜空もも",
+   "createdAt": "2026-12-31T16:51:00+09:00",
+   "views": 0,
+   "viewsPerHour": 0.0,
+   "ageHours": 7.8,
+   "spread": false,
+   "tooNew": false,
+   "role": "bad",
+   "grade": null,
+   "inWindow": false,
+   "badExample": true,
+   "badExampleFor": {
+    "cid": "71gas00543",
+    "strongPostUrl": "https://x.com/ogxsbkvauc2/status/2138806419923313136",
+    "matchType": "sameType"
+   },
+   "acctMedianViewsPerHour": 0.1,
+   "acctBaselinePosts": 2,
+   "viewsPerHourVsAcctMedian": null,
+   "engagement": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "bookmarks": 0,
+    "quotes": 0
+   },
+   "hasMedia": false,
+   "cardType": "summary_large_image",
+   "textFeatures": {
+    "charCount": 22,
+    "lineBreakCount": 0,
+    "hasQuestion": false,
+    "hasQuote": false,
+    "hasNumber": false,
+    "emojiCount": 0,
+    "hashtagCount": 0,
+    "hasPR": false,
+    "titleOverlap": 1.0,
+    "titleLongestMatch": 21
+   },
+   "textReuse": {
+    "sameTextCount": 1,
+    "sameTextAccounts": 1,
+    "sameTextFirstSeenAt": "2026-12-31T16:51:00+09:00",
+    "sameTextFirstPostUrl": "https://x.com/su887suzu/status/2138543484575646070",
+    "nearTextCount": 1,
+    "nearTextAccounts": 1,
+    "nearTextFirstSeenAt": "2026-12-31T16:51:00+09:00"
+   },
+   "viewSnapshots": [
+    {
+     "capturedAt": "2027-01-01T00:39:19+09:00",
+     "ageHours": 7.8,
+     "views": 0
+    },
+    {
+     "capturedAt": "2027-01-01T06:25:35+09:00",
+     "ageHours": 13.57,
+     "views": 0
+    },
+    {
+     "capturedAt": "2027-01-01T12:24:19+09:00",
+     "ageHours": 19.55,
+     "views": 0
+    }
+   ],
+   "viewsAtAge": {
+    "6h": {
+     "views": 0,
+     "ageHours": 7.8,
+     "capturedAt": "2027-01-01T00:39:19+09:00"
+    },
+    "12h": {
+     "views": 0,
+     "ageHours": 13.57,
+     "capturedAt": "2027-01-01T06:25:35+09:00"
+    },
+    "24h": {
+     "views": 0,
+     "ageHours": 19.55,
+     "capturedAt": "2027-01-01T12:24:19+09:00"
+    }
+   },
+   "notFoundAt": null
+  },
+  {
+   "cid": "h_127ysn00537",
+   "title": "僕ってツイてる娘 荒金さとみ",
+   "workUrl": "https://video.dmm.co.jp/av/content/?id=h_127ysn00537",
+   "coverUrl": "https://awsimgsrc.dmm.co.jp/pics_dig/digital/video/h_127ysn00537/h_127ysn00537pl.jpg",
+   "types": [
+    "ニューハーフ・男の娘"
+   ],
+   "genres": [
+    "ハイビジョン",
+    "単体作品",
+    "ニューハーフ",
+    "女装・男の娘",
+    "アナル",
+    "中出し",
+    "淫乱・ハード系"
+   ],
+   "postUrl": "https://x.com/3liEl3ttar/status/2137788607566172425",
+   "acct": "3liEl3ttar",
+   "followers": 10,
+   "text": "⬇荒金さとみさんが運転手なら、目的地を決めずに一日中乗っていたい",
+   "createdAt": "2026-12-29T14:51:00+09:00",
+   "views": 0,
+   "viewsPerHour": 0.0,
+   "ageHours": 3.47,
+   "spread": false,
+   "tooNew": false,
+   "role": "bad",
+   "grade": null,
+   "inWindow": false,
+   "badExample": true,
+   "badExampleFor": {
+    "cid": "h_1133jstk00012",
+    "strongPostUrl": "https://x.com/RosebelynYbanez/status/2138729099028009140",
+    "matchType": "sameType"
+   },
+   "acctMedianViewsPerHour": null,
+   "acctBaselinePosts": 0,
+   "viewsPerHourVsAcctMedian": null,
+   "engagement": {
+    "likes": 1,
+    "reposts": 1,
+    "replies": 0,
+    "bookmarks": 1,
+    "quotes": 0
+   },
+   "hasMedia": false,
+   "cardType": "summary_large_image",
+   "textFeatures": {
+    "charCount": 32,
+    "lineBreakCount": 0,
+    "hasQuestion": false,
+    "hasQuote": false,
+    "hasNumber": false,
+    "emojiCount": 1,
+    "hashtagCount": 0,
+    "hasPR": false,
+    "titleOverlap": 0.172,
+    "titleLongestMatch": 5
+   },
+   "textReuse": {
+    "sameTextCount": 1,
+    "sameTextAccounts": 1,
+    "sameTextFirstSeenAt": "2026-12-29T14:51:00+09:00",
+    "sameTextFirstPostUrl": "https://x.com/3liEl3ttar/status/2137788607566172425",
+    "nearTextCount": 1,
+    "nearTextAccounts": 1,
+    "nearTextFirstSeenAt": "2026-12-29T14:51:00+09:00"
+   },
+   "viewSnapshots": [
+    {
+     "capturedAt": "2026-12-29T18:19:39+09:00",
+     "ageHours": 3.47,
+     "views": 0
+    },
+    {
+     "capturedAt": "2026-12-30T00:32:07+09:00",
+     "ageHours": 9.68,
+     "views": 0
+    },
+    {
+     "capturedAt": "2026-12-30T12:26:10+09:00",
+     "ageHours": 21.58,
+     "views": 0
+    }
+   ],
+   "viewsAtAge": {
+    "3h": {
+     "views": 0,
+     "ageHours": 3.47,
+     "capturedAt": "2026-12-29T18:19:39+09:00"
+    },
+    "12h": {
+     "views": 0,
+     "ageHours": 9.68,
+     "capturedAt": "2026-12-30T00:32:07+09:00"
+    },
+    "24h": {
+     "views": 0,
+     "ageHours": 21.58,
+     "capturedAt": "2026-12-30T12:26:10+09:00"
+    }
+   },
+   "notFoundAt": null
+  },
+  {
+   "cid": "roe00458",
+   "title": "誕生 三雲彩葉 42歳 AV DEBUT 元国際線CA、美しき人妻、一つ二つ三つ雲の上の存在―。",
+   "workUrl": "https://video.dmm.co.jp/av/content/?id=roe00458",
+   "coverUrl": "https://awsimgsrc.dmm.co.jp/pics_dig/digital/video/roe00458/roe00458pl.jpg",
+   "types": [
+    "人妻・主婦",
+    "熟女",
+    "NTR・不倫",
+    "デビュー・新人"
+   ],
+   "genres": [
+    "熟女",
+    "単体作品",
+    "人妻・主婦",
+    "ドキュメンタリー",
+    "不倫",
+    "デビュー作品",
+    "独占配信",
+    "4K",
+    "ハイビジョン"
+   ],
+   "postUrl": "https://x.com/fatamaaktejkle/status/2137942567098716551",
+   "acct": "fatamaaktejkle",
+   "followers": 14,
+   "text": "🔶42歳になった自分が観て、年を重ねる楽しみを知る日を待っている",
+   "createdAt": "2026-12-30T01:03:00+09:00",
+   "views": 0,
+   "viewsPerHour": 0.0,
+   "ageHours": 5.26,
+   "spread": false,
+   "tooNew": false,
+   "role": "bad",
+   "grade": null,
+   "inWindow": false,
+   "badExample": true,
+   "badExampleFor": {
+    "cid": "h_086jrze00260",
+    "strongPostUrl": "https://x.com/koiotya12/status/2138753311402532920",
+    "matchType": "sameType"
+   },
+   "acctMedianViewsPerHour": null,
+   "acctBaselinePosts": 1,
+   "viewsPerHourVsAcctMedian": null,
+   "engagement": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "bookmarks": 0,
+    "quotes": 0
+   },
+   "hasMedia": false,
+   "cardType": "summary_large_image",
+   "textFeatures": {
+    "charCount": 32,
+    "lineBreakCount": 0,
+    "hasQuestion": false,
+    "hasQuote": false,
+    "hasNumber": true,
+    "emojiCount": 1,
+    "hashtagCount": 0,
+    "hasPR": false,
+    "titleOverlap": 0.069,
+    "titleLongestMatch": 3
+   },
+   "textReuse": {
+    "sameTextCount": 1,
+    "sameTextAccounts": 1,
+    "sameTextFirstSeenAt": "2026-12-30T01:03:00+09:00",
+    "sameTextFirstPostUrl": "https://x.com/fatamaaktejkle/status/2137942567098716551",
+    "nearTextCount": 1,
+    "nearTextAccounts": 1,
+    "nearTextFirstSeenAt": "2026-12-30T01:03:00+09:00"
+   },
+   "viewSnapshots": [
+    {
+     "capturedAt": "2026-12-30T06:19:17+09:00",
+     "ageHours": 5.26,
+     "views": 0
+    },
+    {
+     "capturedAt": "2026-12-30T12:26:05+09:00",
+     "ageHours": 11.38,
+     "views": 1
+    },
+    {
+     "capturedAt": "2026-12-31T00:29:51+09:00",
+     "ageHours": 23.44,
+     "views": 2
+    }
+   ],
+   "viewsAtAge": {
+    "6h": {
+     "views": 0,
+     "ageHours": 5.26,
+     "capturedAt": "2026-12-30T06:19:17+09:00"
+    },
+    "12h": {
+     "views": 1,
+     "ageHours": 11.38,
+     "capturedAt": "2026-12-30T12:26:05+09:00"
+    },
+    "24h": {
+     "views": 2,
+     "ageHours": 23.44,
+     "capturedAt": "2026-12-31T00:29:51+09:00"
+    }
+   },
+   "notFoundAt": null
+  }
+ ],
+ "accounts": {
+  "06_miyustagramx": {
+   "followers": 2792,
+   "recentPostCount": 3,
+   "eligiblePostCount": 3,
+   "spreadPostCount": 0,
+   "spreadRate": 0.0,
+   "medianViewsPerHour": 8.3,
+   "medianViews": 53
+  },
+  "3liEl3ttar": {
+   "followers": 10,
+   "recentPostCount": 1,
+   "eligiblePostCount": 1,
+   "spreadPostCount": 0,
+   "spreadRate": 0.0,
+   "medianViewsPerHour": 0.0,
+   "medianViews": 0
+  },
+  "9iVoHRtnVV62753": {
+   "followers": 291,
+   "recentPostCount": 2,
+   "eligiblePostCount": 2,
+   "spreadPostCount": 2,
+   "spreadRate": 1.0,
+   "medianViewsPerHour": 2953.0,
+   "medianViews": 16593.0
+  },
+  "EsirKerem": {
+   "followers": 2969,
+   "recentPostCount": 1,
+   "eligiblePostCount": 1,
+   "spreadPostCount": 1,
+   "spreadRate": 1.0,
+   "medianViewsPerHour": 1386.4,
+   "medianViews": 7320
+  },
+  "ForeshoreFilm": {
+   "followers": 2164,
+   "recentPostCount": 1,
+   "eligiblePostCount": 1,
+   "spreadPostCount": 0,
+   "spreadRate": 0.0,
+   "medianViewsPerHour": 0.4,
+   "medianViews": 3
+  },
+  "RosebelynYbanez": {
+   "followers": 15,
+   "recentPostCount": 3,
+   "eligiblePostCount": 3,
+   "spreadPostCount": 0,
+   "spreadRate": 0.0,
+   "medianViewsPerHour": 539.7,
+   "medianViews": 4814
+  },
+  "Umaparan79": {
+   "followers": 3063,
+   "recentPostCount": 1,
+   "eligiblePostCount": 1,
+   "spreadPostCount": 1,
+   "spreadRate": 1.0,
+   "medianViewsPerHour": 1207.6,
+   "medianViews": 8695
+  },
+  "fatamaaktejkle": {
+   "followers": 14,
+   "recentPostCount": 2,
+   "eligiblePostCount": 2,
+   "spreadPostCount": 0,
+   "spreadRate": 0.0,
+   "medianViewsPerHour": 0.1,
+   "medianViews": 0.5
+  },
+  "galchannel96": {
+   "followers": 1744,
+   "recentPostCount": 1,
+   "eligiblePostCount": 1,
+   "spreadPostCount": 0,
+   "spreadRate": 0.0,
+   "medianViewsPerHour": 885.2,
+   "medianViews": 5497
+  },
+  "ioa6ow": {
+   "followers": 109,
+   "recentPostCount": 2,
+   "eligiblePostCount": 2,
+   "spreadPostCount": 0,
+   "spreadRate": 0.0,
+   "medianViewsPerHour": 45.3,
+   "medianViews": 271.5
+  },
+  "koiotya12": {
+   "followers": 20,
+   "recentPostCount": 1,
+   "eligiblePostCount": 1,
+   "spreadPostCount": 0,
+   "spreadRate": 0.0,
+   "medianViewsPerHour": 790.9,
+   "medianViews": 4421
+  },
+  "kosahosi": {
+   "followers": 963,
+   "recentPostCount": 2,
+   "eligiblePostCount": 2,
+   "spreadPostCount": 0,
+   "spreadRate": 0.0,
+   "medianViewsPerHour": 24.5,
+   "medianViews": 142.0
+  },
+  "kwagakatsp32993": {
+   "followers": 2009,
+   "recentPostCount": 1,
+   "eligiblePostCount": 1,
+   "spreadPostCount": 0,
+   "spreadRate": 0.0,
+   "medianViewsPerHour": 725.0,
+   "medianViews": 6300
+  },
+  "momo_bin_cherry": {
+   "followers": 1163,
+   "recentPostCount": 1,
+   "eligiblePostCount": 1,
+   "spreadPostCount": 0,
+   "spreadRate": 0.0,
+   "medianViewsPerHour": 84.5,
+   "medianViews": 678
+  },
+  "ogxsbkvauc2": {
+   "followers": 291,
+   "recentPostCount": 2,
+   "eligiblePostCount": 2,
+   "spreadPostCount": 2,
+   "spreadRate": 1.0,
+   "medianViewsPerHour": 2460.2,
+   "medianViews": 11485.5
+  },
+  "plump__holic": {
+   "followers": 2193,
+   "recentPostCount": 6,
+   "eligiblePostCount": 6,
+   "spreadPostCount": 4,
+   "spreadRate": 0.667,
+   "medianViewsPerHour": 1289.2,
+   "medianViews": 9129.5
+  },
+  "saikyo_nogot": {
+   "followers": 1800,
+   "recentPostCount": 1,
+   "eligiblePostCount": 1,
+   "spreadPostCount": 0,
+   "spreadRate": 0.0,
+   "medianViewsPerHour": 156.1,
+   "medianViews": 921
+  },
+  "su887suzu": {
+   "followers": 580,
+   "recentPostCount": 3,
+   "eligiblePostCount": 3,
+   "spreadPostCount": 0,
+   "spreadRate": 0.0,
+   "medianViewsPerHour": 0.1,
+   "medianViews": 1
+  },
+  "yulisaputrceyw": {
+   "followers": 13,
+   "recentPostCount": 1,
+   "eligiblePostCount": 1,
+   "spreadPostCount": 0,
+   "spreadRate": 0.0,
+   "medianViewsPerHour": 0.2,
+   "medianViews": 1
+  }
+ },
+ "cards": {
+  "1drpt00096": {
+   "type": "summary_large_image",
+   "domain": "video.dmm.co.jp",
+   "title": "ギャルザップ デカ尻トレーナーが自慢のキツマンで1滴残らず搾り取る鬼しごきトレーニングジム2 瀬那ルミナ 末広純",
+   "description": "あなたのスケベにベストコミット！ギャルザップとは…むちむちデカ尻ギャルに専属で1滴残らず搾りとられるトレーニングジム！今回は黒と白のバイカラーデカ尻ギャル！手コキベンチプレス...",
+   "imageUrl": null,
+   "imageOriginalUrl": "https://pbs.twimg.com/news_img/2137004132242423808/PcQzCn_L?format=jpg&name=orig",
+   "textSource": "x-api",
+   "imageSource": "x-api",
+   "checkedAt": "2027-01-01T12:26:49+09:00",
+   "textWithheld": false
+  },
+  "1hnamh00026": {
+   "type": "summary_large_image",
+   "domain": "video.dmm.co.jp",
+   "title": "Hカップ欲張り子宮に計8発 シルズとノーカット真正中出し 深月めい",
+   "description": "【初登場＆初大量膣内射精】【完全ノーカット】【本物真正中出し】【NOコンドーム】明るくて包容力抜群のHカップめいちゃんに連続生ハメタイマン生H×5回戦＋α5名のシルズにおかわ...",
+   "imageUrl": null,
+   "imageOriginalUrl": "https://pbs.twimg.com/news_img/2138228411957186560/kqPRHmQq?format=jpg&name=orig",
+   "textSource": "x-api",
+   "imageSource": "x-api",
+   "checkedAt": "2027-01-01T12:26:49+09:00",
+   "textWithheld": false
+  },
+  "71gas00543": {
+   "type": "summary_large_image",
+   "domain": "video.dmm.co.jp",
+   "title": "規格外しか愛せない ミケポの衝撃！！ 肉弾の最高峰 福岡しほ",
+   "description": "Tカップ爆乳と肉の塊。福岡しほ初めての身体測定！スリーサイズはもちろん体重も！ミケポの概念を超えるボディ。「圧」のマニアも大満足の100kg超えの圧迫プレスと顔面圧迫。規格外...",
+   "imageUrl": null,
+   "imageOriginalUrl": "https://pbs.twimg.com/news_img/2137826316502360064/suMoMxNi?format=jpg&name=orig",
+   "textSource": "x-api",
+   "imageSource": "x-api",
+   "checkedAt": "2027-01-01T12:26:49+09:00",
+   "textWithheld": false
+  },
+  "achj00078": {
+   "type": "summary_large_image",
+   "domain": "video.dmm.co.jp",
+   "title": "圧倒的上から目線でM男くんのチ○ポを挑発 美脚お姉さんの非日常パンストフェティッシュ遊戯ー。 竹内有紀",
+   "description": "美脚×ド淫乱痴女『竹内有紀』が贈るパンスト遊戯！！圧倒的上から目線で支配される5シチュエーションで心ゆくまで黒パンストを堪能できる！！誰もが見惚れる曲線美×生脚よりも卑猥で妖...",
+   "imageUrl": null,
+   "imageOriginalUrl": "https://pbs.twimg.com/news_img/2138729046666313729/1ujqRVd9?format=jpg&name=orig",
+   "textSource": "x-api",
+   "imageSource": "x-api",
+   "checkedAt": "2027-01-01T12:26:49+09:00",
+   "textWithheld": false
+  },
+  "ako610": {
+   "type": "summary_large_image",
+   "domain": "video.dmm.co.jp",
+   "title": "RINOさん AKO-610",
+   "description": "夜明けまでという時間制限の中、繰り返し射精をしても萎えない絶倫チ●ポをハメまくる淫乱美女。G-cup＆クビレという抜群のボディを何度も震わせ、何度も腰を打ちつけてイキまくる、...",
+   "imageUrl": null,
+   "imageOriginalUrl": "https://pbs.twimg.com/news_img/2137734757261950976/rb3aKodr?format=jpg&name=orig",
+   "textSource": "x-api",
+   "imageSource": "x-api",
+   "checkedAt": "2026-12-30T18:26:35+09:00",
+   "textWithheld": false
+  },
+  "ebwh00063": {
+   "type": "summary_large_image",
+   "domain": "video.dmm.co.jp",
+   "title": "港区系美女たちの1人の男を掛けた色仕掛けバトル モデルのような長身美脚愛人W中出し痴女ハーレム 佐野ゆま 森日向子",
+   "description": "定期健診で余命1年と宣告された大手IT企業の若手やり手社長の結城氏。そこで愛人の看護師ゆまが勤務するセレブご用達の総合病院に入院することになった。「へへへ、来ちゃったぁ～。パ...",
+   "imageUrl": null,
+   "imageOriginalUrl": "https://pbs.twimg.com/news_img/2137600195307454464/WE6q6-DK?format=jpg&name=orig",
+   "textSource": "x-api",
+   "imageSource": "x-api",
+   "checkedAt": "2027-01-01T12:28:49+09:00",
+   "textWithheld": false
+  },
+  "h_086jrze00260": {
+   "type": "summary_large_image",
+   "domain": "video.dmm.co.jp",
+   "title": "初撮り六十路妻ドキュメント 紅月愛",
+   "description": "「物心ついた時にはもうスケベでした」紅月愛さん60歳。結婚35年目の専業主婦。一番古い記憶がある頃からすでになんとなくオナニーしていたという生まれついてのスケベ天使っぷりは還...",
+   "imageUrl": null,
+   "imageOriginalUrl": "https://pbs.twimg.com/news_img/2138753361495126018/puaTpOyn?format=jpg&name=orig",
+   "textSource": "x-api",
+   "imageSource": "x-api",
+   "checkedAt": "2027-01-01T12:26:49+09:00",
+   "textWithheld": false
+  },
+  "h_1133jstk00012": {
+   "type": "summary_large_image",
+   "domain": "video.dmm.co.jp",
+   "title": "初女装美男子が女になってアナルSEX初挑戦 RUKA（るか）",
+   "description": "女装TOKIO独占デビューRUKAちゃんです。ご覧の通りの超美少女に生まれ変わりました！！初めてとは思えない女装姿に、パーフェクトボディ。スラッと伸びた脚に、どでかいオ〇ンチ...",
+   "imageUrl": null,
+   "imageOriginalUrl": "https://pbs.twimg.com/news_img/2138278479758229504/_TfEWxyk?format=jpg&name=orig",
+   "textSource": "x-api",
+   "imageSource": "x-api",
+   "checkedAt": "2027-01-01T12:26:49+09:00",
+   "textWithheld": false
+  },
+  "h_127ysn00537": {
+   "type": "summary_large_image",
+   "domain": "video.dmm.co.jp",
+   "title": "僕ってツイてる娘 荒金さとみ",
+   "description": "スラっとしたスタイルでハニカミながらやってきたニューハーフの「さとみ」さん。普段はWEBデザイナーの仕事をされていて、ほぼ部屋の中でお仕事をされているそうです。彼氏さんともセ...",
+   "imageUrl": null,
+   "imageOriginalUrl": "https://pbs.twimg.com/news_img/2136108493958733824/x5Zwzi63?format=jpg&name=orig",
+   "textSource": "x-api",
+   "imageSource": "x-api",
+   "checkedAt": "2027-01-01T12:26:49+09:00",
+   "textWithheld": false
+  },
+  "hint0411": {
+   "type": "summary_large_image",
+   "domain": "video.dmm.co.jp",
+   "title": "沙知子 HINT-0411",
+   "description": "今回は、有名男優しみけんさんが大好物な豊満タイプな沙知子さん。凄いバストですね～Iカップのバスト120とレベル越えてます。とてもエロくて我慢出来ずにマンション入った瞬間に揉み...",
+   "imageUrl": null,
+   "imageOriginalUrl": "https://pbs.twimg.com/news_img/2138734442772373504/09H_E2IH?format=jpg&name=orig",
+   "textSource": "x-api",
+   "imageSource": "x-api",
+   "checkedAt": "2027-01-01T12:26:49+09:00",
+   "textWithheld": false
+  },
+  "hmn00842": {
+   "type": "summary_large_image",
+   "domain": "video.dmm.co.jp",
+   "title": "マッスルガールズバーの腹筋バリキレお姉さん達に営業中こっそり逆ナンされて性欲むんむんケツ加圧逆鬼ピストンで何度も射精させられる卑猥なアフター中出し",
+   "description": "「LOVE筋肉へようこそ！いらっしゃいマッスル～！！」失恋して元気をもらいにノリでマッスルガールズバーに行ってみると…そこにはバリキレお姉さん達がハツラツ元気に迎え入れてくれ...",
+   "imageUrl": null,
+   "imageOriginalUrl": "https://pbs.twimg.com/news_img/2137524478913695744/UZlLsFjG?format=jpg&name=orig",
+   "textSource": "x-api",
+   "imageSource": "x-api",
+   "checkedAt": "2026-12-31T12:32:13+09:00",
+   "textWithheld": false
+  },
+  "ipx00536": {
+   "type": "summary_large_image",
+   "domain": "video.dmm.co.jp",
+   "title": "禁欲の果て、汗と絶頂汁まみれで交わりまくった3日間 桃乃木かな",
+   "description": "圧倒的な映像美・圧倒的なエロ。汗と体液を絡ませながら野獣のように貪り交尾した3日間の記録。自粛期間による長い禁欲性活で膣は疼き、肉体は快楽に飢えている。只々ヤリまくりたいと希...",
+   "imageUrl": null,
+   "imageOriginalUrl": "https://pbs.twimg.com/news_img/2138350917707612160/lbCnrOUV?format=jpg&name=orig",
+   "textSource": "x-api",
+   "imageSource": "x-api",
+   "checkedAt": "2027-01-01T12:26:49+09:00",
+   "textWithheld": false
+  },
+  "ipx00933": {
+   "type": "summary_large_image",
+   "domain": "video.dmm.co.jp",
+   "title": "朝を迎えるまでヤリまくる欲望SEX 桜空もも",
+   "description": "桜空ももは最高のオンナだ…全てが美しい…彼女は世界中の男を魅了する…。言葉なんかいらない…見つめればわかる想い。一夜限りでいい…こんなオンナと朝までヤリまくれたら…。（1）【...",
+   "imageUrl": null,
+   "imageOriginalUrl": "https://pbs.twimg.com/news_img/2138353434797453312/p6_3mHH2?format=jpg&name=orig",
+   "textSource": "x-api",
+   "imageSource": "x-api",
+   "checkedAt": "2027-01-01T12:26:49+09:00",
+   "textWithheld": false
+  },
+  "mida00913": {
+   "type": "summary_large_image",
+   "domain": "video.dmm.co.jp",
+   "title": "素人童貞の僕に初めて最高の彼女ができたのでラブラブでハメ狂うお泊まり温泉純愛旅行 井上もも",
+   "description": "素人童貞の僕に初めてできた最高の彼女。疑似恋愛でのSEXはした事あるけど、大好きな彼女とのラブラブSEXは格別！そんな彼女との、誰にも邪魔されない一泊二日の温泉旅行。浴衣を着...",
+   "imageUrl": null,
+   "imageOriginalUrl": "https://pbs.twimg.com/news_img/2136813090993770496/FrVof4d_?format=jpg&name=orig",
+   "textSource": "x-api",
+   "imageSource": "x-api",
+   "checkedAt": "2027-01-01T12:26:49+09:00",
+   "textWithheld": false
+  },
+  "midv00180": {
+   "type": "summary_large_image",
+   "domain": "video.dmm.co.jp",
+   "title": "新人 現役女子大生 専属 九野ひなの AV Debut！",
+   "description": "僕達は君を待っていた！ずっと待ってた！MOODYZ専属・九野ひなのデビュー！福岡で普通の女子大生として生活する女の子は方言だって出ちゃうしアニメと漫画が好きなインドア派。得意...",
+   "imageUrl": null,
+   "imageOriginalUrl": "https://pbs.twimg.com/news_img/2138350202516099072/teJV5tP1?format=jpg&name=orig",
+   "textSource": "x-api",
+   "imageSource": "x-api",
+   "checkedAt": "2027-01-01T12:26:49+09:00",
+   "textWithheld": false
+  },
+  "mkmp00768": {
+   "type": "summary_large_image",
+   "domain": "video.dmm.co.jp",
+   "title": "【完全主観】圧倒的な美貌で容赦のない言葉責めを受け続けながらイジめ抜かれるドS叱責メイド 尾崎えりか",
+   "description": "「なんでお前はこんなにボロカスみたいな人間なんだよ」「見てただけで射精するとか頭おかしいんっじゃねえの！？」「あと100回くらい出せんだろ！？」「お前もいい加減動けよ！！頑張...",
+   "imageUrl": null,
+   "imageOriginalUrl": "https://pbs.twimg.com/news_img/2138198957931331584/Fwzare-U?format=jpg&name=orig",
+   "textSource": "x-api",
+   "imageSource": "x-api",
+   "checkedAt": "2027-01-01T00:47:48+09:00",
+   "textWithheld": false
+  },
+  "mywife716": {
+   "type": "summary_large_image",
+   "domain": "video.dmm.co.jp",
+   "title": "成宮琴音 mywife-716",
+   "description": "今回出会ったのはご主人と妊活中だという人妻。結婚してからずっと子供がほしいと言うことで、頻繁にセックスをしているそうだが、子宝に恵まれない状況が続いているという。さらにセック...",
+   "imageUrl": null,
+   "imageOriginalUrl": "https://pbs.twimg.com/news_img/2138174250007592960/49wI-6xI?format=jpg&name=orig",
+   "textSource": "x-api",
+   "imageSource": "x-api",
+   "checkedAt": "2027-01-01T12:26:49+09:00",
+   "textWithheld": false
+  },
+  "roe00458": {
+   "type": "summary_large_image",
+   "domain": "video.dmm.co.jp",
+   "title": "誕生 三雲彩葉 42歳 AV DEBUT 元国際線CA、美しき人妻、一つ二つ三つ雲の上の存在―。",
+   "description": "大型新人MONROE界のファーストクラス―。元国際線キャビンアテンダントの人妻三雲彩葉 42歳。約9年前に結婚を機に退職。現在は、愛する夫と幸せな結婚生活を過ごしている。そん...",
+   "imageUrl": null,
+   "imageOriginalUrl": "https://pbs.twimg.com/news_img/2137564240940863488/Lu0N4wHv?format=jpg&name=orig",
+   "textSource": "x-api",
+   "imageSource": "x-api",
+   "checkedAt": "2027-01-01T12:26:49+09:00",
+   "textWithheld": false
+  }
+ },
+ "works": {
+  "1drpt00096": {
+   "releaseDate": "2025/10/03",
+   "runtimeMinutes": 159,
+   "actresses": [
+    "瀬那ルミナ",
+    "末広純"
+   ],
+   "maker": "電脳ラスプーチン",
+   "label": "----",
+   "series": "ギャルザップ",
+   "rating": 5,
+   "reviewCount": 2,
+   "priceMin": 300
+  },
+  "1hnamh00026": {
+   "releaseDate": "2026/05/04",
+   "runtimeMinutes": 74,
+   "actresses": [
+    "深月めい"
+   ],
+   "maker": "なまなま",
+   "label": "なまなま",
+   "series": "ノーカット真正中出し",
+   "rating": 5,
+   "reviewCount": 7,
+   "priceMin": 980
+  },
+  "71gas00543": {
+   "releaseDate": "2026/06/30",
+   "runtimeMinutes": 127,
+   "actresses": [
+    "福岡しほ"
+   ],
+   "maker": "シネマユニット・ガス",
+   "label": "GAS",
+   "series": null,
+   "rating": 4.8,
+   "reviewCount": 5,
+   "priceMin": 720
+  },
+  "achj00078": {
+   "releaseDate": "2026/01/23",
+   "runtimeMinutes": 164,
+   "actresses": [
+    "竹内有紀"
+   ],
+   "maker": "マドンナ",
+   "label": "ACHIJO（アチージョ）",
+   "series": "圧倒的上から目線でM男くんのチ○ポを挑発 美脚お姉さんの非日常パンストフェティッシュ遊戯ー。",
+   "rating": 3.88,
+   "reviewCount": 8,
+   "priceMin": 500
+  },
+  "ako610": {
+   "releaseDate": "2026/07/04",
+   "runtimeMinutes": 48,
+   "actresses": [],
+   "maker": null,
+   "label": "A子さん",
+   "series": null,
+   "rating": null,
+   "reviewCount": null,
+   "priceMin": 500
+  },
+  "ebwh00063": {
+   "releaseDate": "2024/01/12",
+   "runtimeMinutes": 148,
+   "actresses": [
+    "佐野ゆま",
+    "森日向子"
+   ],
+   "maker": "E-BODY",
+   "label": "E-BODY",
+   "series": null,
+   "rating": 3.44,
+   "reviewCount": 41,
+   "priceMin": 300
+  },
+  "h_086jrze00260": {
+   "releaseDate": "2025/09/04",
+   "runtimeMinutes": 123,
+   "actresses": [
+    "紅月愛"
+   ],
+   "maker": "センタービレッジ",
+   "label": "聚楽",
+   "series": "初撮り六十路妻ドキュメント",
+   "rating": 4.44,
+   "reviewCount": 9,
+   "priceMin": 500
+  },
+  "h_1133jstk00012": {
+   "releaseDate": "2022/11/01",
+   "runtimeMinutes": 120,
+   "actresses": [
+    "RUKA"
+   ],
+   "maker": "MERCURY（マーキュリー）",
+   "label": "女装TOKIO",
+   "series": null,
+   "rating": 5,
+   "reviewCount": 3,
+   "priceMin": 300
+  },
+  "h_127ysn00537": {
+   "releaseDate": "2021/01/22",
+   "runtimeMinutes": 103,
+   "actresses": [
+    "荒金さとみ"
+   ],
+   "maker": "NON",
+   "label": "----",
+   "series": "僕ってツイてる娘",
+   "rating": 4.67,
+   "reviewCount": 3,
+   "priceMin": 500
+  },
+  "hint0411": {
+   "releaseDate": "2020/08/16",
+   "runtimeMinutes": 55,
+   "actresses": [],
+   "maker": null,
+   "label": "熟蜜のヒミツ",
+   "series": null,
+   "rating": 5,
+   "reviewCount": 1,
+   "priceMin": 300
+  },
+  "hmn00842": {
+   "releaseDate": "2026/04/24",
+   "runtimeMinutes": 137,
+   "actresses": [
+    "竹内有紀",
+    "水端あさみ"
+   ],
+   "maker": "本中",
+   "label": "本中",
+   "series": null,
+   "rating": 4,
+   "reviewCount": 3,
+   "priceMin": 500
+  },
+  "ipx00536": {
+   "releaseDate": "2020/11/04",
+   "runtimeMinutes": 202,
+   "actresses": [
+    "桃乃木かな"
+   ],
+   "maker": "アイデアポケット",
+   "label": "ティッシュ",
+   "series": "禁欲の果て、汗と絶頂汁まみれで交わりまくった3日間",
+   "rating": 4.23,
+   "reviewCount": 44,
+   "priceMin": 300
+  },
+  "ipx00933": {
+   "releaseDate": "2022/09/09",
+   "runtimeMinutes": 152,
+   "actresses": [
+    "桜空もも"
+   ],
+   "maker": "アイデアポケット",
+   "label": "ティッシュ",
+   "series": null,
+   "rating": 4.68,
+   "reviewCount": 22,
+   "priceMin": 300
+  },
+  "mida00913": {
+   "releaseDate": "2026/12/30",
+   "runtimeMinutes": 120,
+   "actresses": [
+    "井上もも"
+   ],
+   "maker": "ムーディーズ",
+   "label": "MOODYZ DIVA",
+   "series": null,
+   "rating": null,
+   "reviewCount": null,
+   "priceMin": 2480
+  },
+  "midv00180": {
+   "releaseDate": "2022/09/02",
+   "runtimeMinutes": 190,
+   "actresses": [
+    "九野ひなの"
+   ],
+   "maker": "ムーディーズ",
+   "label": "MOODYZ DIVA",
+   "series": null,
+   "rating": 4.54,
+   "reviewCount": 219,
+   "priceMin": 300
+  },
+  "mkmp00768": {
+   "releaseDate": "2026/11/21",
+   "runtimeMinutes": 141,
+   "actresses": [
+    "尾崎えりか"
+   ],
+   "maker": "million",
+   "label": "sugar",
+   "series": null,
+   "rating": 5,
+   "reviewCount": 4,
+   "priceMin": 1240
+  },
+  "mywife716": {
+   "releaseDate": "2026/07/09",
+   "runtimeMinutes": 104,
+   "actresses": [],
+   "maker": null,
+   "label": "舞ワイフ",
+   "series": null,
+   "rating": null,
+   "reviewCount": null,
+   "priceMin": 500
+  },
+  "roe00458": {
+   "releaseDate": "2026/02/06",
+   "runtimeMinutes": 125,
+   "actresses": [
+    "三雲彩葉"
+   ],
+   "maker": "マドンナ",
+   "label": "MONROE",
+   "series": null,
+   "rating": 4.88,
+   "reviewCount": 16,
+   "priceMin": 500
+  }
+ }
+}
