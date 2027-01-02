@@ -513,11 +513,11 @@
    "fullDataUrl": "https://raw.githubusercontent.com/zeichi126-dot/fanza-muse/7f6da976b8d01abbe42c15b92946a65a6fde2c6e/data.json"
   },
   {
-   "batchId": "20270102-1830+",
+   "batchId": "20270102-1830",
    "generatedAt": "2027-01-02T18:50:15+09:00",
    "specVersion": "v4",
    "targetCount": 12,
-   "url": "https://zeichi126-dot.github.io/fanza-muse/batches/20270102-1830p.json",
+   "url": "https://zeichi126-dot.github.io/fanza-muse/batches/20270102-1830.json",
    "fullDataUrl": null
   }
  ],
