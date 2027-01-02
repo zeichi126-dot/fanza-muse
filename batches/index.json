@@ -309,7 +309,7 @@
    "generatedAt": "2026-12-27T00:36:48+09:00",
    "specVersion": "v3",
    "targetCount": 26,
-   "url": "https://zeichi126-dot.github.io/fanza-muse/batches/20261227-0036.json",
+   "url": null,
    "fullDataUrl": "https://raw.githubusercontent.com/zeichi126-dot/fanza-muse/d8138f1bc2eba52534cebe6e4b8fc39cbe73fb8c/data.json"
   },
   {
@@ -518,9 +518,17 @@
    "specVersion": "v4",
    "targetCount": 12,
    "url": "https://zeichi126-dot.github.io/fanza-muse/batches/20270102-1830.json",
+   "fullDataUrl": "https://raw.githubusercontent.com/zeichi126-dot/fanza-muse/05e535f38fb9803004ae22d97e5b3f6b0655941f/data.json"
+  },
+  {
+   "batchId": "20270103-0051",
+   "generatedAt": "2027-01-03T00:51:44+09:00",
+   "specVersion": "v4",
+   "targetCount": 20,
+   "url": "https://zeichi126-dot.github.io/fanza-muse/batches/20270103-0051.json",
    "fullDataUrl": null
   }
  ],
- "updatedAt": "2027-01-02T18:50:15+09:00",
+ "updatedAt": "2027-01-03T00:51:44+09:00",
  "note": "直近7日分は url（batches/<batchId>.json）、それより古いものは fullDataUrl（その回のコミットの data.json）で読める。最新の回の fullDataUrl は次の公開で入る"
 }
