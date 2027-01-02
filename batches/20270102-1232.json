@@ -1,0 +1,1211 @@
+{
+ "batchId": "20270102-1232",
+ "specVersion": "v4",
+ "spec": {
+  "version": "v4",
+  "windowHours": 12,
+  "metricsRefresh": "投稿後3〜12時間のあいだに表示数を1回取り直す（1日の読み込みは400回以内）",
+  "spreadDefinition": "投稿後1時間以上で表示/時 1,000以上、または表示数 1万以上",
+  "spreadMinViewsPerHour": 1000,
+  "spreadMinAgeHours": 1,
+  "spreadMinViews": 10000,
+  "targetTiers": {
+   "核": "投稿後3時間以上で、表示/時2,000以上、または表示数1万以上かつ表示/時1,000以上、のどちらかを満たす投稿がある作品",
+   "準核": "投稿後2時間以上で、表示/時750以上を満たす投稿がある作品"
+  },
+  "maxTargets": 40,
+  "updateEveryHours": 6,
+  "collectEveryHours": 3,
+  "minorExclusion": "出演者が21歳未満（18〜20歳を含む）と示される投稿・作品、または未成年を連想させる投稿・作品は作品全体を除外し、アフィリエイトリンクも作成しない。関連するいずれかの投稿が該当する場合も同じ。 未成年を連想させる語（J系・JK・JC・ロリ・制服・セーラー服・スクール水着・女子校生・家庭教師・放課後・部員・強豪校・女子校・教室・担任・女教師・学生（大学生・女子大生を除く）・息子・甥・姪・少年・幼・童顔など）を作品情報または投稿文に含むものは、投稿・作品とも除外する",
+  "cardSynopsisExclusion": "Xカード・作品ページのあらすじ全文・ジャンル・出演者情報などの作品メタデータに、21歳未満を示す年齢表現または未成年を連想させる語がある作品も、作品ごと全部除外する（timely/card_minor.py）。",
+  "targetDedupe": "前に「今回の対象作品」に出した作品（target_history.json）でも、前回の対象以降に作られた、それまでに見たことのない別の文言の投稿があり、その新しい投稿だけでティアA・B・Cのどれかに入る場合は、再び対象にする。再対象の作品はティアD（穴埋め）には入らない。新しい作品と再対象の作品は同じティアの中で一緒に並べる。1回のバッチに同じ作品は1回だけ。お手本の投稿には制限なし",
+  "textPolicy": "投稿文はXに出ていたまま。カードの短縮URL（t.co）だけ除く",
+  "targetGrades": "対象作品は「核」「準核」を満たす作品だけ（ティアDの穴埋めと「2アカウント以上」の理由は廃止）。判定に使う投稿は、新しい作品なら12時間窓のその作品の投稿、再対象なら前回対象時刻（lastTargetedAt）以降に作られた別の文言の投稿だけ。表示/時＝viewsPerHour、経過＝表示数を取った時点の ageHours、フォロワー数が不明な投稿ではフォロワー条件を使わない。核→準核の順、同じ等級の中は条件を満たす投稿の表示/時の高い順で最大40件。満たす作品が40件に届かないときは少ないまま出す。targets[].grade に等級。tier には grade と同じ値を入れ、tierLabel はその等級の条件",
+  "publishCadence": "Xの収集は3時間ごと、data.json の公開と対象作品の記録は6時間ごと（公開する回だけ build_top.py で対象を選んで履歴に記録する）。各回の対象は、前回までに対象にしていない作品と、前回以降の新しい文言の投稿で核・準核を満たした再対象の作品",
+  "postsSelection": "posts[] は全投稿ではなく、最大70件程度の選んだ投稿。role で区別する：strong（対象作品の強い投稿。各対象作品で核・準核を満たした投稿を先に、最大40件）、compare（同じ作品の比較用の投稿。強い投稿と別の文言で、伸びていないものを優先、最大20件）、bad（伸びなかった例、最大10件）。totals・typeStats・targets[].postUrls は今までどおり12時間窓の全投稿で数える（posts[] の件数とは一致しない）。posts[].inWindow は12時間窓の中なら true（比較用・伸びなかった例は窓の外、72時間前までの投稿も使う）",
+  "sameWorkLookbackHours": 72,
+  "badExample": "role=bad（badExample=true）は次をすべて満たす投稿：対象作品と同じ作品（なければ同じタイプ）、投稿後3時間以上（ageHours≥3）、「伸びた」に入らない、投稿アカウントのフォロワー数が比べる強い投稿のフォロワー数の0.5〜2倍。同じ作品の候補を先に使う。badExampleFor に、比べた対象作品の cid・強い投稿URL・matchType（sameWork／sameType）",
+  "comparison": "targets[].comparison：その作品の強い投稿（strongPostUrl・strongViewsPerHour・strongFollowers）、同じ作品の保持している投稿数（72時間分）・伸びた数・伸びていない数、強い投稿以外の表示/時の中央値、posts[] に入れた比較用・伸びなかった例の投稿URL",
+  "accountStats": "accounts（acct → 統計、posts[] に出てくるアカウントだけ）。窓の終わりから72時間前までに作られた、保持している全投稿（未成年除外ののち）で計算：recentPostCount（投稿数）、eligiblePostCount（投稿後1時間以上）、spreadPostCount／spreadRate（そのうち「伸びた」の数と割合）、medianViewsPerHour／medianViews（投稿後1時間以上の中央値）、followers。各投稿の acctMedianViewsPerHour は同じアカウントの「その投稿以外」の投稿後1時間以上の投稿の表示/時の中央値（2件未満なら null）、acctBaselinePosts はその件数、viewsPerHourVsAcctMedian ＝ viewsPerHour ÷ acctMedianViewsPerHour（中央値が1未満か投稿後1時間未満なら null）",
+  "accountStatsLookbackHours": 72,
+  "xCard": "cards（cid → Xカード、posts[] に出てくる作品だけ）と targets[].card。title・description は X API の entities.urls（検索結果に入っている）を優先し、なければ syndication のカード、なければ作品ページの twitter:/og: メタ（UA Twitterbot/1.0）。imageUrl はタイムラインに出る切り抜き（syndication の summary_photo_image_large 800×419。X API はこの切り抜きを返さない）、imageOriginalUrl はXに保存された元画像、textSource／imageSource は出どころ。タイトル・説明に未成年を連想させる語があれば textWithheld=true で title・description を null にする。posts[].hasMedia は常に false（検索条件 -has:media で、画像・動画の添付がある投稿は集めていない）、cardType はカードの種類",
+  "viewSnapshots": "posts[].viewSnapshots ＝ 表示数を実際に取った記録 [{capturedAt, ageHours, views}]（検索で集めた時点と、取り直しのたび。補間しない。ageHours は投稿IDの作成時刻（秒）から計算）。viewsAtAge ＝ 1h/3h/6h/12h/24h の各範囲（1h:0.5〜1.75、3h:2.5〜4.5、6h:4.5〜8、12h:9〜16、24h:18〜32時間）で目標に最も近い実際の記録（無ければその時点は出さない）。取り直しは timely/plan_refresh.py が読み込み予算の中で優先度順（従来の3〜12時間の取り直し→3h→6h→12h→24h）に選ぶ。1h は検索で集めた時点の記録だけ。views・viewsPerHour・ageHours は今までどおり（従来の取り直し1回までの値）",
+  "textFeatures": "posts[].textFeatures：charCount（Unicodeコードポイント数。投稿文は t.co を除いたXのまま）、lineBreakCount、hasQuestion（?／？）、hasQuote（「…」か『…』）、hasNumber（半角・全角の数字）、emojiCount（ZWJでつないだもの・肌色・旗は1つ。矢印などは異体字セレクタ付きのときだけ）、hashtagCount、hasPR（PR／ＰＲ／広告）、titleOverlap（投稿文の文字バイグラムのうち作品タイトルにも出るものの割合 0〜1。URL・ハッシュタグ・PR表記を除き、NFKC・小文字化して文字と数字だけ残して比べる。2文字未満なら null）、titleLongestMatch（同じ正規化で連続して一致する最長の文字数）。数えるだけで文言は変えない",
+  "engagement": "posts[].engagement ＝ {likes, reposts, replies, bookmarks, quotes}（views と同じ取得時刻の値）",
+  "work": "works（cid → 作品情報、posts[] に出てくる作品だけ）と targets[].work：releaseDate（配信開始日）、runtimeMinutes、actresses、maker、label、series、rating、reviewCount、priceMin（作品ページ、UA Twitterbot/1.0）。ranking は capturedAt 時点の順位（毎回は取り直していない）",
+  "textReuse": "posts[].textReuse：保持している全投稿（2026-12-09 14:07 JST 以降、未成年除外ののち）の中で、同じ文（t.co を除き空白をそろえて一致）の件数 sameTextCount・アカウント数 sameTextAccounts・初出 sameTextFirstSeenAt／sameTextFirstPostUrl、ほぼ同じ文（さらにハッシュタグ・PR表記・絵文字・記号・空白を除き NFKC・小文字化して一致、4文字以上）の件数 nearTextCount・アカウント数 nearTextAccounts・初出 nearTextFirstSeenAt。自分自身を含む",
+  "batchHistory": "batches/index.json に v3 以降の全バッチの一覧（batchId, generatedAt, specVersion, targetCount, url, fullDataUrl）。直近7日分は batches/<batchId>.json に data.json と同じ内容を置く。それより古いものはリポジトリから消すが、fullDataUrl（その回のコミットの raw.githubusercontent.com の data.json）で読める",
+  "batchArchiveDays": 7,
+  "notProvided": "入れていないもの：画像・動画の添付（収集条件で添付のある投稿を除いているため hasMedia は常に false）。1時間時点の取り直し（見回りが3時間ごとのため、1h は検索時点の記録があるときだけ）。v3 より前の表示数の記録は保存していた取得時刻（分単位）と値から復元したもので、多くの投稿は取り直しが1回だけ。ランキングの毎回の取り直し（ranking.capturedAt 時点の値）",
+  "changelog": [
+   {
+    "version": "v1",
+    "date": "2026-12-10",
+    "changes": "data.json・coverUrl・followers・postUrl・firstTargetedAt（対象作品の重複防止）を追加。仕様を固定。"
+   },
+   {
+    "version": "v2",
+    "date": "2026-12-10",
+    "changes": "前に対象にした作品でも、前回以降に別の文言の投稿が伸びていれば再び対象にする。targets[] に repeat・previousTargetedAt・newPostUrls を追加。"
+   },
+   {
+    "version": "v3",
+    "date": "2026-12-11",
+    "changes": "既存のフィールドは残し、追加のみ（値の意味が変わったものは下に書く）。【対象作品】最大40件に変更。ティアD（穴埋め）と「2アカウント以上」を廃止し、核・準核を満たす作品だけにする（満たす作品が少なければ少ないまま）。targets[] に grade・qualifyingPostUrls・allPostCount・allSpreadPostCount・comparison・card・work を追加。tier には grade と同じ値（核／準核）が入る。【公開】data.json の公開と対象作品の記録は6時間ごと（収集は3時間ごと）。spec に collectEveryHours、updateEveryHours は6。【posts[]】全投稿ではなく最大70件程度に絞り、role（strong／compare／bad）を追加。strong＝対象作品の強い投稿（最大40）、compare＝同じ作品の比較用（最大20）、bad＝伸びなかった例（最大10、同じ作品か同じタイプ・投稿後3時間以上・伸びていない・フォロワー数が強い投稿の0.5〜2倍）。totals・typeStats は今までどおり12時間窓の全投稿。【posts[] に追加】inWindow・grade・badExample・badExampleFor・acctMedianViewsPerHour・acctBaselinePosts・viewsPerHourVsAcctMedian・viewSnapshots・viewsAtAge・notFoundAt・hasMedia・cardType・engagement・textFeatures・textReuse。【トップに追加】accounts・cards・works、totals に postsListed・postsByRole・postsOutsideWindow・targetsByGrade。status.json に batchesIndexUrl。過去バッチ batches/index.json。取り直し計画 timely/plan_refresh.py。【入れていないもの】画像・動画の添付（収集条件で除外しているので hasMedia は常に false）、1時間時点の取り直し（3時間ごとの見回りのため検索時点の記録のみ）、ランキングの毎回の取り直し。"
+   },
+   {
+    "version": "v3",
+    "date": "2026-12-11",
+    "changes": "追加の注記：Xカード・作品ページのあらすじ（カードのタイトル・説明、works情報、作品ページの twitter:/og: メタ）に未成年を連想させる語がある作品は、タイトルにその語がある場合と同じく、作品ごと全部除外する。対象作品、posts[]、accounts の計算に使う投稿、cards、works、Muse材料、ページの表のどこにも出さない。語の一覧（minor_v3）は変えていない。"
+   },
+   {
+    "version": "v4",
+    "date": "2026-12-29",
+    "changes": "出演者が21歳未満（18歳・19歳・20歳を含む）と示される作品を除外対象に追加。投稿文、タイトル、ジャンル、Xカード、あらすじ全文、その他の作品メタデータを確認し、関連投稿のいずれかが該当する作品は全体を除外する。過去に収集した作品にも適用し、対象作品の選定・公開・アフィリエイトリンク作成の前に除外する。未成年を連想させる表現の判定も拡張した。過去の公開バッチは保持し、新しいバッチだけをこの基準で公開する。"
+   }
+  ]
+ },
+ "generatedAt": "2027-01-02T12:32:28+09:00",
+ "window": {
+  "start": "2027-01-01T22:19:00+09:00",
+  "end": "2027-01-02T10:13:00+09:00"
+ },
+ "metricsCapturedAt": {
+  "from": "2027-01-02T06:20:00+09:00",
+  "to": "2027-01-02T12:25:00+09:00"
+ },
+ "totals": {
+  "posts": 121,
+  "works": 118,
+  "accounts": 103,
+  "eligiblePosts": 121,
+  "spreadPosts": 3,
+  "spreadRatePercent": 2.48,
+  "targets": 1,
+  "minorExcludedInWindow": 0,
+  "postsListed": 6,
+  "postsByRole": {
+   "strong": 1,
+   "compare": 0,
+   "bad": 5
+  },
+  "postsOutsideWindow": 5,
+  "targetsByGrade": {
+   "準核": 1
+  }
+ },
+ "typeStats": [
+  {
+   "name": "M男",
+   "posts": 4,
+   "works": 4,
+   "eligiblePosts": 4,
+   "spreadPosts": 1,
+   "spreadRatePercent": 25.0,
+   "medianViewsPerHour": 8.0
+  },
+  {
+   "name": "ニューハーフ・男の娘",
+   "posts": 5,
+   "works": 5,
+   "eligiblePosts": 5,
+   "spreadPosts": 1,
+   "spreadRatePercent": 20.0,
+   "medianViewsPerHour": 40.0
+  },
+  {
+   "name": "熟女",
+   "posts": 18,
+   "works": 17,
+   "eligiblePosts": 18,
+   "spreadPosts": 1,
+   "spreadRatePercent": 5.56,
+   "medianViewsPerHour": 37.8
+  },
+  {
+   "name": "お姉さん",
+   "posts": 21,
+   "works": 21,
+   "eligiblePosts": 21,
+   "spreadPosts": 1,
+   "spreadRatePercent": 4.76,
+   "medianViewsPerHour": 3.9
+  },
+  {
+   "name": "素人",
+   "posts": 22,
+   "works": 22,
+   "eligiblePosts": 22,
+   "spreadPosts": 1,
+   "spreadRatePercent": 4.55,
+   "medianViewsPerHour": 6.1
+  },
+  {
+   "name": "人妻・主婦",
+   "posts": 28,
+   "works": 27,
+   "eligiblePosts": 28,
+   "spreadPosts": 1,
+   "spreadRatePercent": 3.57,
+   "medianViewsPerHour": 13.1
+  },
+  {
+   "name": "痴女",
+   "posts": 28,
+   "works": 28,
+   "eligiblePosts": 28,
+   "spreadPosts": 1,
+   "spreadRatePercent": 3.57,
+   "medianViewsPerHour": 3.6
+  },
+  {
+   "name": "巨乳",
+   "posts": 60,
+   "works": 58,
+   "eligiblePosts": 60,
+   "spreadPosts": 2,
+   "spreadRatePercent": 3.33,
+   "medianViewsPerHour": 9.9
+  },
+  {
+   "name": "女上司・OL・職場",
+   "posts": 10,
+   "works": 10,
+   "eligiblePosts": 10,
+   "spreadPosts": 0,
+   "spreadRatePercent": 0.0,
+   "medianViewsPerHour": 25.6
+  },
+  {
+   "name": "ギャル",
+   "posts": 6,
+   "works": 6,
+   "eligiblePosts": 6,
+   "spreadPosts": 0,
+   "spreadRatePercent": 0.0,
+   "medianViewsPerHour": 5.5
+  },
+  {
+   "name": "ドラマ",
+   "posts": 2,
+   "works": 2,
+   "eligiblePosts": 2,
+   "spreadPosts": 0,
+   "spreadRatePercent": 0.0,
+   "medianViewsPerHour": 8.6
+  },
+  {
+   "name": "NTR・不倫",
+   "posts": 12,
+   "works": 11,
+   "eligiblePosts": 12,
+   "spreadPosts": 0,
+   "spreadRatePercent": 0.0,
+   "medianViewsPerHour": 44.6
+  },
+  {
+   "name": "VR",
+   "posts": 6,
+   "works": 6,
+   "eligiblePosts": 6,
+   "spreadPosts": 0,
+   "spreadRatePercent": 0.0,
+   "medianViewsPerHour": 9.4
+  },
+  {
+   "name": "姉・妹",
+   "posts": 5,
+   "works": 5,
+   "eligiblePosts": 5,
+   "spreadPosts": 0,
+   "spreadRatePercent": 0.0,
+   "medianViewsPerHour": 0.5
+  },
+  {
+   "name": "尻・脚フェチ",
+   "posts": 17,
+   "works": 17,
+   "eligiblePosts": 17,
+   "spreadPosts": 0,
+   "spreadRatePercent": 0.0,
+   "medianViewsPerHour": 1.5
+  },
+  {
+   "name": "デビュー・新人",
+   "posts": 10,
+   "works": 10,
+   "eligiblePosts": 10,
+   "spreadPosts": 0,
+   "spreadRatePercent": 0.0,
+   "medianViewsPerHour": 6.9
+  },
+  {
+   "name": "美少女",
+   "posts": 20,
+   "works": 19,
+   "eligiblePosts": 20,
+   "spreadPosts": 0,
+   "spreadRatePercent": 0.0,
+   "medianViewsPerHour": 4.7
+  },
+  {
+   "name": "アイドル・芸能人",
+   "posts": 5,
+   "works": 5,
+   "eligiblePosts": 5,
+   "spreadPosts": 0,
+   "spreadRatePercent": 0.0,
+   "medianViewsPerHour": 8.1
+  },
+  {
+   "name": "コスプレ",
+   "posts": 2,
+   "works": 2,
+   "eligiblePosts": 2,
+   "spreadPosts": 0,
+   "spreadRatePercent": 0.0,
+   "medianViewsPerHour": 9.2
+  },
+  {
+   "name": "ハメ撮り・主観",
+   "posts": 13,
+   "works": 13,
+   "eligiblePosts": 13,
+   "spreadPosts": 0,
+   "spreadRatePercent": 0.0,
+   "medianViewsPerHour": 1.5
+  },
+  {
+   "name": "その他",
+   "posts": 3,
+   "works": 3,
+   "eligiblePosts": 3,
+   "spreadPosts": 0,
+   "spreadRatePercent": 0.0,
+   "medianViewsPerHour": 0.8
+  }
+ ],
+ "targets": [
+  {
+   "cid": "tksk00007",
+   "title": "僕といる時必ず妻は数時間急な仕事の連絡が入り出掛けて行く。 小坂ひまり",
+   "workUrl": "https://video.dmm.co.jp/av/content/?id=tksk00007",
+   "coverUrl": "https://awsimgsrc.dmm.co.jp/pics_dig/digital/video/tksk00007/tksk00007pl.jpg",
+   "types": [
+    "人妻・主婦",
+    "熟女",
+    "巨乳"
+   ],
+   "genres": [
+    "中出し",
+    "人妻・主婦",
+    "単体作品",
+    "巨乳",
+    "熟女",
+    "独占配信"
+   ],
+   "tier": "準核",
+   "tierLabel": "投稿後2時間以上で、表示/時750以上を満たす投稿がある作品",
+   "firstTargetedAt": "2027-01-02T12:31:48+09:00",
+   "postCount": 1,
+   "accountCount": 1,
+   "spreadPostCount": 1,
+   "postUrls": [
+    "https://x.com/uuo4bz/status/2139144944543781090"
+   ],
+   "repeat": false,
+   "previousTargetedAt": null,
+   "newPostUrls": [
+    "https://x.com/uuo4bz/status/2139144944543781090"
+   ],
+   "grade": "準核",
+   "qualifyingPostUrls": [
+    "https://x.com/uuo4bz/status/2139144944543781090"
+   ],
+   "allPostCount": 1,
+   "allSpreadPostCount": 1,
+   "comparison": {
+    "strongPostUrl": "https://x.com/uuo4bz/status/2139144944543781090",
+    "strongViewsPerHour": 1454.8,
+    "strongFollowers": 138,
+    "heldPostCount": 1,
+    "spreadPostCount": 1,
+    "notSpreadPostCount": 0,
+    "otherPostsMedianViewsPerHour": null,
+    "comparePostUrls": [],
+    "badPostUrls": [
+     "https://x.com/sutdog98/status/2138146977179414554",
+     "https://x.com/drew_rice16/status/2138529383031976171",
+     "https://x.com/myu_soccer_love/status/2138134422117564488",
+     "https://x.com/HAPPYAVxg/status/2138697802360463458",
+     "https://x.com/fanzasyoukai/status/2138225855151387030"
+    ]
+   },
+   "card": {
+    "type": "summary_large_image",
+    "domain": "video.dmm.co.jp",
+    "title": "僕といる時必ず妻は数時間急な仕事の連絡が入り出掛けて行く。 小坂ひまり",
+    "description": "僕といる時に頻繁にかかって来る妻のスマホ。仕事も忙しいから当然か…でも…なんだか…いつも以上に妻に色気が？僕の勘違いだろうか？あれ？なんだか…少し嬉しそうじゃないか？旦那とは...",
+    "imageUrl": null,
+    "imageOriginalUrl": "https://pbs.twimg.com/news_img/2137888894591135744/f3vrjnsT?format=jpg&name=orig",
+    "textSource": "x-api",
+    "imageSource": "x-api",
+    "checkedAt": "2027-01-02T12:28:25+09:00",
+    "textWithheld": false
+   },
+   "work": {
+    "releaseDate": "2027/01/23 00:00〜",
+    "runtimeMinutes": 80,
+    "actresses": [
+     "小坂ひまり"
+    ],
+    "maker": "タカラ映像",
+    "label": "ソクマン",
+    "series": "僕といる時必ず妻は数時間急な仕事の連絡が入り出掛けて行く。",
+    "rating": null,
+    "reviewCount": null,
+    "priceMin": 1480
+   }
+  }
+ ],
+ "posts": [
+  {
+   "cid": "tksk00007",
+   "title": "僕といる時必ず妻は数時間急な仕事の連絡が入り出掛けて行く。 小坂ひまり",
+   "workUrl": "https://video.dmm.co.jp/av/content/?id=tksk00007",
+   "coverUrl": "https://awsimgsrc.dmm.co.jp/pics_dig/digital/video/tksk00007/tksk00007pl.jpg",
+   "types": [
+    "人妻・主婦",
+    "熟女",
+    "巨乳"
+   ],
+   "genres": [
+    "中出し",
+    "人妻・主婦",
+    "単体作品",
+    "巨乳",
+    "熟女",
+    "独占配信"
+   ],
+   "postUrl": "https://x.com/uuo4bz/status/2139144944543781090",
+   "acct": "uuo4bz",
+   "followers": 138,
+   "text": "一緒にいる時間に限って何度も鳴る妻のスマホ、着信が合図すぎるでしょ",
+   "createdAt": "2027-01-02T08:41:00+09:00",
+   "views": 5310,
+   "viewsPerHour": 1454.8,
+   "ageHours": 3.65,
+   "spread": true,
+   "tooNew": false,
+   "role": "strong",
+   "grade": "準核",
+   "inWindow": true,
+   "badExample": false,
+   "badExampleFor": null,
+   "acctMedianViewsPerHour": null,
+   "acctBaselinePosts": 1,
+   "viewsPerHourVsAcctMedian": null,
+   "engagement": {
+    "likes": 40,
+    "reposts": 1,
+    "replies": 0,
+    "bookmarks": 53,
+    "quotes": 1
+   },
+   "hasMedia": false,
+   "cardType": "summary_large_image",
+   "textFeatures": {
+    "charCount": 33,
+    "lineBreakCount": 0,
+    "hasQuestion": false,
+    "hasQuote": false,
+    "hasNumber": false,
+    "emojiCount": 0,
+    "hashtagCount": 0,
+    "hasPR": false,
+    "titleOverlap": 0.097,
+    "titleLongestMatch": 3
+   },
+   "textReuse": {
+    "sameTextCount": 1,
+    "sameTextAccounts": 1,
+    "sameTextFirstSeenAt": "2027-01-02T08:41:00+09:00",
+    "sameTextFirstPostUrl": "https://x.com/uuo4bz/status/2139144944543781090",
+    "nearTextCount": 1,
+    "nearTextAccounts": 1,
+    "nearTextFirstSeenAt": "2027-01-02T08:41:00+09:00"
+   },
+   "viewSnapshots": [
+    {
+     "capturedAt": "2027-01-02T12:20:13+09:00",
+     "ageHours": 3.65,
+     "views": 5310
+    }
+   ],
+   "viewsAtAge": {
+    "3h": {
+     "views": 5310,
+     "ageHours": 3.65,
+     "capturedAt": "2027-01-02T12:20:13+09:00"
+    }
+   },
+   "notFoundAt": null
+  },
+  {
+   "cid": "roe00560",
+   "title": "この美顔で、この和彫り、脱いだら危険なイイオンナ。 背中に龍を飼う人妻 伊奈美いずな 43歳 AV DEBUT",
+   "workUrl": "https://video.dmm.co.jp/av/content/?id=roe00560",
+   "coverUrl": "https://awsimgsrc.dmm.co.jp/pics_dig/digital/video/roe00560/roe00560pl.jpg",
+   "types": [
+    "人妻・主婦",
+    "熟女",
+    "巨乳",
+    "デビュー・新人"
+   ],
+   "genres": [
+    "熟女",
+    "巨乳",
+    "ドキュメンタリー",
+    "デビュー作品",
+    "人妻・主婦",
+    "単体作品",
+    "独占配信",
+    "4K",
+    "ハイビジョン",
+    "50％OFFキャンペーン第9弾"
+   ],
+   "postUrl": "https://x.com/sutdog98/status/2138146977179414554",
+   "acct": "sutdog98",
+   "followers": 155,
+   "text": "背中に龍が入ってるオンナの本気ｗ\n【ＰＲ】",
+   "createdAt": "2026-12-30T14:35:00+09:00",
+   "views": 198,
+   "viewsPerHour": 54.0,
+   "ageHours": 3.67,
+   "spread": false,
+   "tooNew": false,
+   "role": "bad",
+   "grade": null,
+   "inWindow": false,
+   "badExample": true,
+   "badExampleFor": {
+    "cid": "tksk00007",
+    "strongPostUrl": "https://x.com/uuo4bz/status/2139144944543781090",
+    "matchType": "sameType"
+   },
+   "acctMedianViewsPerHour": null,
+   "acctBaselinePosts": 0,
+   "viewsPerHourVsAcctMedian": null,
+   "engagement": {
+    "likes": 3,
+    "reposts": 0,
+    "replies": 0,
+    "bookmarks": 1,
+    "quotes": 0
+   },
+   "hasMedia": false,
+   "cardType": "summary_large_image",
+   "textFeatures": {
+    "charCount": 21,
+    "lineBreakCount": 1,
+    "hasQuestion": false,
+    "hasQuote": false,
+    "hasNumber": false,
+    "emojiCount": 0,
+    "hashtagCount": 0,
+    "hasPR": true,
+    "titleOverlap": 0.333,
+    "titleLongestMatch": 4
+   },
+   "textReuse": {
+    "sameTextCount": 1,
+    "sameTextAccounts": 1,
+    "sameTextFirstSeenAt": "2026-12-30T14:35:00+09:00",
+    "sameTextFirstPostUrl": "https://x.com/sutdog98/status/2138146977179414554",
+    "nearTextCount": 1,
+    "nearTextAccounts": 1,
+    "nearTextFirstSeenAt": "2026-12-30T14:35:00+09:00"
+   },
+   "viewSnapshots": [
+    {
+     "capturedAt": "2026-12-30T18:16:06+09:00",
+     "ageHours": 3.67,
+     "views": 198
+    },
+    {
+     "capturedAt": "2026-12-31T00:29:43+09:00",
+     "ageHours": 9.9,
+     "views": 209
+    },
+    {
+     "capturedAt": "2026-12-31T12:29:38+09:00",
+     "ageHours": 21.9,
+     "views": 211
+    }
+   ],
+   "viewsAtAge": {
+    "3h": {
+     "views": 198,
+     "ageHours": 3.67,
+     "capturedAt": "2026-12-30T18:16:06+09:00"
+    },
+    "12h": {
+     "views": 209,
+     "ageHours": 9.9,
+     "capturedAt": "2026-12-31T00:29:43+09:00"
+    },
+    "24h": {
+     "views": 211,
+     "ageHours": 21.9,
+     "capturedAt": "2026-12-31T12:29:38+09:00"
+    }
+   },
+   "notFoundAt": null
+  },
+  {
+   "cid": "jur00965",
+   "title": "居酒屋の若女将に雨宿りと不貞に誘われて…ラストオーダー後、唾液と愛液に溺れたずぶ濡れ接吻性交。 藤かんな",
+   "workUrl": "https://video.dmm.co.jp/av/content/?id=jur00965",
+   "coverUrl": "https://awsimgsrc.dmm.co.jp/pics_dig/digital/video/jur00965/jur00965pl.jpg",
+   "types": [
+    "人妻・主婦",
+    "熟女",
+    "NTR・不倫",
+    "巨乳"
+   ],
+   "genres": [
+    "巨乳",
+    "和服・浴衣",
+    "熟女",
+    "単体作品",
+    "不倫",
+    "人妻・主婦",
+    "独占配信",
+    "ハイビジョン"
+   ],
+   "postUrl": "https://x.com/drew_rice16/status/2138529383031976171",
+   "acct": "drew_rice16",
+   "followers": 166,
+   "text": "居酒屋の若女将に、、\n【PR】",
+   "createdAt": "2026-12-31T15:55:00+09:00",
+   "views": 320,
+   "viewsPerHour": 36.2,
+   "ageHours": 8.83,
+   "spread": false,
+   "tooNew": false,
+   "role": "bad",
+   "grade": null,
+   "inWindow": false,
+   "badExample": true,
+   "badExampleFor": {
+    "cid": "tksk00007",
+    "strongPostUrl": "https://x.com/uuo4bz/status/2139144944543781090",
+    "matchType": "sameType"
+   },
+   "acctMedianViewsPerHour": null,
+   "acctBaselinePosts": 0,
+   "viewsPerHourVsAcctMedian": null,
+   "engagement": {
+    "likes": 1,
+    "reposts": 0,
+    "replies": 0,
+    "bookmarks": 1,
+    "quotes": 0
+   },
+   "hasMedia": false,
+   "cardType": "summary_large_image",
+   "textFeatures": {
+    "charCount": 15,
+    "lineBreakCount": 1,
+    "hasQuestion": false,
+    "hasQuote": false,
+    "hasNumber": false,
+    "emojiCount": 0,
+    "hashtagCount": 0,
+    "hasPR": true,
+    "titleOverlap": 1.0,
+    "titleLongestMatch": 8
+   },
+   "textReuse": {
+    "sameTextCount": 1,
+    "sameTextAccounts": 1,
+    "sameTextFirstSeenAt": "2026-12-31T15:55:00+09:00",
+    "sameTextFirstPostUrl": "https://x.com/drew_rice16/status/2138529383031976171",
+    "nearTextCount": 1,
+    "nearTextAccounts": 1,
+    "nearTextFirstSeenAt": "2026-12-31T15:55:00+09:00"
+   },
+   "viewSnapshots": [
+    {
+     "capturedAt": "2026-12-31T18:18:24+09:00",
+     "ageHours": 2.39,
+     "views": 188
+    },
+    {
+     "capturedAt": "2027-01-01T00:45:15+09:00",
+     "ageHours": 8.83,
+     "views": 320
+    },
+    {
+     "capturedAt": "2027-01-01T06:25:35+09:00",
+     "ageHours": 14.51,
+     "views": 336
+    },
+    {
+     "capturedAt": "2027-01-01T12:24:17+09:00",
+     "ageHours": 20.48,
+     "views": 339
+    }
+   ],
+   "viewsAtAge": {
+    "12h": {
+     "views": 336,
+     "ageHours": 14.51,
+     "capturedAt": "2027-01-01T06:25:35+09:00"
+    },
+    "24h": {
+     "views": 339,
+     "ageHours": 20.48,
+     "capturedAt": "2027-01-01T12:24:17+09:00"
+    }
+   },
+   "notFoundAt": null
+  },
+  {
+   "cid": "jqj00014",
+   "title": "【欲望大暴走】家庭という名の檻から解放されたGカップ獣妻 黒瀬りお 30歳 AV DEBUT 脳汁ドバドバ初撮り不倫ドキュメント。",
+   "workUrl": "https://video.dmm.co.jp/av/content/?id=jqj00014",
+   "coverUrl": "https://awsimgsrc.dmm.co.jp/pics_dig/digital/video/jqj00014/jqj00014pl.jpg",
+   "types": [
+    "人妻・主婦",
+    "熟女",
+    "巨乳",
+    "デビュー・新人"
+   ],
+   "genres": [
+    "巨乳",
+    "アクメ・オーガズム",
+    "熟女",
+    "デビュー作品",
+    "単体作品",
+    "人妻・主婦",
+    "独占配信",
+    "4K",
+    "ハイビジョン"
+   ],
+   "postUrl": "https://x.com/myu_soccer_love/status/2138134422117564488",
+   "acct": "myu_soccer_love",
+   "followers": 210,
+   "text": "家庭という名の檻から解放されたGカップ獣妻\n【PR】",
+   "createdAt": "2026-12-30T13:45:00+09:00",
+   "views": 42,
+   "viewsPerHour": 9.3,
+   "ageHours": 4.52,
+   "spread": false,
+   "tooNew": false,
+   "role": "bad",
+   "grade": null,
+   "inWindow": false,
+   "badExample": true,
+   "badExampleFor": {
+    "cid": "tksk00007",
+    "strongPostUrl": "https://x.com/uuo4bz/status/2139144944543781090",
+    "matchType": "sameType"
+   },
+   "acctMedianViewsPerHour": null,
+   "acctBaselinePosts": 0,
+   "viewsPerHourVsAcctMedian": null,
+   "engagement": {
+    "likes": 1,
+    "reposts": 0,
+    "replies": 0,
+    "bookmarks": 1,
+    "quotes": 0
+   },
+   "hasMedia": false,
+   "cardType": "summary_large_image",
+   "textFeatures": {
+    "charCount": 26,
+    "lineBreakCount": 1,
+    "hasQuestion": false,
+    "hasQuote": false,
+    "hasNumber": false,
+    "emojiCount": 0,
+    "hashtagCount": 0,
+    "hasPR": true,
+    "titleOverlap": 1.0,
+    "titleLongestMatch": 21
+   },
+   "textReuse": {
+    "sameTextCount": 1,
+    "sameTextAccounts": 1,
+    "sameTextFirstSeenAt": "2026-12-30T13:45:00+09:00",
+    "sameTextFirstPostUrl": "https://x.com/myu_soccer_love/status/2138134422117564488",
+    "nearTextCount": 2,
+    "nearTextAccounts": 2,
+    "nearTextFirstSeenAt": "2026-12-29T12:07:00+09:00"
+   },
+   "viewSnapshots": [
+    {
+     "capturedAt": "2026-12-30T18:17:05+09:00",
+     "ageHours": 4.52,
+     "views": 42
+    },
+    {
+     "capturedAt": "2026-12-31T00:29:45+09:00",
+     "ageHours": 10.73,
+     "views": 43
+    },
+    {
+     "capturedAt": "2026-12-31T12:29:42+09:00",
+     "ageHours": 22.73,
+     "views": 45
+    }
+   ],
+   "viewsAtAge": {
+    "6h": {
+     "views": 42,
+     "ageHours": 4.52,
+     "capturedAt": "2026-12-30T18:17:05+09:00"
+    },
+    "12h": {
+     "views": 43,
+     "ageHours": 10.73,
+     "capturedAt": "2026-12-31T00:29:45+09:00"
+    },
+    "24h": {
+     "views": 45,
+     "ageHours": 22.73,
+     "capturedAt": "2026-12-31T12:29:42+09:00"
+    }
+   },
+   "notFoundAt": null
+  },
+  {
+   "cid": "myba00099",
+   "title": "人妻の花びらめくり 持野蓬",
+   "workUrl": "https://video.dmm.co.jp/av/content/?id=myba00099",
+   "coverUrl": "https://awsimgsrc.dmm.co.jp/pics_dig/digital/video/myba00099/myba00099pl.jpg",
+   "types": [
+    "人妻・主婦",
+    "熟女",
+    "巨乳"
+   ],
+   "genres": [
+    "熟女",
+    "巨乳",
+    "中出し",
+    "エマニエル",
+    "単体作品",
+    "人妻・主婦",
+    "独占配信",
+    "ハイビジョン"
+   ],
+   "postUrl": "https://x.com/HAPPYAVxg/status/2138697802360463458",
+   "acct": "HAPPYAVxg",
+   "followers": 195,
+   "text": "こんな色気全開の人妻、手を出さない方が失礼。",
+   "createdAt": "2027-01-01T03:04:00+09:00",
+   "views": 4,
+   "viewsPerHour": 1.2,
+   "ageHours": 3.27,
+   "spread": false,
+   "tooNew": false,
+   "role": "bad",
+   "grade": null,
+   "inWindow": false,
+   "badExample": true,
+   "badExampleFor": {
+    "cid": "tksk00007",
+    "strongPostUrl": "https://x.com/uuo4bz/status/2139144944543781090",
+    "matchType": "sameType"
+   },
+   "acctMedianViewsPerHour": null,
+   "acctBaselinePosts": 0,
+   "viewsPerHourVsAcctMedian": null,
+   "engagement": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "bookmarks": 0,
+    "quotes": 0
+   },
+   "hasMedia": false,
+   "cardType": "summary_large_image",
+   "textFeatures": {
+    "charCount": 22,
+    "lineBreakCount": 0,
+    "hasQuestion": false,
+    "hasQuote": false,
+    "hasNumber": false,
+    "emojiCount": 0,
+    "hashtagCount": 0,
+    "hasPR": false,
+    "titleOverlap": 0.053,
+    "titleLongestMatch": 2
+   },
+   "textReuse": {
+    "sameTextCount": 1,
+    "sameTextAccounts": 1,
+    "sameTextFirstSeenAt": "2027-01-01T03:04:00+09:00",
+    "sameTextFirstPostUrl": "https://x.com/HAPPYAVxg/status/2138697802360463458",
+    "nearTextCount": 1,
+    "nearTextAccounts": 1,
+    "nearTextFirstSeenAt": "2027-01-01T03:04:00+09:00"
+   },
+   "viewSnapshots": [
+    {
+     "capturedAt": "2027-01-01T06:20:36+09:00",
+     "ageHours": 3.27,
+     "views": 4
+    },
+    {
+     "capturedAt": "2027-01-01T12:24:16+09:00",
+     "ageHours": 9.33,
+     "views": 11
+    },
+    {
+     "capturedAt": "2027-01-02T06:26:31+09:00",
+     "ageHours": 27.37,
+     "views": 20
+    }
+   ],
+   "viewsAtAge": {
+    "3h": {
+     "views": 4,
+     "ageHours": 3.27,
+     "capturedAt": "2027-01-01T06:20:36+09:00"
+    },
+    "12h": {
+     "views": 11,
+     "ageHours": 9.33,
+     "capturedAt": "2027-01-01T12:24:16+09:00"
+    },
+    "24h": {
+     "views": 20,
+     "ageHours": 27.37,
+     "capturedAt": "2027-01-02T06:26:31+09:00"
+    }
+   },
+   "notFoundAt": null
+  },
+  {
+   "cid": "skmn00015",
+   "title": "【配信限定】そんなに誘われたら友人の…人妻にだってブチこむわ 北野未奈",
+   "workUrl": "https://video.dmm.co.jp/av/content/?id=skmn00015",
+   "coverUrl": "https://awsimgsrc.dmm.co.jp/pics_dig/digital/video/skmn00015/skmn00015pl.jpg",
+   "types": [
+    "人妻・主婦",
+    "熟女",
+    "巨乳"
+   ],
+   "genres": [
+    "熟女",
+    "人妻・主婦",
+    "巨乳",
+    "中出し",
+    "ハイビジョン",
+    "単体作品",
+    "4K",
+    "期間限定セール"
+   ],
+   "postUrl": "https://x.com/fanzasyoukai/status/2138225855151387030",
+   "acct": "fanzasyoukai",
+   "followers": 72,
+   "text": "",
+   "createdAt": "2026-12-30T19:49:00+09:00",
+   "views": 3,
+   "viewsPerHour": 0.7,
+   "ageHours": 4.54,
+   "spread": false,
+   "tooNew": false,
+   "role": "bad",
+   "grade": null,
+   "inWindow": false,
+   "badExample": true,
+   "badExampleFor": {
+    "cid": "tksk00007",
+    "strongPostUrl": "https://x.com/uuo4bz/status/2139144944543781090",
+    "matchType": "sameType"
+   },
+   "acctMedianViewsPerHour": null,
+   "acctBaselinePosts": 1,
+   "viewsPerHourVsAcctMedian": null,
+   "engagement": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "bookmarks": 0,
+    "quotes": 0
+   },
+   "hasMedia": false,
+   "cardType": "summary_large_image",
+   "textFeatures": {
+    "charCount": 0,
+    "lineBreakCount": 0,
+    "hasQuestion": false,
+    "hasQuote": false,
+    "hasNumber": false,
+    "emojiCount": 0,
+    "hashtagCount": 0,
+    "hasPR": false,
+    "titleOverlap": null,
+    "titleLongestMatch": 0
+   },
+   "textReuse": {
+    "sameTextCount": 30,
+    "sameTextAccounts": 21,
+    "sameTextFirstSeenAt": "2026-12-09T18:14:00+09:00",
+    "sameTextFirstPostUrl": "https://x.com/fanzasyoukai/status/2130591942480453818",
+    "nearTextCount": 0,
+    "nearTextAccounts": 0,
+    "nearTextFirstSeenAt": null
+   },
+   "viewSnapshots": [
+    {
+     "capturedAt": "2026-12-31T00:21:28+09:00",
+     "ageHours": 4.54,
+     "views": 3
+    },
+    {
+     "capturedAt": "2026-12-31T06:26:34+09:00",
+     "ageHours": 10.62,
+     "views": 5
+    },
+    {
+     "capturedAt": "2026-12-31T18:25:26+09:00",
+     "ageHours": 22.61,
+     "views": 5
+    }
+   ],
+   "viewsAtAge": {
+    "6h": {
+     "views": 3,
+     "ageHours": 4.54,
+     "capturedAt": "2026-12-31T00:21:28+09:00"
+    },
+    "12h": {
+     "views": 5,
+     "ageHours": 10.62,
+     "capturedAt": "2026-12-31T06:26:34+09:00"
+    },
+    "24h": {
+     "views": 5,
+     "ageHours": 22.61,
+     "capturedAt": "2026-12-31T18:25:26+09:00"
+    }
+   },
+   "notFoundAt": null
+  }
+ ],
+ "accounts": {
+  "HAPPYAVxg": {
+   "followers": 195,
+   "recentPostCount": 1,
+   "eligiblePostCount": 1,
+   "spreadPostCount": 0,
+   "spreadRate": 0.0,
+   "medianViewsPerHour": 1.2,
+   "medianViews": 4
+  },
+  "drew_rice16": {
+   "followers": 166,
+   "recentPostCount": 1,
+   "eligiblePostCount": 1,
+   "spreadPostCount": 0,
+   "spreadRate": 0.0,
+   "medianViewsPerHour": 36.2,
+   "medianViews": 320
+  },
+  "fanzasyoukai": {
+   "followers": 72,
+   "recentPostCount": 2,
+   "eligiblePostCount": 2,
+   "spreadPostCount": 0,
+   "spreadRate": 0.0,
+   "medianViewsPerHour": 0.4,
+   "medianViews": 2.0
+  },
+  "myu_soccer_love": {
+   "followers": 210,
+   "recentPostCount": 1,
+   "eligiblePostCount": 1,
+   "spreadPostCount": 0,
+   "spreadRate": 0.0,
+   "medianViewsPerHour": 9.3,
+   "medianViews": 42
+  },
+  "sutdog98": {
+   "followers": 155,
+   "recentPostCount": 1,
+   "eligiblePostCount": 1,
+   "spreadPostCount": 0,
+   "spreadRate": 0.0,
+   "medianViewsPerHour": 54.0,
+   "medianViews": 198
+  },
+  "uuo4bz": {
+   "followers": 138,
+   "recentPostCount": 2,
+   "eligiblePostCount": 2,
+   "spreadPostCount": 1,
+   "spreadRate": 0.5,
+   "medianViewsPerHour": 770.3,
+   "medianViews": 2940.0
+  }
+ },
+ "cards": {
+  "jqj00014": {
+   "type": "summary_large_image",
+   "domain": "video.dmm.co.jp",
+   "title": "【欲望大暴走】家庭という名の檻から解放されたGカップ獣妻 黒瀬りお 30歳 AV DEBUT 脳汁ドバドバ初撮り不倫ドキュメント。",
+   "description": "元丸ノ内OLで現在は専業主婦『黒瀬りお』30歳。誰もが羨む170cm の高身長に、B102（Gカップ）・W63・H105という圧倒的な爆乳＆爆尻グラマラスボディを持つ彼女だが...",
+   "imageUrl": null,
+   "imageOriginalUrl": "https://pbs.twimg.com/news_img/2138250850778959873/y1Txb9xu?format=jpg&name=orig",
+   "textSource": "x-api",
+   "imageSource": "x-api",
+   "checkedAt": "2027-01-02T12:28:25+09:00",
+   "textWithheld": false
+  },
+  "jur00965": {
+   "type": "summary_large_image",
+   "domain": "video.dmm.co.jp",
+   "title": "居酒屋の若女将に雨宿りと不貞に誘われて…ラストオーダー後、唾液と愛液に溺れたずぶ濡れ接吻性交。 藤かんな",
+   "description": "綺麗な女将が営む美味しい居酒屋を見つけたと後輩に誘われて仕事終わりに夜の街へ出た。暖簾をくぐるとそこにいたのはかつての会社の後輩・かんな。夫と結婚して居酒屋を営んでいるという...",
+   "imageUrl": null,
+   "imageOriginalUrl": "https://pbs.twimg.com/news_img/2136670883435720704/pmmHIVYB?format=jpg&name=orig",
+   "textSource": "x-api",
+   "imageSource": "x-api",
+   "checkedAt": "2027-01-02T12:28:25+09:00",
+   "textWithheld": false
+  },
+  "myba00099": {
+   "type": "summary_large_image",
+   "domain": "video.dmm.co.jp",
+   "title": "人妻の花びらめくり 持野蓬",
+   "description": "ご主人とは週に3回ほどセックスをするらしいが、一方的で身勝手なやり方に不満が増すばかり。過去の男性経験でも相手の都合に合わされて、彼女は未だ一度も絶頂を味わったことがなかった...",
+   "imageUrl": null,
+   "imageOriginalUrl": "https://pbs.twimg.com/news_img/2137681011588894720/czVZNYZA?format=jpg&name=orig",
+   "textSource": "x-api",
+   "imageSource": "x-api",
+   "checkedAt": "2027-01-02T12:28:25+09:00",
+   "textWithheld": false
+  },
+  "roe00560": {
+   "type": "summary_large_image",
+   "domain": "video.dmm.co.jp",
+   "title": "この美顔で、この和彫り、脱いだら危険なイイオンナ。 背中に龍を飼う人妻 伊奈美いずな 43歳 AV DEBUT",
+   "description": "白い肌にのたうつ『昇り龍』、清楚な仮面に秘めた『不倫欲』、結婚15年目の専業主婦「伊奈美いずな」43歳。不自由ない結婚生活を送ってきた彼女が、なぜ背中の龍を晒し、AVの門を叩...",
+   "imageUrl": null,
+   "imageOriginalUrl": "https://pbs.twimg.com/news_img/2138873581383929856/C69gKIno?format=jpg&name=orig",
+   "textSource": "x-api",
+   "imageSource": "x-api",
+   "checkedAt": "2027-01-02T06:31:45+09:00",
+   "textWithheld": false
+  },
+  "skmn00015": {
+   "type": "summary_large_image",
+   "domain": "video.dmm.co.jp",
+   "title": "【配信限定】そんなに誘われたら友人の…人妻にだってブチこむわ 北野未奈",
+   "description": "【配信限定】親友の奥さんと飲み会。以前から僕に興味があった？親友の好きになった人だから一歩引いてたんだけど…グイグイ迫ってくる奥さんに速攻でフル勃起！奥さんのパンツに手を突っ...",
+   "imageUrl": null,
+   "imageOriginalUrl": "https://pbs.twimg.com/news_img/2136965931989626880/YVZkkqPS?format=jpg&name=orig",
+   "textSource": "x-api",
+   "imageSource": "x-api",
+   "checkedAt": "2027-01-02T12:28:25+09:00",
+   "textWithheld": false
+  },
+  "tksk00007": {
+   "type": "summary_large_image",
+   "domain": "video.dmm.co.jp",
+   "title": "僕といる時必ず妻は数時間急な仕事の連絡が入り出掛けて行く。 小坂ひまり",
+   "description": "僕といる時に頻繁にかかって来る妻のスマホ。仕事も忙しいから当然か…でも…なんだか…いつも以上に妻に色気が？僕の勘違いだろうか？あれ？なんだか…少し嬉しそうじゃないか？旦那とは...",
+   "imageUrl": null,
+   "imageOriginalUrl": "https://pbs.twimg.com/news_img/2137888894591135744/f3vrjnsT?format=jpg&name=orig",
+   "textSource": "x-api",
+   "imageSource": "x-api",
+   "checkedAt": "2027-01-02T12:28:25+09:00",
+   "textWithheld": false
+  }
+ },
+ "works": {
+  "jqj00014": {
+   "releaseDate": "2026/12/18",
+   "runtimeMinutes": 141,
+   "actresses": [
+    "黒瀬りお"
+   ],
+   "maker": "マドンナ",
+   "label": "Madonna",
+   "series": null,
+   "rating": null,
+   "reviewCount": null,
+   "priceMin": 2480
+  },
+  "jur00965": {
+   "releaseDate": "2027/01/08 00:00〜",
+   "runtimeMinutes": 124,
+   "actresses": [
+    "藤かんな"
+   ],
+   "maker": "マドンナ",
+   "label": "Madonna",
+   "series": null,
+   "rating": null,
+   "reviewCount": null,
+   "priceMin": 2480
+  },
+  "myba00099": {
+   "releaseDate": "2026/10/17",
+   "runtimeMinutes": 125,
+   "actresses": [
+    "持野蓬"
+   ],
+   "maker": "人妻援護会/エマニエル",
+   "label": "----",
+   "series": "人妻の花びらめくり",
+   "rating": null,
+   "reviewCount": null,
+   "priceMin": 1980
+  },
+  "roe00560": {
+   "releaseDate": "2026/09/04",
+   "runtimeMinutes": 122,
+   "actresses": [
+    "伊奈美いずな"
+   ],
+   "maker": "マドンナ",
+   "label": "MONROE",
+   "series": null,
+   "rating": 4.56,
+   "reviewCount": 9,
+   "priceMin": 2180
+  },
+  "skmn00015": {
+   "releaseDate": "2025/12/25",
+   "runtimeMinutes": 94,
+   "actresses": [
+    "北野未奈"
+   ],
+   "maker": "タカラ映像",
+   "label": "ソクマン",
+   "series": "そんなに誘われたら友人の…人妻にだってブチこむわ",
+   "rating": 5,
+   "reviewCount": 1,
+   "priceMin": 500
+  },
+  "tksk00007": {
+   "releaseDate": "2027/01/23 00:00〜",
+   "runtimeMinutes": 80,
+   "actresses": [
+    "小坂ひまり"
+   ],
+   "maker": "タカラ映像",
+   "label": "ソクマン",
+   "series": "僕といる時必ず妻は数時間急な仕事の連絡が入り出掛けて行く。",
+   "rating": null,
+   "reviewCount": null,
+   "priceMin": 1480
+  }
+ }
+}
